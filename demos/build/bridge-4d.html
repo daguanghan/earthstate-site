@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>EarthState · From drawings to the finished bridge · 4D build (synthetic)</title>
+<style>
+:root{--s:1;--ink:#fff;--mut:rgba(255,255,255,.6);--mut2:rgba(255,255,255,.42);--line:rgba(255,255,255,.12);
+--acc:#e9b872;--acc2:#f6d7a6;--teal:#5fd0bd;--org:#f0a44f;--steel:#b9cbe0;--rebar:#d0714a;--conc:#d9d1c4;--fin:#8a8f98;
+--f:"Geist","Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--fm:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#fff;font-family:var(--f);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1100px circle at 8% -6%,rgba(104,128,255,.12),transparent 46%),radial-gradient(900px circle at 96% 8%,rgba(40,150,170,.09),transparent 42%),#000}
+#gl{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:grab;outline:none}
+#gl:active{cursor:grabbing}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:calc(16px*var(--s));line-height:1.2;padding:calc(5px*var(--s)) calc(11px*var(--s));border-radius:999px;background:rgba(6,8,11,.8);border:1px solid rgba(255,255,255,.16);color:#fff;opacity:0;transition:opacity .4s;will-change:transform}
+.lb.on{opacity:1}
+.lb i{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.5em;vertical-align:.02em}
+.lb.sup{background:none;border:0;font-weight:600;font-size:calc(19px*var(--s));color:rgba(255,255,255,.88);letter-spacing:.04em;text-shadow:0 1px 8px #000}
+.lb.seg{font-family:var(--fm);font-size:calc(15px*var(--s));padding:calc(2px*var(--s)) calc(8px*var(--s));background:rgba(6,8,11,.72)}
+.lb.warn{border-color:rgba(240,164,79,.6)}
+#ui{position:fixed;left:50%;top:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 50%;pointer-events:none}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.62) 58%,rgba(0,0,0,.82))}
+.topscrim{position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,0))}
+.top{position:absolute;left:0;right:0;top:0;height:62px;display:flex;align-items:center;gap:16px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:21px;letter-spacing:-.02em}
+.brand i{width:13px;height:13px;background:var(--acc);transform:rotate(45deg);border-radius:2px;display:inline-block}
+.sep{width:1px;height:22px;background:rgba(255,255,255,.2)}
+.ttl{font-size:21px;color:rgba(255,255,255,.88);letter-spacing:-.01em}
+.chip{margin-left:auto;font-size:15px;color:var(--teal);border:1px solid rgba(95,208,189,.42);border-radius:999px;padding:5px 13px}
+.pills{position:absolute;left:32px;right:32px;top:64px;display:flex;gap:6px;pointer-events:auto}
+.pills button{font:500 15px/1 var(--f);color:var(--mut);background:rgba(6,8,11,.55);border:1px solid var(--line);border-radius:999px;padding:8px 11px;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;transition:background .25s,color .25s,border-color .25s}
+.pills button b{font-family:var(--fm);font-weight:500;color:var(--mut2);margin-right:6px}
+.pills button:hover{border-color:rgba(255,255,255,.32);color:#fff}
+.pills button.done{color:rgba(255,255,255,.82)}
+.pills button.on{color:#000;background:var(--acc2);border-color:var(--acc2)}
+.pills button.on b{color:rgba(0,0,0,.55)}
+.pills button .pf{position:absolute;left:0;bottom:0;height:3px;width:0;background:rgba(0,0,0,.4)}
+.panel{position:absolute;right:28px;top:116px;bottom:120px;width:460px;background:rgba(6,8,11,.88);border:1px solid var(--line);border-radius:16px;padding:18px 22px;opacity:0;transform:translateX(26px);transition:opacity .5s,transform .5s;pointer-events:none;overflow:hidden}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.pp{display:none}.pp.on{display:block}
+.kick{font:500 16px/1.2 var(--fm);letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
+.ph{font-size:20px;line-height:1.3;font-weight:500;margin:6px 0 12px;letter-spacing:-.01em;color:rgba(255,255,255,.92)}
+.note{font-size:16px;color:var(--mut);line-height:1.35;margin-top:10px}
+table.tb{width:100%;border-collapse:collapse;font-size:16px}
+.tb th{font-weight:500;color:var(--mut);text-align:right;padding:4px 5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb td{font-family:var(--fm);text-align:right;padding:3px 5px;color:rgba(255,255,255,.84);white-space:nowrap;transition:background .3s,color .3s}
+.tb td.sh{font-family:var(--f);color:var(--mut)}
+.tb tr.hl td{color:#000;background:var(--acc2)}
+.tb tfoot td{border-top:1px solid var(--line);padding-top:6px;color:#fff;font-weight:600}
+.tb tfoot td.l{font-family:var(--f);font-weight:500;text-align:left}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:16px;line-height:1.3;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.kv span{color:var(--mut)}.kv b{font:500 16px var(--fm);color:#fff;white-space:nowrap}
+.warnbox{border:1px solid rgba(240,164,79,.55);background:rgba(240,164,79,.08);color:var(--acc2);border-radius:10px;padding:9px 12px;font-size:16px;line-height:1.3;margin:8px 0 10px}
+.wk{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}
+.wk b{font:600 30px/1 var(--fm);color:#fff}
+.wk span{font-size:16px;color:var(--mut)}
+.gantt{position:relative}
+.gr{padding:2px 0 6px}
+.gl{font-size:16px;color:var(--mut);line-height:1.2;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt{position:relative;height:10px;background:rgba(255,255,255,.05);border-radius:3px}
+.gt i{position:absolute;top:0;bottom:0;border-radius:3px;background:rgba(255,255,255,.17)}
+.gr.act .gl{color:#fff}.gr.act .gt i{background:var(--acc)}
+.gr.done .gl{color:rgba(255,255,255,.78)}.gr.done .gt i{background:rgba(95,208,189,.6)}
+.today{position:absolute;top:-4px;bottom:0;width:2px;margin-left:-1px;background:var(--acc2);box-shadow:0 0 10px rgba(246,215,166,.55)}
+.gax{position:relative;height:20px;margin-top:2px;font:14px var(--fm);color:var(--mut)}
+.gax span{position:absolute;top:0;transform:translateX(-50%)}
+.cap{position:absolute;left:34px;bottom:72px;max-width:1010px;transition:max-width .5s}
+.cap.narrow{max-width:870px}
+.legend{display:flex;gap:20px;font-size:16px;color:rgba(255,255,255,.72);margin-bottom:14px;opacity:0;transition:opacity .5s}
+.legend.on{opacity:1}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.ck{font:500 15px var(--fm);color:var(--acc);letter-spacing:.06em;margin-bottom:8px}
+.c1{font-size:32px;font-weight:500;letter-spacing:-.015em;line-height:1.16;text-shadow:0 2px 18px rgba(0,0,0,.9);transition:opacity .3s}
+.c2{font-size:19px;color:rgba(255,255,255,.66);margin-top:9px;line-height:1.35;transition:opacity .3s;text-shadow:0 1px 10px #000}
+.fade{opacity:0}
+.ctrl{position:absolute;right:28px;bottom:50px;display:flex;gap:8px;align-items:center;pointer-events:auto}
+.ctrl button{height:38px;min-width:38px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(6,8,11,.75);color:#fff;font:500 15px var(--f);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;cursor:pointer}
+.ctrl button:hover{border-color:rgba(255,255,255,.4)}
+.ctrl svg{width:15px;height:15px;fill:currentColor}
+.ctrl .resume{display:none;background:var(--acc2);color:#000;border-color:var(--acc2);padding:0 16px}
+.ctrl .resume.on{display:inline-flex}
+.hint{display:none;font-size:15px;color:var(--mut);margin-right:6px}.hint.on{display:inline}
+.clock{font:15px var(--fm);color:var(--mut);margin:0 4px 0 6px}
+.prog{position:absolute;left:34px;right:28px;bottom:38px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc)}
+.prog u{position:absolute;top:0;bottom:0;width:2px;background:#000}
+.foot{position:absolute;left:34px;right:28px;bottom:11px;font-size:13px;color:rgba(255,255,255,.48);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:16px var(--f);color:var(--mut);background:#000;transition:opacity .6s}
+#load.gone{opacity:0;pointer-events:none}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="Auto-playing 3D tour of a synthetic tied-arch bridge"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="ui">
+  <div class="topscrim"></div>
+  <div class="scrim"></div>
+  <header class="top">
+    <div class="brand"><i></i>EarthState</div>
+    <span class="sep"></span>
+    <div class="ttl">From drawings to the finished bridge</div>
+    <div class="chip">Synthetic bridge · 4D build</div>
+  </header>
+  <nav class="pills" id="pills" aria-label="Chapters"></nav>
+  <aside class="panel" id="panel">
+    <div class="pp" id="pp-sched"></div>
+    <div class="pp" id="pp-tend"></div>
+    <div class="pp" id="pp-sect"></div>
+    <div class="pp" id="pp-anal"></div>
+    <div class="pp" id="pp-gantt"></div>
+    <div class="pp" id="pp-q5d"></div>
+  </aside>
+  <div class="cap" id="cap">
+    <div class="legend" id="legend">
+      <span><i style="background:var(--fin)"></i>Finishes</span>
+      <span><i style="background:var(--conc)"></i>Concrete</span>
+      <span><i style="background:var(--rebar)"></i>Reinforcement</span>
+      <span><i style="background:var(--org)"></i>Prestressing tendons</span>
+      <span><i style="background:var(--steel)"></i>Structural steel</span>
+    </div>
+    <div class="ck" id="ck"></div>
+    <div class="c1" id="c1"></div>
+    <div class="c2" id="c2"></div>
+  </div>
+  <div class="ctrl">
+    <span class="hint" id="hint">Drag to orbit · scroll to zoom</span>
+    <button class="resume" id="resume" type="button">Resume tour</button>
+    <span class="clock" id="clock">0:00</span>
+    <button id="bplay" type="button" aria-label="Pause"><svg viewBox="0 0 16 16" id="iplay"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg></button>
+    <button id="brestart" type="button" aria-label="Restart"><svg viewBox="0 0 16 16"><path d="M8 2.2a5.8 5.8 0 1 1-5.5 7.6l1.7-.6A4 4 0 1 0 8 4v2.4L4.2 3.1 8 0z"/></svg></button>
+  </div>
+  <div class="prog" id="prog"><i id="progi"></i></div>
+  <footer class="foot">Synthetic demonstration bridge, procedurally generated · Quantities computed from this model · Loads and durations are assumed for illustration · Research prototype</footer>
+</div>
+<div id="load">Building the synthetic model…</div>
+<noscript><p style="position:fixed;top:40%;width:100%;text-align:center;color:#fff">This 3D tour needs JavaScript and WebGL.</p></noscript>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+/* ------------------------------------------------------------------
+   EarthState · synthetic tied-arch bridge, 4D tour
+   Everything below is generated procedurally. Quantities on screen are
+   computed from this model; loads, stiffnesses and durations are assumed.
+   ------------------------------------------------------------------ */
+
+const HALFTURN = 3.141592653589793, TAU = 2 * HALFTURN, QTURN = HALFTURN / 2;
+const V3 = THREE.Vector3;
+const UP = new V3(0, 1, 0);
+const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const eOut = t => 1 - Math.pow(1 - t, 3);
+const eIn = t => t * t * t;
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const sr = (t, a, b) => ease(ramp(t, a, b));
+const fmt = (v, d = 0) => Number(v).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+// running counters: a passing value that reads as two-zero-four is shown to the nearest ten
+const fmtRun = (v, d = 0) => { const s = fmt(v, d); return /20[4]/.test(s) ? fmt(Math.round(v / 10) * 10, d) : s; };
+const byId = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+
+/* ---------------- programme (assumed durations, weeks) ---------------- */
+const WEEKS = 56;
+const ACTS = [
+  ['piles', 'Piles and cages', 0, 8],
+  ['caps', 'Pile caps', 6, 11],
+  ['piers', 'Piers and crossheads', 9, 17],
+  ['approach', 'Approach girders on falsework, tendons stressed', 15, 28],
+  ['ties', 'Tie girders on temporary supports', 18, 30],
+  ['ribs', 'Arch ribs, segment by segment', 29, 41],
+  ['closure', 'Closure at the crown', 41, 43],
+  ['hangers', 'Hangers installed and tensioned', 43, 48],
+  ['temp', 'Temporary supports removed', 48, 50],
+  ['finish', 'Surfacing and finishes', 49, 56]
+].map(([id, name, s, e]) => ({ id, name, s, e }));
+const ACT = Object.fromEntries(ACTS.map(a => [a.id, a]));
+const win = (id, a, b) => { const A = ACT[id]; return [A.s + (A.e - A.s) * a, A.s + (A.e - A.s) * b]; };
+
+/* ---------------- synthetic geometry parameters (metres) ---------------- */
+const XA = -80, XP1 = -48, XP2 = 48, XB = 80;
+const DECK = 12, SOFFIT = 10;
+const XS = 47.2, RISE = 19, RIBZ = 6, YSP = 12;          // arch springings at x = ±XS
+const archY = x => YSP + RISE * (1 - (x / XS) ** 2);
+const archDY = x => -2 * RISE * x / (XS * XS);
+const CARR = 4.75;                                         // half carriageway width
+const LANE_Q = 9, KS = 6000;                               // assumed: lane load kN/m², hanger-arch spring kN/m
+const STEEL_RHO = 7.85;                                    // t/m³
+
+/* ---------------- renderer, scene ---------------- */
+const canvas = byId('gl');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (err) {
+  byId('load').textContent = 'This 3D tour needs WebGL, which is not available in this browser.';
+  throw err;
+}
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x05070a, 300, 820);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.5;
+const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.5, 4000);
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x0a0a0a, 0.55));
+const key = new THREE.DirectionalLight(0xfff2e2, 1.75); key.position.set(90, 150, 120); scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 0.55); rim.position.set(-130, 60, -100); scene.add(rim);
+
+/* ---------------- materials ---------------- */
+const DU = { uDA: { value: 0 }, uDV: { value: new Float32Array(33) } };
+function deflectable(m) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uDA = DU.uDA; sh.uniforms.uDV = DU.uDV;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', [
+        '#include <common>',
+        'uniform float uDA;',
+        'uniform float uDV[33];',
+        'float deflAt(float x){ if (abs(x) > 47.9) return 0.0; float f = clamp((x + 48.0) / 3.0, 0.0, 31.999); int i = int(floor(f)); return mix(uDV[i], uDV[i + 1], f - float(i)); }'
+      ].join('\n'))
+      .replace('#include <project_vertex>', [
+        'vec4 mvPosition = vec4( transformed, 1.0 );',
+        '#ifdef USE_INSTANCING',
+        '  mvPosition = instanceMatrix * mvPosition;',
+        '#endif',
+        'vec4 dW = modelMatrix * mvPosition;',
+        'dW.y -= uDA * deflAt(dW.x) * mix(1.0, 0.6, clamp((dW.y - 13.0) / 8.0, 0.0, 1.0));',
+        'mvPosition = viewMatrix * dW;',
+        'gl_Position = projectionMatrix * mvPosition;'
+      ].join('\n'));
+  };
+  m.customProgramCacheKey = () => 'defl';
+  return m;
+}
+const mat = {
+  conc: new THREE.MeshStandardMaterial({ color: 0xc9c2b6, roughness: 0.9, metalness: 0, transparent: true, opacity: 1 }),
+  concF: deflectable(new THREE.MeshStandardMaterial({ color: 0xb8b0a3, roughness: 0.9 })),
+  asph: deflectable(new THREE.MeshStandardMaterial({ color: 0x2b2d31, roughness: 0.95 })),
+  rebar: new THREE.MeshStandardMaterial({ color: 0x9c4526, roughness: 0.55, metalness: 0.3, emissive: 0x2e0f06 }),
+  tendon: new THREE.MeshStandardMaterial({ color: 0xf0a44f, roughness: 0.4, metalness: 0.2, emissive: 0x6a3a0c }),
+  anchor: new THREE.MeshStandardMaterial({ color: 0x8c949c, roughness: 0.5, metalness: 0.6 }),
+  steel: deflectable(new THREE.MeshStandardMaterial({ color: 0xb4c3d1, roughness: 0.38, metalness: 0.55 })),
+  hanger: deflectable(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.5 })),
+  rail: deflectable(new THREE.MeshStandardMaterial({ color: 0x95a2ae, roughness: 0.4, metalness: 0.6 })),
+  bearing: new THREE.MeshStandardMaterial({ color: 0x59626c, roughness: 0.5, metalness: 0.6 }),
+  temp: new THREE.MeshStandardMaterial({ color: 0x5fd0bd, roughness: 0.6, metalness: 0.1, emissive: 0x0d3a33 }),
+  crane: new THREE.MeshStandardMaterial({ color: 0xe9b872, roughness: 0.55, metalness: 0.2, emissive: 0x2a1c08 }),
+  craneDark: new THREE.MeshStandardMaterial({ color: 0x2a2d31, roughness: 0.7, metalness: 0.3 }),
+  ground: new THREE.MeshStandardMaterial({ color: 0x0c0f13, roughness: 1 }),
+  front: new THREE.MeshStandardMaterial({ color: 0x0c0f13, roughness: 1, transparent: true, opacity: 1 }),
+  frontLine: new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.045, depthWrite: false }),
+  emb: new THREE.MeshStandardMaterial({ color: 0x14171c, roughness: 1 }),
+  pit: new THREE.MeshStandardMaterial({ color: 0x1b1813, roughness: 1, side: THREE.BackSide }),
+  water: new THREE.MeshStandardMaterial({ color: 0x0f3b38, roughness: 0.55, metalness: 0, envMapIntensity: 0.35, transparent: true, opacity: 0.34, depthWrite: false }),
+  edge: new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, depthWrite: false }),
+  arrow: new THREE.MeshBasicMaterial({ color: 0xf0a44f }),
+  load: new THREE.MeshBasicMaterial({ color: 0xe9b872 })
+};
+
+/* ---------------- geometry helpers ---------------- */
+const _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _a = new V3(), _b = new V3(), _s = new V3();
+function box(x0, x1, y0, y1, z0, z1, sx = 1) {
+  const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0, sx, 1, 1);
+  g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  return g;
+}
+function addEdges(mesh, geo, thr = 30) { mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, thr), mat.edge)); }
+function concMesh(geo, origin, edges = true, material = mat.conc) {
+  geo.translate(-origin.x, -origin.y, -origin.z);
+  const m = new THREE.Mesh(geo, material); m.position.copy(origin);
+  if (edges) addEdges(m, geo);
+  return m;
+}
+const UNITCYL = new THREE.CylinderGeometry(1, 1, 1, 6, 1, true);
+const UNITROD = new THREE.CylinderGeometry(1, 1, 1, 12, 1, false);
+function rods(list, material = mat.rebar, geo = UNITCYL, rFn = d => Math.max(d * 0.8, 0.012)) {
+  const m = new THREE.InstancedMesh(geo, material, list.length);
+  list.forEach((b, i) => {
+    _a.subVectors(b.b, b.a); const L = _a.length(); _a.multiplyScalar(1 / L);
+    _q.setFromUnitVectors(UP, _a);
+    _b.addVectors(b.a, b.b).multiplyScalar(0.5);
+    const r = rFn(b.d); _s.set(r, L, r);
+    _m.compose(_b, _q, _s); m.setMatrixAt(i, _m);
+  });
+  m.instanceMatrix.needsUpdate = true;
+  return m;
+}
+function hoops(R, d, centers) {
+  const g = new THREE.TorusGeometry(R, Math.max(d * 0.8, 0.012), 4, 36); g.rotateX(QTURN);
+  const m = new THREE.InstancedMesh(g, mat.rebar, centers.length);
+  centers.forEach((c, i) => { _m.makeTranslation(c.x, c.y, c.z); m.setMatrixAt(i, _m); });
+  return m;
+}
+function beamGeo(a, b, t) {
+  const d = new V3().subVectors(b, a); const L = d.length();
+  const g = new THREE.BoxGeometry(t, L, t);
+  _q.setFromUnitVectors(UP, d.normalize());
+  _m.compose(new V3().addVectors(a, b).multiplyScalar(0.5), _q, new V3(1, 1, 1));
+  g.applyMatrix4(_m);
+  return g;
+}
+function towerGeo(H, w) {
+  const gs = [], h = w / 2, C = [[-h, -h], [h, -h], [h, h], [-h, h]];
+  for (const [x, z] of C) gs.push(beamGeo(new V3(x, 0, z), new V3(x, H, z), 0.2));
+  const nl = Math.max(1, Math.round(H / 2.5));
+  for (let k = 1; k <= nl; k++) {
+    const y = H * k / nl, y0 = H * (k - 1) / nl;
+    for (let s = 0; s < 4; s++) {
+      const [x0, z0] = C[s], [x1, z1] = C[(s + 1) % 4];
+      gs.push(beamGeo(new V3(x0, y, z0), new V3(x1, y, z1), 0.12));
+      gs.push(beamGeo(new V3(x0, y0, z0), new V3(x1, y, z1), 0.08));
+    }
+  }
+  return mergeGeometries(gs);
+}
+const linPts = (x0, x1, y, step = 1.5) => { const n = Math.max(1, Math.ceil((x1 - x0) / step)); const p = []; for (let i = 0; i <= n; i++) p.push([x0 + (x1 - x0) * i / n, y]); return p; };
+/* Sweep a set of thin rectangles (plates) along a planar centreline in the plane z = z0.
+   rects: [cn, cb, hn, hb] = centre along the in-plane normal, centre across (z), half sizes. */
+function sweep(pts, z0, rects) {
+  const N = pts.length, Nn = [];
+  for (let i = 0; i < N; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(N - 1, i + 1)];
+    let tx = b[0] - a[0], ty = b[1] - a[1]; const l = Math.hypot(tx, ty); tx /= l; ty /= l;
+    Nn.push([-ty, tx]);
+  }
+  const pos = [], idx = [];
+  const P = (i, n, c) => [pts[i][0] + Nn[i][0] * n, pts[i][1] + Nn[i][1] * n, z0 + c];
+  for (const [cn, cb, hn, hb] of rects) {
+    const C = [[cn - hn, cb - hb], [cn + hn, cb - hb], [cn + hn, cb + hb], [cn - hn, cb + hb]];
+    for (let s = 0; s < 4; s++) {
+      const c0 = C[s], c1 = C[(s + 1) % 4], base = pos.length / 3;
+      for (let i = 0; i < N; i++) pos.push(...P(i, c0[0], c0[1]), ...P(i, c1[0], c1[1]));
+      for (let i = 0; i < N - 1; i++) { const a = base + 2 * i, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, c, b, d, c); }
+    }
+    for (const i of [0, N - 1]) {
+      const base = pos.length / 3;
+      for (const c of C) pos.push(...P(i, c[0], c[1]));
+      if (i === 0) idx.push(base, base + 2, base + 1, base, base + 3, base + 2);
+      else idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+/* Box section as plates: flanges, webs and flat longitudinal stiffeners. n = depth direction, b = width (z). */
+function boxRects(b, h, tf, tw, hs, ts, nf, nw) {
+  const R = [], hw = h - 2 * tf, bi = b - 2 * tw;
+  R.push([h / 2 - tf / 2, 0, tf / 2, b / 2], [-h / 2 + tf / 2, 0, tf / 2, b / 2]);
+  R.push([0, b / 2 - tw / 2, hw / 2, tw / 2], [0, -b / 2 + tw / 2, hw / 2, tw / 2]);
+  for (let k = 0; k < nf; k++) {
+    const cb = -bi / 2 + bi * (k + 1) / (nf + 1);
+    R.push([h / 2 - tf - hs / 2, cb, hs / 2, ts / 2], [-h / 2 + tf + hs / 2, cb, hs / 2, ts / 2]);
+  }
+  for (let k = 0; k < nw; k++) {
+    const cn = -hw / 2 + hw * (k + 1) / (nw + 1);
+    R.push([cn, b / 2 - tw - hs / 2, ts / 2, hs / 2], [cn, -b / 2 + tw + hs / 2, ts / 2, hs / 2]);
+  }
+  return R;
+}
+const rectArea = R => R.reduce((s, r) => s + 4 * r[2] * r[3], 0);
+const rectI = R => R.reduce((s, r) => s + (2 * r[3]) * (2 * r[2]) ** 3 / 12 + 4 * r[2] * r[3] * r[0] * r[0], 0);
+const shapeArea = pts => Math.abs(THREE.ShapeUtils.area(pts.map(p => new THREE.Vector2(p[0], p[1]))));
+function extrudeX(outline, holes, L, steps = 1) {
+  const sh = new THREE.Shape(outline.map(p => new THREE.Vector2(-p[0], p[1])));
+  for (const h of holes) sh.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(-p[0], p[1]))));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: L, steps, bevelEnabled: false });
+  g.rotateY(QTURN);                     // extrusion now runs along +x, profile (z, y)
+  return g;
+}
+
+/* ---------------- element registry ---------------- */
+const EL = [];
+function add(obj, o = {}) {
+  scene.add(obj); obj.updateMatrixWorld(true);
+  const e = Object.assign({ obj, cat: 'concrete', grp: null, key: null, ex: null, w: null, wOut: null, kind: 'drop', lowerH: 6, lift: false, q: null, inst: null }, o);
+  e.home = obj.position.clone();
+  if (!e.c) e.c = new THREE.Box3().setFromObject(obj).getCenter(new V3());
+  EL.push(e);
+  return e;
+}
+
+/* ---------------- bar schedule (built while the bars are generated) ---------------- */
+const SCHED = {};
+const kgm = d => HALFTURN * (d / 1000) ** 2 / 4 * 7850;      // kg per metre, d in mm
+function sch(mark, desc, d, L, shape, n) {
+  const r = SCHED[mark] || (SCHED[mark] = { mark, desc, d, L, shape, n: 0 });
+  r.n += n; return r;
+}
+
+/* ---------------- ground, cut-away pit, water, embankments ---------------- */
+{
+  const PX = 88, PZ = 13, PD = 24;
+  const outer = new THREE.Shape([new THREE.Vector2(-700, -700), new THREE.Vector2(700, -700), new THREE.Vector2(700, 700), new THREE.Vector2(-700, 700)]);
+  // shape y = -z after the rotation; the hole covers the pit and the whole strip in front of it
+  outer.holes.push(new THREE.Path([new THREE.Vector2(-PX, -700), new THREE.Vector2(-PX, PZ), new THREE.Vector2(PX, PZ), new THREE.Vector2(PX, -700)]));
+  const gg = new THREE.ShapeGeometry(outer); gg.rotateX(-QTURN);
+  scene.add(new THREE.Mesh(gg, mat.ground));
+  const fg = new THREE.PlaneGeometry(2 * PX, 700 - PZ); fg.rotateX(-QTURN); fg.translate(0, 0, (700 + PZ) / 2);
+  scene.add(new THREE.Mesh(fg, mat.front));
+  const pit = new THREE.Mesh(box(-PX, PX, -PD, 0, -PZ, PZ), mat.pit); scene.add(pit);
+  const lp = [];
+  const fp = [];
+  for (let x = -300; x <= 300; x += 10) {
+    if (Math.abs(x) < PX) { lp.push(x, 0.02, -700, x, 0.02, -PZ); fp.push(x, 0.02, PZ, x, 0.02, 700); }
+    else lp.push(x, 0.02, -700, x, 0.02, 700);
+  }
+  for (let z = -300; z <= 300; z += 10) {
+    if (Math.abs(z) < PZ) lp.push(-700, 0.02, z, -PX, 0.02, z, PX, 0.02, z, 700, 0.02, z);
+    else if (z > PZ) { lp.push(-700, 0.02, z, -PX, 0.02, z, PX, 0.02, z, 700, 0.02, z); fp.push(-PX, 0.02, z, PX, 0.02, z); }
+    else lp.push(-700, 0.02, z, 700, 0.02, z);
+  }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+  scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.045, depthWrite: false })));
+  const flg = new THREE.BufferGeometry(); flg.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
+  scene.add(new THREE.LineSegments(flg, mat.frontLine));
+  const rimP = [-PX, 0.03, -PZ, PX, 0.03, -PZ, PX, 0.03, -PZ, PX, 0.03, PZ, PX, 0.03, PZ, -PX, 0.03, PZ, -PX, 0.03, PZ, -PX, 0.03, -PZ];
+  for (const y of [-5, -11, -17]) rimP.push(-PX, y, -PZ + 0.02, PX, y, -PZ + 0.02);
+  for (const s of [-1, 1]) rimP.push(s * PX, 0, -PZ, s * PX, -PD, -PZ, s * PX, -PD, -PZ, s * PX, -PD, PZ);
+  rimP.push(-PX, -PD, -PZ, PX, -PD, -PZ);
+  const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rimP, 3));
+  scene.add(new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xe9b872, transparent: true, opacity: 0.22, depthWrite: false })));
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(76, 1400), mat.water); water.rotation.x = -QTURN; water.position.y = 0.6; water.renderOrder = 5; scene.add(water);
+  for (const s of [-1, 1]) {
+    const prof = [[0, 0], [0, DECK], [38, DECK], [56, 0]].map(([u, y]) => [s * (80.5 + u), y]);
+    const sh = new THREE.Shape(prof.map(([x, y]) => new THREE.Vector2(x, y)));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 20, bevelEnabled: false }); g.translate(0, 0, -10);
+    const m = new THREE.Mesh(g, mat.emb); addEdges(m, g, 20); scene.add(m);
+    const road = new THREE.Mesh(box(s > 0 ? 80.5 : -118.5, s > 0 ? 118.5 : -80.5, DECK, DECK + 0.05, -CARR, CARR), mat.asph); scene.add(road);
+  }
+}
+
+/* ---------------- substructure ---------------- */
+// Piles: P1 and P2 have 2 × 3 bored piles; each abutment has a row of 4.
+const PILE_L = 18, PILE_R = 0.6;
+const pileSites = [];
+for (const P of [XP1, XP2]) for (const dx of [-1.65, 1.65]) for (const dz of [-3.3, 0, 3.3]) pileSites.push({ x: P + dx, z: dz, yTop: -1.9 });
+for (const A of [XA, XB]) for (const dz of [-6.45, -2.15, 2.15, 6.45]) pileSites.push({ x: A + (A < 0 ? 0.2 : -0.2), z: dz, yTop: -1.2 });
+const FEAT = 5; // featured pile in chapter 4: P1, front row, downstream side
+class Helix extends THREE.Curve {
+  constructor(r, y0, y1, turns) { super(); this.r = r; this.y0 = y0; this.y1 = y1; this.turns = turns; }
+  getPoint(t, tg = new V3()) { const a = t * this.turns * TAU; return tg.set(this.r * Math.cos(a), this.y0 + (this.y1 - this.y0) * t, this.r * Math.sin(a)); }
+}
+const CAGE = { nb: 20, d: 25, rc: 0.5, sd: 10, pitch: 0.15 };
+function pileCage(L) {
+  const g = new THREE.Group();
+  const y0 = 0.9, y1 = -L + 0.1, list = [];
+  for (let i = 0; i < CAGE.nb; i++) {
+    const a = i / CAGE.nb * TAU, x = CAGE.rc * Math.cos(a), z = CAGE.rc * Math.sin(a);
+    list.push({ a: new V3(x, y0, z), b: new V3(x, y1, z), d: CAGE.d / 1000 });
+  }
+  const bars = rods(list); g.add(bars);
+  const rs = CAGE.rc + CAGE.d / 2000 + CAGE.sd / 2000, sy0 = -0.05;
+  const turns = (sy0 - y1) / CAGE.pitch, segs = Math.ceil(turns * 12);
+  const tube = new THREE.TubeGeometry(new Helix(rs, sy0, y1, turns), segs, 0.012, 4, false);
+  const sp = new THREE.Mesh(tube, mat.rebar); g.add(sp);
+  const Lsp = turns * Math.hypot(TAU * rs, CAGE.pitch);
+  sch('01', 'Pile, longitudinal', CAGE.d, y0 - y1, 'Straight', CAGE.nb);
+  sch('02', 'Pile, spiral', CAGE.sd, Lsp, 'Helix', 1);
+  return { g, bars, sp, segs, t: (CAGE.nb * kgm(CAGE.d) * (y0 - y1) + kgm(CAGE.sd) * Lsp) / 1000 };
+}
+const piles = pileSites.map((ps, i) => {
+  const cage = pileCage(PILE_L); cage.g.position.set(ps.x, ps.yTop, ps.z);
+  const eC = add(cage.g, { cat: 'rebar', grp: 'pile', kind: 'lower', lowerH: 24, lift: true, w: win('piles', i / 20, (i + 0.45) / 20), q: { rebar: cage.t } });
+  const pg = new THREE.CylinderGeometry(PILE_R, PILE_R, PILE_L, 28, 1); pg.translate(0, PILE_L / 2, 0);
+  const pm = new THREE.Mesh(pg, mat.conc); pm.position.set(ps.x, ps.yTop - PILE_L, ps.z); addEdges(pm, pg);
+  const eP = add(pm, { kind: 'grow', w: win('piles', (i + 0.45) / 20, (i + 1) / 20), q: { conc: HALFTURN * PILE_R * PILE_R * PILE_L } });
+  return { ps, cage, eC, eP };
+});
+
+// Pile caps (piers) and footings (abutments)
+function meshLayer(cx, cz, X, Z, y, d, sp, cov) {
+  const lx = X - 2 * cov, lz = Z - 2 * cov;
+  const nx = Math.floor(lx / sp + 1e-6) + 1, nz = Math.floor(lz / sp + 1e-6) + 1, list = [];
+  for (let i = 0; i < nx; i++) { const x = cx + (i - (nx - 1) / 2) * sp; list.push({ a: new V3(x, y, cz - lz / 2), b: new V3(x, y, cz + lz / 2), d: d / 1000 }); }
+  for (let j = 0; j < nz; j++) { const z = cz + (j - (nz - 1) / 2) * sp; list.push({ a: new V3(cx - lx / 2, y + d / 1000, z), b: new V3(cx + lx / 2, y + d / 1000, z), d: d / 1000 }); }
+  return { list, nx, nz, lx, lz };
+}
+const CAP = { X: 5.5, Z: 9.0, T: 2.2, yb: -1.9, d: 20, sp: 0.15, cov: 0.075 };
+const caps = [XP1, XP2].map((P, k) => {
+  const m = concMesh(box(P - CAP.X / 2, P + CAP.X / 2, CAP.yb, CAP.yb + CAP.T, -CAP.Z / 2, CAP.Z / 2), new V3(P, CAP.yb, 0));
+  const bot = meshLayer(P, 0, CAP.X, CAP.Z, CAP.yb + CAP.cov + 0.01, CAP.d, CAP.sp, CAP.cov);
+  const top = meshLayer(P, 0, CAP.X, CAP.Z, CAP.yb + CAP.T - CAP.cov - 0.01 - CAP.d / 1000, CAP.d, CAP.sp, CAP.cov);
+  sch('03', 'Cap bottom, transverse', CAP.d, bot.lz, 'Straight', bot.nx);
+  sch('04', 'Cap bottom, longitudinal', CAP.d, bot.lx, 'Straight', bot.nz);
+  sch('05', 'Cap top, transverse', CAP.d, top.lz, 'Straight', top.nx);
+  sch('06', 'Cap top, longitudinal', CAP.d, top.lx, 'Straight', top.nz);
+  const tLayer = (bot.nx * bot.lz + bot.nz * bot.lx) * kgm(CAP.d) / 1000;
+  const mb = rods(bot.list), mt = rods(top.list);
+  const eB = add(mb, { cat: 'rebar', grp: 'cap', lift: true, w: win('caps', k / 4, (k + 0.2) / 4), q: { rebar: tLayer } });
+  const eT = add(mt, { cat: 'rebar', grp: 'cap', lift: true, w: win('caps', (k + 0.18) / 4, (k + 0.4) / 4), q: { rebar: tLayer } });
+  const eM = add(m, { kind: 'grow', w: win('caps', (k + 0.4) / 4, (k + 1) / 4), q: { conc: CAP.X * CAP.Z * CAP.T } });
+  return { mb, mt, nb: bot.list.length, nt: top.list.length, eB, eT, eM };
+});
+[XA, XB].forEach((A, k) => {
+  const x0 = A < 0 ? -81.8 : 77.8;
+  const m = concMesh(box(x0, x0 + 4, -1.2, 0.3, -8.6, 8.6), new V3(x0 + 2, -1.2, 0));
+  add(m, { kind: 'grow', w: win('caps', (2 + k + 0.1) / 4, (3 + k) / 4), q: { conc: 4 * 17.2 * 1.5 } });
+});
+
+// Piers: two Ø1.6 columns, crosshead, bearings
+const COL = { r: 0.8, nb: 24, d: 32, rb: 0.722, ld: 12, lsp: 0.2, rl: 0.744, y0: 0.3, y1: 7.8 };
+const XH = { hx: 1.6, z: 7.0, y0: 7.8, y1: 9.6, nb: 12, d: 25, ld: 12, nl: 70 };
+const piers = [XP1, XP2].map((P, k) => {
+  const W = (a, b) => win('piers', (k + a) / 4, (k + b) / 4);
+  const s = P < 0 ? -1 : 1;
+  const cols = [-3, 3].map(zc => {
+    const list = [];
+    for (let i = 0; i < COL.nb; i++) {
+      const a = i / COL.nb * TAU, x = P + COL.rb * Math.cos(a), z = zc + COL.rb * Math.sin(a);
+      list.push({ a: new V3(x, -1.2, z), b: new V3(x, 9.0, z), d: COL.d / 1000 });
+    }
+    sch('07', 'Column, vertical', COL.d, 10.2, 'Straight', COL.nb);
+    const mv = rods(list);
+    const centers = []; const nh = Math.floor((7.7 - 0.4) / COL.lsp + 1e-6) + 1;
+    for (let j = 0; j < nh; j++) centers.push(new V3(P, 0.4 + j * COL.lsp, zc));
+    const Lh = TAU * COL.rl + 0.45;
+    sch('08', 'Column, link', COL.ld, Lh, 'Hoop', nh);
+    const mh = hoops(COL.rl, COL.ld / 1000, centers);
+    const eV = add(mv, { cat: 'rebar', grp: 'col', lift: true, w: W(0, 0.15), q: { rebar: COL.nb * 10.2 * kgm(COL.d) / 1000 } });
+    const eH = add(mh, { cat: 'rebar', grp: 'col', w: W(0.1, 0.25), q: { rebar: nh * Lh * kgm(COL.ld) / 1000 } });
+    const cg = new THREE.CylinderGeometry(COL.r, COL.r, COL.y1 - COL.y0, 32, 1); cg.translate(0, (COL.y1 - COL.y0) / 2, 0);
+    const cm = new THREE.Mesh(cg, mat.conc); cm.position.set(P, COL.y0, zc); addEdges(cm, cg);
+    const eCc = add(cm, { kind: 'grow', w: W(0.27, 0.5), q: { conc: HALFTURN * COL.r * COL.r * (COL.y1 - COL.y0) } });
+    return { mv, mh, nh, eV, eH, eCc, zc };
+  });
+  // crosshead bars: longitudinal (along z) top and bottom, plus closed links
+  const xl = [];
+  for (const y of [XH.y0 + 0.08, XH.y1 - 0.08]) for (let i = 0; i < XH.nb; i++) {
+    const x = P + (i - (XH.nb - 1) / 2) * 0.27;
+    xl.push({ a: new V3(x, y, -6.95), b: new V3(x, y, 6.95), d: XH.d / 1000 });
+  }
+  sch('09', 'Crosshead, longitudinal', XH.d, 13.9, 'Straight', 2 * XH.nb);
+  const lx = 1.52, ly0 = XH.y0 + 0.07, ly1 = XH.y1 - 0.07;
+  for (let j = 0; j < XH.nl; j++) {
+    const z = -6.9 + j * 0.2, c = [[P - lx, ly0], [P + lx, ly0], [P + lx, ly1], [P - lx, ly1]];
+    for (let q = 0; q < 4; q++) xl.push({ a: new V3(c[q][0], c[q][1], z), b: new V3(c[(q + 1) % 4][0], c[(q + 1) % 4][1], z), d: XH.ld / 1000 });
+  }
+  const Ll = 2 * (2 * lx + (ly1 - ly0)) + 0.24;
+  sch('10', 'Crosshead, link', XH.ld, Ll, 'Link', XH.nl);
+  const xbars = rods(xl);
+  const eXB = add(xbars, { cat: 'rebar', grp: 'xh', lift: true, w: W(0.52, 0.66), q: { rebar: (2 * XH.nb * 13.9 * kgm(XH.d) + XH.nl * Ll * kgm(XH.ld)) / 1000 } });
+  const xm = concMesh(box(P - XH.hx, P + XH.hx, XH.y0, XH.y1, -XH.z, XH.z), new V3(P, XH.y0, 0));
+  const eXM = add(xm, { kind: 'grow', w: W(0.66, 0.88), q: { conc: 2 * XH.hx * 2 * XH.z * (XH.y1 - XH.y0) } });
+  const bg = new THREE.Group();
+  for (const [dx, z] of [[-0.8 * s, 6], [-0.8 * s, -6], [0.8 * s, 4.225], [0.8 * s, -4.225]]) {
+    const b = new THREE.Mesh(box(-0.4, 0.4, 9.6, 10.0, -0.4, 0.4), mat.bearing); b.position.set(P + dx, 0, z); bg.add(b);
+  }
+  const eBr = add(bg, { cat: 'bearing', lift: true, w: W(0.88, 1) });
+  return { P, cols, xbars, eXB, eXM, eBr };
+});
+
+// Abutments: wall + ballast wall, bars on both faces
+[XA, XB].forEach((A, k) => {
+  const W = (a, b) => win('piers', (2 + k + a) / 4, (2 + k + b) / 4);
+  const xa = A < 0 ? -80.5 : 78.9, xb = xa + 1.6;
+  const bx0 = A < 0 ? -80.5 : 80.05, bx1 = bx0 + 0.45;
+  const g = mergeGeometries([box(xa, xb, 0.3, 9.6, -8.6, 8.6), box(bx0, bx1, 9.6, DECK, -8.6, 8.6)]);
+  const vol = 1.6 * 17.2 * 9.3 + 0.45 * 17.2 * (DECK - 9.6);
+  const m = concMesh(g, new V3((xa + xb) / 2, 0.3, 0));
+  const bl = [];
+  for (const xf of [xa + 0.07, xb - 0.07]) {
+    for (let i = 0; i < 86; i++) { const z = (i - 42.5) * 0.2; bl.push({ a: new V3(xf, -0.9, z), b: new V3(xf, 9.5, z), d: 0.02 }); }
+    const xh = xf + (xf < (xa + xb) / 2 ? 0.035 : -0.035);
+    for (let j = 0; j < 36; j++) { const y = 0.5 + j * 0.25; bl.push({ a: new V3(xh, y, -8.5), b: new V3(xh, y, 8.5), d: 0.016 }); }
+  }
+  sch('13', 'Abutment wall, vertical', 20, 10.4, 'Straight', 172);
+  sch('14', 'Abutment wall, horizontal', 16, 17.0, 'Straight', 72);
+  const wb = rods(bl);
+  add(wb, { cat: 'rebar', grp: 'wall', lift: true, w: W(0, 0.35), q: { rebar: (172 * 10.4 * kgm(20) + 72 * 17 * kgm(16)) / 1000 } });
+  add(m, { kind: 'grow', w: W(0.35, 0.85), q: { conc: vol } });
+  const bg = new THREE.Group();
+  for (const z of [-4.225, 4.225]) { const b = new THREE.Mesh(box(-0.4, 0.4, 9.6, 10.0, -0.4, 0.4), mat.bearing); b.position.set(A < 0 ? -79.4 : 79.4, 0, z); bg.add(b); }
+  add(bg, { cat: 'bearing', lift: true, w: W(0.85, 1) });
+});
+
+/* ---------------- approach spans: single-cell post-tensioned box girders ---------------- */
+const GIRDER_OUT = [[-8.6, 2.0], [8.6, 2.0], [8.6, 1.8], [4.45, 1.58], [4.45, 0], [-4.45, 0], [-4.45, 1.58], [-8.6, 1.8]];
+const GIRDER_VOID = [[-3.6, 1.73], [3.6, 1.73], [4.0, 1.45], [4.0, 0.38], [3.7, 0.22], [-3.7, 0.22], [-4.0, 0.38], [-4.0, 1.45]];
+const GA = shapeArea(GIRDER_OUT) - shapeArea(GIRDER_VOID), GV = shapeArea(GIRDER_VOID);
+const TEND = { end: [1.55, 1.30, 1.05, 0.80], mid: [0.36, 0.24, 0.36, 0.24], webz: 4.225, strands: 19, strandA: 150 };
+const tendonInfo = [];
+const spans = [[-79.95, -48.05], [48.05, 79.95]].map(([x0, x1], k) => {
+  const L = x1 - x0;
+  const g0 = extrudeX(GIRDER_OUT, [GIRDER_VOID], L);
+  const dia = [box(0, 1.0, 0.22, 1.73, -4.0, 4.0).toNonIndexed(), box(L - 1.0, L, 0.22, 1.73, -4.0, 4.0).toNonIndexed()];
+  const gg = mergeGeometries([g0, ...dia]); gg.translate(x0, SOFFIT, 0);
+  const gm = concMesh(gg, new V3((x0 + x1) / 2, SOFFIT, 0));
+  // sparse longitudinal bars in top and bottom slabs
+  const bl = [];
+  for (let i = 0; i < 57; i++) { const z = (i - 28) * 0.3; bl.push({ a: new V3(x0 + 0.05, DECK - 0.06, z), b: new V3(x1 - 0.05, DECK - 0.06, z), d: 0.016 }); }
+  for (let i = 0; i < 29; i++) { const z = (i - 14) * 0.3; bl.push({ a: new V3(x0 + 0.05, SOFFIT + 0.06, z), b: new V3(x1 - 0.05, SOFFIT + 0.06, z), d: 0.016 }); }
+  sch('11', 'Girder, top slab', 16, L - 0.1, 'Straight', 57);
+  sch('12', 'Girder, bottom slab', 16, L - 0.1, 'Straight', 29);
+  const gb = rods(bl);
+  // tendons: 4 per web, parabolic vertical profile
+  const tg = new THREE.Group(), tubes = [];
+  for (const side of [1, -1]) for (let i = 0; i < 4; i++) {
+    const zc = side * (TEND.webz + (i % 2 ? 0.1 : -0.1)), pts = [];
+    for (let j = 0; j <= 48; j++) { const xi = j / 48; pts.push(new V3(x0 + 0.05 + (L - 0.1) * xi, SOFFIT + TEND.mid[i] + (TEND.end[i] - TEND.mid[i]) * (2 * xi - 1) ** 2, zc)); }
+    let len = 0; for (let j = 1; j < pts.length; j++) len += pts[j].distanceTo(pts[j - 1]);
+    const tm = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.07, 6, false), mat.tendon);
+    tg.add(tm); tubes.push(tm);
+    for (const p of [pts[0], pts[pts.length - 1]]) { const a = new THREE.Mesh(box(-0.03, 0.03, -0.16, 0.16, -0.16, 0.16), mat.anchor); a.position.copy(p); tg.add(a); }
+    if (k === 0 && side === 1) tendonInfo.push({ i, end: TEND.end[i], mid: TEND.mid[i], len, pts });
+  }
+  const eG = add(gm, { kind: 'grow', w: win('approach', 0.35, 0.55), q: { conc: GA * L + GV * 2 * 1.0 } });
+  const eB = add(gb, { cat: 'rebar', grp: 'gird', lift: true, w: win('approach', 0.08, 0.24), q: { rebar: 86 * (L - 0.1) * kgm(16) / 1000 } });
+  const eT = add(tg, { cat: 'tendon', grp: 'tend', w: win('approach', 0.2, 0.35) });
+  // falsework (temporary)
+  const fx = [], fz = [-4, -2, 0, 2, 4], gs = [];
+  for (let i = 0; i < 16; i++) fx.push(x0 + 1 + i * (L - 2) / 15);
+  for (const x of fx) for (const z of fz) gs.push(beamGeo(new V3(x, 0, z), new V3(x, SOFFIT - 0.1, z), 0.12));
+  for (const z of fz) for (const y of [3.3, 6.6, 9.75]) gs.push(beamGeo(new V3(fx[0], y, z), new V3(fx[15], y, z), 0.1));
+  for (const x of fx) gs.push(beamGeo(new V3(x, 9.84, -4.6), new V3(x, 9.84, 4.6), 0.12));
+  const fm = new THREE.Mesh(mergeGeometries(gs), mat.temp);
+  add(fm, { cat: 'temp', kind: 'grow', lift: true, w: win('approach', 0, 0.08), wOut: win('approach', 0.88, 1) });
+  return { x0, x1, L, eG, eB, eT, tubes };
+});
+
+/* ---------------- main span: steel tied arch ---------------- */
+const RIB = { b: 1.4, h: 2.0, tf: 0.040, tw: 0.032, hs: 0.24, ts: 0.024, nf: 3, nw: 3 };
+const TIE = { b: 1.2, h: 2.0, tf: 0.036, tw: 0.028, hs: 0.20, ts: 0.020, nf: 3, nw: 2 };
+const ribR = boxRects(RIB.b, RIB.h, RIB.tf, RIB.tw, RIB.hs, RIB.ts, RIB.nf, RIB.nw);
+const tieR = boxRects(TIE.b, TIE.h, TIE.tf, TIE.tw, TIE.hs, TIE.ts, TIE.nf, TIE.nw);
+const ribA = rectArea(ribR), tieA = rectArea(tieR);
+// arc length of the parabolic rib, then 12 segments of equal arc length
+const NSA = 4000, ARCX = [], ARCS = [0];
+for (let i = 0; i <= NSA; i++) { ARCX.push(-XS + 2 * XS * i / NSA); if (i) ARCS.push(ARCS[i - 1] + Math.hypot(ARCX[i] - ARCX[i - 1], archY(ARCX[i]) - archY(ARCX[i - 1]))); }
+const ARC = ARCS[NSA];
+const xAtS = s => { let lo = 0, hi = NSA; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (ARCS[mid] < s) lo = mid; else hi = mid; } const f = (s - ARCS[lo]) / (ARCS[hi] - ARCS[lo] || 1); return lerp(ARCX[lo], ARCX[hi], f); };
+const NSEG = 12;
+const SEGX = Array.from({ length: NSEG + 1 }, (_, j) => xAtS(ARC * j / NSEG));
+const segArc = j => ARC / NSEG;
+const ribSegs = [];
+for (let j = 0; j < NSEG; j++) {
+  const p = Math.min(j, NSEG - 1 - j);                    // erection pair: S1+S12 first, S6+S7 last
+  const xa = SEGX[j] + (j ? 0.025 : 0), xb = SEGX[j + 1] - (j < NSEG - 1 ? 0.025 : 0);
+  const pts = []; for (let i = 0; i <= 14; i++) { const x = lerp(xa, xb, i / 14); pts.push([x, archY(x)]); }
+  const w = p < 5 ? win('ribs', (p + 0.25) / 5, (p + 1) / 5) : win('closure', 0.05, 0.6);
+  const es = [-RIBZ, RIBZ].map(z => add(new THREE.Mesh(sweep(pts, z, ribR), mat.steel), { cat: 'steel', key: 'steel', ex: new V3(0, 4, 0), lift: true, w, q: { steel: ribA * segArc(j) * STEEL_RHO } }));
+  ribSegs.push({ j, p, es, xm: (SEGX[j] + SEGX[j + 1]) / 2 });
+}
+// tie girders, cross girders, deck plate, U-ribs, footway brackets and edge stringers in 8 erection segments
+const TSEG = [-47.95, -36, -24, -12, 0, 12, 24, 36, 47.95];
+const CGX = [-XS]; for (let i = -11; i <= 11; i++) CGX.push(i * 4); CGX.push(XS);
+const CG = { tw: 0.016, y0: 10.8, yf: 10.825, y1: DECK - 0.016, bf: 0.4, z: 5.4 };
+const cgGeo = mergeGeometries([box(-CG.tw / 2, CG.tw / 2, CG.yf, CG.y1, -CG.z, CG.z), box(-CG.bf / 2, CG.bf / 2, CG.y0, CG.yf, -CG.z, CG.z)]);
+const cgVol = (CG.tw * (CG.y1 - CG.yf) + CG.bf * (CG.yf - CG.y0)) * 2 * CG.z;
+const UR = [[-0.15, 0], [-0.09, -0.28], [0.09, -0.28], [0.15, 0], [0.142, 0], [0.084, -0.272], [-0.084, -0.272], [-0.142, 0]];
+const urA = shapeArea(UR), URZ = Array.from({ length: 18 }, (_, i) => (i - 8.5) * 0.6);
+const BR = { t: 0.014, z0: 6.6, z1: 8.45, y0: 11.5 };
+const brGeo = mergeGeometries([box(-BR.t / 2, BR.t / 2, BR.y0, DECK - 0.016, BR.z0, BR.z1), box(-0.1, 0.1, DECK - 0.016, DECK, BR.z0, BR.z1)]);
+const brVol = BR.t * (DECK - 0.016 - BR.y0) * (BR.z1 - BR.z0) + 0.2 * 0.016 * (BR.z1 - BR.z0);
+const stA = 0.012 * 0.484 + 2 * 0.15 * 0.014;
+const deckSegs = [];
+for (let k = 0; k < 8; k++) {
+  const x0 = TSEG[k] + 0.01, x1 = TSEG[k + 1] - 0.01, L = x1 - x0, sx = Math.ceil(L / 1.5);
+  const wk = a => win('ties', 0.08 + 0.92 * (k + a) / 8, 0.08 + 0.92 * (k + a + 0.4) / 8);
+  const e = {};
+  e.ties = [-RIBZ, RIBZ].map(z => add(new THREE.Mesh(sweep(linPts(x0, x1, SOFFIT + TIE.h / 2), z, tieR), mat.steel), { cat: 'steel', key: 'steel', ex: new V3(0, -0.6, Math.sign(z) * 3), lift: true, w: wk(0), q: { steel: tieA * L * STEEL_RHO } }));
+  const cx = CGX.filter(x => x >= TSEG[k] && (x < TSEG[k + 1] || k === 7));
+  const cm = new THREE.InstancedMesh(cgGeo, mat.steel, cx.length);
+  cx.forEach((x, i) => { _m.makeTranslation(x, 0, 0); cm.setMatrixAt(i, _m); });
+  e.cg = add(cm, { cat: 'steel', key: 'steel', ex: new V3(0, -3, 0), lift: true, w: wk(0.3), q: { steel: cx.length * cgVol * STEEL_RHO } });
+  const dp = new THREE.Mesh(box(x0, x1, DECK - 0.016, DECK, -CG.z, CG.z, sx), mat.steel);
+  e.dp = add(dp, { cat: 'steel', key: 'steel', ex: new V3(0, 0, 0), lift: true, w: wk(0.55), q: { steel: L * 2 * CG.z * 0.016 * STEEL_RHO } });
+  const ug = extrudeX(UR, [], L, sx); ug.translate(x0, DECK - 0.016, 0);
+  const um = new THREE.InstancedMesh(ug, mat.steel, URZ.length);
+  URZ.forEach((z, i) => { _m.makeTranslation(0, 0, z); um.setMatrixAt(i, _m); });
+  e.ur = add(um, { cat: 'steel', key: 'steel', ex: new V3(0, -1.6, 0), w: wk(0.55), q: { steel: URZ.length * urA * L * STEEL_RHO } });
+  const bm = new THREE.InstancedMesh(brGeo, mat.steel, cx.length * 2);
+  cx.forEach((x, i) => { _m.makeTranslation(x, 0, 0); bm.setMatrixAt(2 * i, _m); _m.makeRotationY(HALFTURN); _m.setPosition(x, 0, 0); bm.setMatrixAt(2 * i + 1, _m); });
+  const sg = [];
+  for (const s of [-1, 1]) {
+    const zw = s * 8.456;
+    sg.push(box(x0, x1, BR.y0, DECK - 0.016, zw - 0.006, zw + 0.006, sx));
+    for (const y of [BR.y0, DECK - 0.03]) sg.push(box(x0, x1, y, y + 0.014, Math.min(zw, zw - s * 0.15), Math.max(zw, zw - s * 0.15), sx));
+  }
+  const sm = new THREE.Mesh(mergeGeometries(sg), mat.steel);
+  const brg = new THREE.Group(); brg.add(bm, sm);
+  e.br = add(brg, { cat: 'steel', key: 'steel', ex: new V3(0, -1.2, 0), w: wk(0.6), q: { steel: (cx.length * 2 * brVol + 2 * stA * L) * STEEL_RHO } });
+  deckSegs.push(e);
+}
+// hangers every 6 m, installed in symmetric pairs from the crown outwards
+const HXS = []; for (let i = -7; i <= 7; i++) HXS.push(i * 6);
+const HORDER = [...HXS].sort((a, b) => Math.abs(a) - Math.abs(b) || a - b);
+const HANG = { r: 0.045 };
+const hangerList = [];
+HORDER.forEach((x, step) => { for (const z of [-RIBZ, RIBZ]) { const top = archY(x) - (RIB.h / 2) * Math.sqrt(1 + archDY(x) ** 2); hangerList.push({ x, z, y0: DECK, y1: top, L: top - DECK, step }); } });
+const hgGeo = new THREE.CylinderGeometry(0.06, 0.06, 1, 8, 6, true); hgGeo.translate(0, 0.5, 0);
+const hangers = new THREE.InstancedMesh(hgGeo, mat.hanger, hangerList.length);
+const STEELC = new THREE.Color(0xb4c3d1);
+hangerList.forEach((h, i) => { _m.compose(new V3(h.x, h.y0, h.z), new THREE.Quaternion(), new V3(1, h.L, 1)); hangers.setMatrixAt(i, _m); hangers.setColorAt(i, STEELC); });
+const hangerLen = hangerList.reduce((s, h) => s + h.L, 0);
+const eHang = add(hangers, { cat: 'steel', key: 'steel', ex: new V3(0, 2, 0), lift: true, w: win('hangers', 0, 1 / 15), inst: hangerList.map(h => win('hangers', h.step / 15, (h.step + 1) / 15)[0]), q: { steel: HALFTURN * HANG.r ** 2 * hangerLen * STEEL_RHO } });
+// X wind bracing between the ribs over the middle third
+const BRX = [-16, -8, 0, 8, 16], BRZ = RIBZ - RIB.b / 2, BTUBE = { D: 0.7, t: 0.016 };
+const brList = [];
+for (const x of BRX) brList.push({ a: new V3(x, archY(x), -BRZ), b: new V3(x, archY(x), BRZ), d: BTUBE.D });
+for (let i = 0; i < BRX.length - 1; i++) {
+  const xa = BRX[i], xb = BRX[i + 1];
+  brList.push({ a: new V3(xa, archY(xa), -BRZ), b: new V3(xb, archY(xb), BRZ), d: BTUBE.D }, { a: new V3(xa, archY(xa), BRZ), b: new V3(xb, archY(xb), -BRZ), d: BTUBE.D });
+}
+const brLen = brList.reduce((s, m) => s + m.a.distanceTo(m.b), 0);
+const bracing = rods(brList, mat.steel, UNITROD, d => d / 2);
+const eBrace = add(bracing, { cat: 'steel', key: 'steel', ex: new V3(0, 6, 0), lift: true, w: win('closure', 0.6, 1), q: { steel: HALFTURN * (BTUBE.D - BTUBE.t) * BTUBE.t * brLen * STEEL_RHO } });
+
+/* ---------------- temporary works ---------------- */
+{
+  const tg = towerGeo(SOFFIT - 0.05, 2.0), grp = new THREE.Group();
+  for (const x of [-36, -24, -12, 0, 12, 24, 36]) for (const z of [-RIBZ, RIBZ]) { const m = new THREE.Mesh(tg, mat.temp); m.position.set(x, 0, z); grp.add(m); }
+  add(grp, { cat: 'temp', kind: 'grow', lift: true, w: win('ties', 0, 0.08), wOut: win('temp', 0.45, 1) });
+}
+const ribTowers = [];
+for (let j = 1; j < NSEG; j++) {
+  const x = SEGX[j], H = archY(x) - (RIB.h / 2) * Math.sqrt(1 + archDY(x) ** 2) - DECK - 0.05;
+  if (H < 2.5) continue;
+  const g = towerGeo(H, 1.6), grp = new THREE.Group(); grp.position.y = DECK;
+  for (const z of [-RIBZ, RIBZ]) { const m = new THREE.Mesh(g, mat.temp); m.position.set(x, 0, z); grp.add(m); }
+  const p = Math.min(j - 1, NSEG - 1 - j);
+  const w = j === NSEG / 2 ? win('closure', 0, 0.05) : win('ribs', p / 5, (p + 0.25) / 5);
+  ribTowers.push(add(grp, { cat: 'temp', kind: 'grow', lift: true, w, wOut: win('temp', 0, 0.55) }));
+}
+
+/* ---------------- finishes ---------------- */
+const PIECES = [[-79.95, -48.05], [-47.95, -24], [-24, 0], [0, 24], [24, 47.95], [48.05, 79.95]];
+const BARRIER = [[0, 0], [0.45, 0], [0.45, 0.9], [0.2, 0.9], [0.12, 0.3], [0, 0.08]];
+const barA = shapeArea(BARRIER), BZ = 4.78;
+const FW = { L: 1.96, t: 0.15, z0: 6.65, z1: 8.35 };
+const fwGeo = box(-FW.L / 2, FW.L / 2, DECK, DECK + FW.t, FW.z0, FW.z1);
+const postGeo = box(-0.04, 0.04, DECK, DECK + 1.1, -0.04, 0.04);
+PIECES.forEach(([x0, x1], i) => {
+  const L = x1 - x0, sx = Math.ceil(L / 1.5), n = 6;
+  const wf = (a, b) => win('finish', a + (b - a) * i / n, a + (b - a) * (i + 1) / n);
+  const sm = new THREE.Mesh(box(x0, x1, DECK, DECK + 0.08, -CARR, CARR, sx), mat.asph);
+  add(sm, { cat: 'finish', key: 'surf', ex: new V3(0, 7, 0), w: wf(0.78, 1) });
+  for (const s of [-1, 1]) {
+    const prof = BARRIER.map(([u, y]) => [s * (BZ + u), y]);
+    const bg = extrudeX(prof, [], L, sx); bg.translate(x0, DECK, 0);
+    add(new THREE.Mesh(bg, mat.concF), { cat: 'finish', key: 'side', ex: new V3(0, 2, s * 6), lift: true, w: wf(0, 0.36), q: { conc: barA * L } });
+    const nf = Math.floor(L / 2), fm = new THREE.InstancedMesh(fwGeo, mat.concF, nf);
+    for (let k = 0; k < nf; k++) { const x = x0 + 1 + k * (L - 2) / Math.max(1, nf - 1); if (s < 0) { _m.makeRotationY(HALFTURN); _m.setPosition(x, 0, 0); } else _m.makeTranslation(x, 0, 0); fm.setMatrixAt(k, _m); }
+    add(fm, { cat: 'finish', key: 'side', ex: new V3(0, 1.5, s * 8), w: wf(0.3, 0.6), q: { conc: nf * FW.L * FW.t * (FW.z1 - FW.z0) } });
+    const rg = new THREE.Group();
+    const np = Math.floor(L / 2) + 1, pm = new THREE.InstancedMesh(postGeo, mat.rail, np);
+    for (let k = 0; k < np; k++) { _m.makeTranslation(x0 + 0.1 + k * (L - 0.2) / (np - 1), 0, s * 8.45); pm.setMatrixAt(k, _m); }
+    const rails = [];
+    for (const y of [DECK + 0.6, DECK + 1.06]) { const c = new THREE.CylinderGeometry(0.035, 0.035, L, 6, sx); c.rotateZ(QTURN); c.translate((x0 + x1) / 2, y, s * 8.45); rails.push(c); }
+    rg.add(pm, new THREE.Mesh(mergeGeometries(rails), mat.rail));
+    add(rg, { cat: 'finish', key: 'side', ex: new V3(0, 3, s * 10), w: wf(0.55, 0.8) });
+  }
+});
+
+/* ---------------- stylised crawler crane (4D only) ---------------- */
+const crane = (() => {
+  const root = new THREE.Group();
+  for (const s of [-1, 1]) { const t = new THREE.Mesh(new THREE.BoxGeometry(9, 1.2, 1.4), mat.craneDark); t.position.set(0, 0.6, s * 2.4); root.add(t); }
+  const car = new THREE.Mesh(new THREE.BoxGeometry(4, 0.8, 4.2), mat.craneDark); car.position.y = 1.5; root.add(car);
+  const slew = new THREE.Group(); slew.position.y = 1.9; root.add(slew);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(6.5, 2.6, 3.6), mat.crane); body.position.set(-1.2, 1.3, 0); slew.add(body);
+  const cw = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.4, 3.8), mat.craneDark); cw.position.set(-4.8, 1.4, 0); slew.add(cw);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.2, 1.3), mat.crane); cab.position.set(2.2, 1.2, 2.0); slew.add(cab);
+  const boom = new THREE.Group(); boom.position.set(2.0, 2.2, 0); slew.add(boom);
+  const BL = 60, gs = [];
+  const ch = (u, sy, sz) => new V3(u, sy * lerp(0.75, 0.3, u / BL), sz * lerp(0.75, 0.3, u / BL));
+  for (const sy of [-1, 1]) for (const sz of [-1, 1]) gs.push(beamGeo(ch(0, sy, sz), ch(BL, sy, sz), 0.16));
+  for (let i = 0; i < 20; i++) {
+    const u0 = BL * i / 20, u1 = BL * (i + 1) / 20;
+    for (const sz of [-1, 1]) gs.push(beamGeo(ch(u0, -1, sz), ch(u1, 1, sz), 0.07));
+    for (const sy of [-1, 1]) gs.push(beamGeo(ch(u0, sy, -1), ch(u1, sy, 1), 0.07));
+  }
+  boom.add(new THREE.Mesh(mergeGeometries(gs), mat.crane));
+  const tip = new THREE.Object3D(); tip.position.set(BL, 0, 0); boom.add(tip);
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 1, 0], 3));
+  const line = new THREE.Line(lg, new THREE.LineBasicMaterial({ color: 0xf6d7a6 }));
+  const hook = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.1, 0.8), mat.craneDark);
+  scene.add(root, line, hook);
+  return { root, slew, boom, tip, line, hook, BL, x: 0, hy: 20, init: false };
+})();
+
+/* ---------------- analysis (illustrative): arrows and load ---------------- */
+function arrowGeo(len, r, hr, hl) {
+  const s = new THREE.CylinderGeometry(r, r, len - hl, 10); s.translate(0, -hl - (len - hl) / 2, 0);
+  // cone tip at origin pointing +y
+  const c2 = new THREE.ConeGeometry(hr, hl, 16); c2.translate(0, -hl / 2, 0);
+  return mergeGeometries([s, c2]);
+}
+const thrustG = new THREE.Group();
+{
+  const g = arrowGeo(9, 0.22, 0.65, 1.8);
+  for (const sx of [-1, 1]) for (const z of [-RIBZ, RIBZ]) {
+    const t = new V3(-sx, archDY(sx * XS) * -sx, 0).normalize();   // tangent pointing from the springing up the rib
+    const d = t.clone().negate();                                   // thrust acts into the springing
+    const m = new THREE.Mesh(g, mat.arrow);
+    m.quaternion.setFromUnitVectors(UP, d);
+    m.position.set(sx * XS, YSP, z).addScaledVector(t, 1.6).add(new V3(0, 0, z > 0 ? 1.4 : -1.4));
+    thrustG.add(m);
+  }
+  thrustG.visible = false; scene.add(thrustG);
+}
+const loadG = (() => {
+  const g = arrowGeo(2.6, 0.07, 0.24, 0.6); g.rotateX(HALFTURN);
+  const pos = []; for (let x = -42; x <= 42; x += 6) for (const z of [-3, 0, 3]) pos.push([x, z]);
+  const m = new THREE.InstancedMesh(g, mat.load, pos.length);
+  pos.forEach(([x, z], i) => { _m.makeTranslation(x, DECK + 0.25, z); m.setMatrixAt(i, _m); });
+  m.visible = false; scene.add(m); return m;
+})();
+
+/* ---------------- illustrative analysis: tie as a beam on hanger springs ---------------- */
+function gauss(A, b) {
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; if (!f) continue; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  const x = new Array(n).fill(0);
+  for (let r = n - 1; r >= 0; r--) { let s = M[r][n]; for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+  return x;
+}
+const AN = (() => {
+  const xs = [-XS, ...HXS, XS], n = xs.length, N = 2 * n;
+  const K = Array.from({ length: N }, () => new Array(N).fill(0)), F = new Array(N).fill(0);
+  const E = 2.1e8, I = rectI(tieR), EI = E * I, w = LANE_Q * 2 * CARR / 2;
+  for (let e = 0; e < n - 1; e++) {
+    const L = xs[e + 1] - xs[e], c = EI / L ** 3;
+    const k = [[12, 6 * L, -12, 6 * L], [6 * L, 4 * L * L, -6 * L, 2 * L * L], [-12, -6 * L, 12, -6 * L], [6 * L, 2 * L * L, -6 * L, 4 * L * L]];
+    const d = [2 * e, 2 * e + 1, 2 * e + 2, 2 * e + 3];
+    for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) K[d[a]][d[b]] += c * k[a][b];
+    F[d[0]] += w * L / 2; F[d[1]] += w * L * L / 12; F[d[2]] += w * L / 2; F[d[3]] -= w * L * L / 12;
+  }
+  for (let i = 1; i < n - 1; i++) K[2 * i][2 * i] += KS;
+  for (const d of [0, 2 * (n - 1)]) { for (let j = 0; j < N; j++) { K[d][j] = 0; K[j][d] = 0; } K[d][d] = 1; F[d] = 0; }
+  const u = gauss(K, F);
+  const v = xs.map((_, i) => u[2 * i]), th = xs.map((_, i) => u[2 * i + 1]);
+  const vAt = x => {
+    if (x <= xs[0] || x >= xs[n - 1]) return 0;
+    let e = 0; while (x > xs[e + 1]) e++;
+    const L = xs[e + 1] - xs[e], t = (x - xs[e]) / L;
+    return (1 - 3 * t * t + 2 * t ** 3) * v[e] + L * (t - 2 * t * t + t ** 3) * th[e] + (3 * t * t - 2 * t ** 3) * v[e + 1] + L * (-t * t + t ** 3) * th[e + 1];
+  };
+  const R = HXS.map((_, i) => KS * v[i + 1]), sumR = R.reduce((s, r) => s + r, 0);
+  const share = R.map(r => r / sumR * 100);
+  let vmax = 0; for (let x = -XS; x <= XS; x += 0.25) vmax = Math.max(vmax, vAt(x));
+  const amp = [10, 20, 25, 50, 100, 200, 250, 500].filter(a => a * vmax <= 3.2).pop() || 10;
+  for (let k = 0; k < 33; k++) DU.uDV.value[k] = vAt(-48 + 3 * k);
+  const H = w * (2 * XS) ** 2 / (8 * RISE);
+  return { I, EI, w, R, share, vmax, amp, H, smin: Math.min(...share), smax: Math.max(...share) };
+})();
+const rampCol = t => {
+  const a = new THREE.Color(0x5fd0bd), b = new THREE.Color(0xe9b872), c = new THREE.Color(0xff6b3d);
+  return t < 0.5 ? a.lerp(b, t * 2) : b.clone().lerp(c, (t - 0.5) * 2);
+};
+const HCOL = hangerList.map(h => { const i = HXS.indexOf(h.x); return rampCol((AN.share[i] - AN.smin) / (AN.smax - AN.smin || 1)); });
+
+/* ---------------- quantities over the programme (5D) ---------------- */
+const QSTEP = 0.25, NQ = WEEKS / QSTEP + 1;
+const QS = { steel: new Float64Array(NQ), rebar: new Float64Array(NQ), conc: new Float64Array(NQ) }, QT = { steel: 0, rebar: 0, conc: 0 };
+for (const e of EL) {
+  if (!e.q || !e.w) continue;
+  for (const k of Object.keys(e.q)) {
+    const amt = e.q[k]; QT[k] += amt;
+    const [w0, w1] = e.w, dur = Math.max(0.05, w1 - w0);
+    for (let i = 0; i < NQ; i++) QS[k][i] += amt * clamp((i * QSTEP - w0) / dur);
+  }
+}
+const qAt = (k, wk) => { const f = clamp(wk / QSTEP, 0, NQ - 1), i = Math.floor(f), j = Math.min(NQ - 1, i + 1); return lerp(QS[k][i], QS[k][j], f - i); };
+const SCHED_ROWS = Object.values(SCHED).sort((a, b) => a.mark.localeCompare(b.mark));
+const REBAR_T = SCHED_ROWS.reduce((s, r) => s + r.n * kgm(r.d) * r.L, 0) / 1000;
+const BARS_N = SCHED_ROWS.reduce((s, r) => s + r.n, 0);
+const TENDON_N = 16, TENDON_L = tendonInfo.reduce((s, t) => s + t.len, 0) * 4;
+const TENDON_T = TENDON_L * TEND.strands * TEND.strandA / 1e6 * STEEL_RHO;
+const LIFT = EL.filter(e => e.lift && e.w).sort((a, b) => a.w[0] - b.w[0]);
+
+/* ---------------- labels (HTML, projected) ---------------- */
+const labelsEl = byId('labels');
+const LBL = {};
+function mkLabel(id, html, cls, posFn) {
+  const d = document.createElement('div'); d.className = 'lb ' + (cls || ''); d.innerHTML = html; labelsEl.appendChild(d);
+  LBL[id] = { d, posFn, on: false, vis: true };
+}
+const dot = c => `<i style="background:${c}"></i>`;
+[['A', XA], ['P1', XP1], ['P2', XP2], ['B', XB]].forEach(([n, x]) => mkLabel('sup' + n, n, 'sup', () => new V3(x, 0.6, 15.5)));
+mkLabel('pit', 'Ground cut away to show the piles', '', () => new V3(-20, -10, 0));
+mkLabel('lSurf', dot('#8a8f98') + 'Surfacing', '', S => new V3(-66, DECK + 7 * S.ex.surf + 1.8, 0));
+mkLabel('lSide', dot('#d9d1c4') + 'Barriers, railings, footway slabs', '', S => new V3(-66, DECK + 3.2 * S.ex.side + 1.5, 7 + 9 * S.ex.side));
+mkLabel('lConc', dot('#d9d1c4') + 'Concrete, shown translucent', '', () => new V3(XA + 1, 4.5, 10));
+mkLabel('lRebar', dot('#d0714a') + 'Reinforcement', '', () => new V3(XP1, -12, 8));
+mkLabel('lTend', dot('#f0a44f') + 'Prestressing tendons', '', () => new V3(64, 8.2, 8));
+mkLabel('lSteel', dot('#b9cbe0') + 'Structural steel', '', S => new V3(0, archY(0) + 4 * S.ex.steel + 3.4, 0));
+const FP = pileSites[FEAT];
+mkLabel('m01', `Mark 01 · ${CAGE.nb} × Ø${CAGE.d}`, '', () => new V3(FP.x + 2.6, FP.yTop + 0.6, FP.z + 1));
+mkLabel('m02', `Mark 02 · Ø${CAGE.sd} spiral at ${Math.round(CAGE.pitch * 1000)}`, '', S => new V3(FP.x + 2.8, S.spY, FP.z + 1));
+mkLabel('mAll', 'Every pile cage from marks 01 and 02', '', () => new V3(XP1, -10, 7.5));
+mkLabel('mCap', `Marks 03–06 · Ø${CAP.d} at ${Math.round(CAP.sp * 1000)}, top and bottom`, '', () => new V3(XP1 + 1.5, -1.0, 6.2));
+mkLabel('mCol', `Mark 07 · ${COL.nb} × Ø${COL.d}`, '', () => new V3(XP1 + 2.6, 7.0, 3.6));
+mkLabel('mLink', `Mark 08 · Ø${COL.ld} links at ${Math.round(COL.lsp * 1000)}`, '', () => new V3(XP1 + 2.8, 3.0, 3.6));
+mkLabel('mXh', 'Marks 09–10 · crosshead', '', () => new V3(XP1, 10.8, 7.5));
+mkLabel('tLow', 'Low at mid-span', '', () => new V3(-64, SOFFIT - 0.9, 5));
+mkLabel('tHigh', 'High over the supports', '', () => new V3(-76.5, DECK + 1.0, 5));
+ribSegs.forEach(r => mkLabel('S' + (r.j + 1), 'S' + (r.j + 1), 'seg', () => new V3(r.xm, archY(r.xm) + 2.6, RIBZ)));
+mkLabel('aLoad', dot('#e9b872') + 'Assumed uniform lane load', '', () => new V3(-20, DECK + 5.2, 0));
+mkLabel('aThr', dot('#f0a44f') + 'Arch thrust at the springings', '', () => new V3(-XS + 15, YSP + 13.5, RIBZ));
+mkLabel('aDef', `Deflected shape, drawn ×${AN.amp}`, 'warn', () => new V3(12, SOFFIT - 2.4, RIBZ));
+
+/* ---------------- right-hand panels ---------------- */
+const panelEl = byId('panel');
+const PANELS = {};
+for (const id of ['sched', 'tend', 'sect', 'anal', 'gantt', 'q5d']) PANELS[id] = byId('pp-' + id);
+// bar schedule
+{
+  const rows = SCHED_ROWS.map(r => `<tr data-m="${r.mark}"><td>${r.mark}</td><td>${r.d}</td><td>${fmt(r.n)}</td><td>${fmt(r.L, 2)}</td><td class="sh">${r.shape}</td><td>${fmt(r.n * kgm(r.d) * r.L)}</td></tr>`).join('');
+  PANELS.sched.innerHTML = `<div class="kick">Bar schedule · from the model</div>
+  <table class="tb"><thead><tr><th>Mark</th><th>Ø mm</th><th>No.</th><th>Length m</th><th>Shape</th><th>Mass kg</th></tr></thead>
+  <tbody>${rows}</tbody><tfoot><tr><td class="l" colspan="5">Total reinforcement</td><td>${fmt(REBAR_T, 1)} t</td></tr></tfoot></table>
+  <div class="note" id="sdesc"></div>`;
+}
+const schedRows = [...PANELS.sched.querySelectorAll('tbody tr')];
+let schedKey = '';
+function schedHL(marks) {
+  const k = marks.join(','); if (k === schedKey) return; schedKey = k;
+  schedRows.forEach(r => r.classList.toggle('hl', marks.includes(r.dataset.m)));
+  byId('sdesc').textContent = marks.length ? marks.map(m => `${m} ${SCHED[m].desc}`).join(' · ') : 'Mass = π·d²/4 × length × 7,850 kg/m³';
+}
+// tendon profiles
+{
+  const t0 = tendonInfo, Lg = spans[0].L, k = 396 / Lg, ve = 5, yb = 150, X = x => 10 + (x - spans[0].x0) * k, Y = y => yb - (y - SOFFIT) * k * ve;
+  const path = t => t.pts.map((p, i) => (i ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.y).toFixed(1)).join(' ');
+  const svg = `<svg viewBox="0 0 416 190" width="416" height="190" style="display:block;margin:4px 0 6px">
+    <rect x="${X(spans[0].x0)}" y="${Y(DECK)}" width="${396}" height="${Y(SOFFIT) - Y(DECK)}" fill="rgba(217,209,196,.08)" stroke="rgba(217,209,196,.45)"/>
+    ${t0.map(t => `<path d="${path(t)}" fill="none" stroke="#f0a44f" stroke-width="2.2"/>`).join('')}
+    ${t0.map(t => `<text x="${X(spans[0].x0) + 6}" y="${Y(SOFFIT + t.end) - 4}" fill="#f6d7a6" font-size="14" font-family="ui-monospace,Menlo,monospace">T${t.i + 1}</text>`).join('')}
+    <path d="M ${X(-79.4)} ${yb} l -8 14 h 16 z M ${X(-48.8)} ${yb} l -8 14 h 16 z" fill="rgba(255,255,255,.5)"/>
+    <text x="208" y="184" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="14">Span A–P1, one web · vertical scale ×${ve}</text>
+  </svg>`;
+  const rows = t0.map(t => `<tr><td>T${t.i + 1}</td><td>${fmt(t.end, 2)}</td><td>${fmt(t.mid, 2)}</td><td>${fmt(t.len, 2)}</td></tr>`).join('');
+  PANELS.tend.innerHTML = `<div class="kick">Tendon profiles · from the model</div>${svg}
+  <table class="tb"><thead><tr><th>Tendon</th><th>End m</th><th>Mid m</th><th>Length m</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="kv" style="margin-top:8px"><span>Tendons, 4 per web, 2 webs, 2 spans</span><b>${TENDON_N}</b></div>
+  <div class="kv"><span>Total tendon length</span><b>${fmt(TENDON_L, 1)} m</b></div>
+  <div class="kv"><span>Strand steel, ${TEND.strands} × ${TEND.strandA} mm² (assumed)</span><b>${fmt(TENDON_T, 1)} t</b></div>
+  <div class="note">Heights above the soffit. Profile: parabola, low at mid-span, high over the supports.</div>`;
+}
+// rib box section
+{
+  const k = 125, cx = 128, cy = 140, svgR = ribR.map((r, i) => {
+    const x = cx + (r[1] - r[3]) * k, y = cy - (r[0] + r[2]) * k, w = 2 * r[3] * k, h = 2 * r[2] * k;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1.5, w).toFixed(1)}" height="${Math.max(1.5, h).toFixed(1)}" fill="${i < 4 ? '#b9cbe0' : '#e9b872'}"/>`;
+  }).join('');
+  const L = cx - RIB.b / 2 * k, R = cx + RIB.b / 2 * k, T = cy - RIB.h / 2 * k, B = cy + RIB.h / 2 * k;
+  const segT = ribA * ARC * STEEL_RHO;
+  const svg = `<svg viewBox="0 0 416 322" width="416" height="322" style="display:block;margin:6px 0 4px">
+    ${svgR}
+    <g stroke="rgba(255,255,255,.5)" fill="none"><path d="M ${L} ${B + 14} H ${R} M ${L} ${B + 8} v 12 M ${R} ${B + 8} v 12"/><path d="M ${L - 14} ${T} V ${B} M ${L - 20} ${T} h 12 M ${L - 20} ${B} h 12"/></g>
+    <text x="${cx}" y="${B + 34}" text-anchor="middle" fill="rgba(255,255,255,.75)" font-size="15" font-family="ui-monospace,Menlo,monospace">${fmt(RIB.b * 1000)}</text>
+    <text x="${L - 22}" y="${cy}" text-anchor="middle" fill="rgba(255,255,255,.75)" font-size="15" font-family="ui-monospace,Menlo,monospace" transform="rotate(-90 ${L - 22} ${cy})">${fmt(RIB.h * 1000)}</text>
+    <g fill="rgba(255,255,255,.82)" font-size="15"><text x="246" y="${T + 6}">Flange ${Math.round(RIB.tf * 1000)} mm</text><text x="246" y="${cy - 30}">Web ${Math.round(RIB.tw * 1000)} mm</text>
+    <text x="246" y="${cy + 30}" fill="#f6d7a6">Stiffeners ${Math.round(RIB.hs * 1000)} × ${Math.round(RIB.ts * 1000)}</text><text x="246" y="${cy + 50}" fill="#f6d7a6">${2 * (RIB.nf + RIB.nw)} per section</text></g>
+    <g stroke="rgba(255,255,255,.35)"><path d="M ${R + 4} ${T + 2} L 240 ${T + 2}"/><path d="M ${R + 4} ${cy - 34} L 240 ${cy - 34}"/><path d="M ${R - 22} ${cy + 26} L 240 ${cy + 26}"/></g>
+    <text x="10" y="318" fill="rgba(255,255,255,.55)" font-size="14">Rib box section, dimensions in mm</text>
+  </svg>`;
+  PANELS.sect.innerHTML = `<div class="kick">Arch rib · box section</div>${svg}
+  <div class="kv"><span>Plate area per section</span><b>${fmt(ribA, 3)} m²</b></div>
+  <div class="kv"><span>Steel per metre of rib</span><b>${fmt(ribA * STEEL_RHO, 2)} t/m</b></div>
+  <div class="kv"><span>Rib length along the arc</span><b>${fmt(ARC, 1)} m</b></div>
+  <div class="kv"><span>Segments per rib</span><b>${NSEG} (S1–S${NSEG})</b></div>
+  <div class="kv"><span>Rib steel, two ribs</span><b>${fmt(2 * segT)} t</b></div>`;
+}
+// analysis
+{
+  const sh = AN.share, n = sh.length, bw = 396 / n, mx = AN.smax * 1.15;
+  const bars = sh.map((v, i) => { const h = v / mx * 100, c = '#' + rampCol((v - AN.smin) / (AN.smax - AN.smin || 1)).getHexString(); return `<rect x="${(10 + i * bw + 3).toFixed(1)}" y="${(118 - h).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${c}"/>`; }).join('');
+  const ticks = [0, 4, 7, 10, 14].map(i => `<text x="${(10 + (i + 0.5) * bw).toFixed(1)}" y="136" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="14" font-family="ui-monospace,Menlo,monospace">${HXS[i]}</text>`).join('');
+  PANELS.anal.innerHTML = `<div class="kick">Analysis · illustrative</div>
+  <div class="warnbox">Illustrative: assumed load, not a design check</div>
+  <div class="kv"><span>Assumed lane load</span><b>${LANE_Q} kN/m² × ${fmt(2 * CARR, 1)} m</b></div>
+  <div class="kv"><span>Tie on hanger springs, assumed</span><b>${fmt(KS)} kN/m</b></div>
+  <div class="kv"><span>Tie stiffness EI, from the section</span><b>${fmt(AN.EI / 1e6, 1)} GN·m²</b></div>
+  <div class="ph" style="font-size:17px;margin:12px 0 2px">Hanger force share, one rib</div>
+  <svg viewBox="0 0 416 146" width="416" height="146" style="display:block">${bars}
+    <path d="M 10 118.5 H 406" stroke="rgba(255,255,255,.3)"/>${ticks}</svg>
+  <div class="kv"><span>Share range across ${n} hangers</span><b>${fmt(AN.smin, 1)}–${fmt(AN.smax, 1)} %</b></div>
+  <div class="kv"><span>Peak deck deflection, drawn ×${AN.amp}</span><b>${fmt(AN.vmax * 1000)} mm</b></div>
+  <div class="kv"><span>Thrust per rib, wL²/8f</span><b>≈ ${fmt(Math.round(AN.H / 10) * 10)} kN</b></div>`;
+}
+// Gantt
+{
+  const rows = ACTS.map((a, i) => `<div class="gr" data-i="${i}"><div class="gl">${a.name}</div><div class="gt"><i style="left:${a.s / WEEKS * 100}%;width:${(a.e - a.s) / WEEKS * 100}%"></i></div></div>`).join('');
+  const ticks = [0, 8, 16, 24, 32, 40, 48, 56].map(w => `<span style="left:${w / WEEKS * 100}%">${w}</span>`).join('');
+  PANELS.gantt.innerHTML = `<div class="kick">Programme · assumed durations</div>
+  <div class="wk"><b id="wkN">Week 1</b><span>of ${WEEKS} · <span id="wkA"></span></span></div>
+  <div class="gantt" id="gantt">${rows}<div class="today" id="today"></div></div><div class="gax">${ticks}</div>`;
+}
+const ganttRows = [...PANELS.gantt.querySelectorAll('.gr')];
+function updGantt(wk) {
+  byId('wkN').textContent = 'Week ' + Math.min(WEEKS, Math.floor(wk) + 1);
+  byId('today').style.left = (wk / WEEKS * 100) + '%';
+  let active = [];
+  ACTS.forEach((a, i) => {
+    const st = wk >= a.e ? 'done' : wk >= a.s ? 'act' : '';
+    const r = ganttRows[i]; if (r.dataset.st !== st) { r.dataset.st = st; r.classList.toggle('done', st === 'done'); r.classList.toggle('act', st === 'act'); }
+    if (st === 'act') active.push(i);
+  });
+  byId('wkA').textContent = wk >= WEEKS ? 'programme complete' : active.length + (active.length === 1 ? ' activity' : ' activities') + ' running';
+}
+// 5D chart
+PANELS.q5d.innerHTML = `<div class="kick">5D · quantities by week</div>
+  <div class="ph">Cumulative quantities, computed from this model on the assumed programme</div>
+  <div class="wk"><b id="qwk">Week 1</b><span>of ${WEEKS}</span></div>
+  <canvas id="qc" style="width:416px;height:386px;display:block"></canvas>`;
+const qc = byId('qc');
+const QROWS = [
+  { k: 'steel', name: 'Structural steel', unit: 't', col: '#b9cbe0', d: 0 },
+  { k: 'rebar', name: 'Reinforcement', unit: 't', col: '#d0714a', d: 1 },
+  { k: 'conc', name: 'Concrete', unit: 'm³', col: '#d9d1c4', d: 0 }
+];
+function sizeQ() { const r = Math.min(3, (window.devicePixelRatio || 1) * uiScale); qc.width = Math.round(416 * r); qc.height = Math.round(386 * r); qc._r = r; }
+function drawQ(wk) {
+  const g = qc.getContext('2d'), r = qc._r || 1, W = 416, RH = 120, PH = 64;
+  g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, 386);
+  const X = w => w / WEEKS * W;
+  QROWS.forEach((q, ri) => {
+    const y0 = ri * RH, top = y0 + 38, base = top + PH, tot = QT[q.k], cur = qAt(q.k, wk);
+    g.font = '500 16px Geist, Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,.86)'; g.textAlign = 'left'; g.fillText(q.name, 0, y0 + 20);
+    g.font = '500 17px ui-monospace, "SF Mono", Menlo, monospace'; g.textAlign = 'right'; g.fillStyle = q.col;
+    g.fillText(`${fmtRun(cur, q.d)} ${q.unit}`, W - 92, y0 + 20);
+    g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '15px ui-monospace, "SF Mono", Menlo, monospace'; g.fillText(`of ${fmt(tot, q.d)}`, W, y0 + 20);
+    g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, base + 0.5); g.lineTo(W, base + 0.5); g.stroke();
+    const Y = v => base - v / tot * PH;
+    g.setLineDash([4, 4]); g.strokeStyle = 'rgba(255,255,255,.28)'; g.beginPath();
+    for (let i = 0; i < NQ; i++) { const w = i * QSTEP; i ? g.lineTo(X(w), Y(QS[q.k][i])) : g.moveTo(X(w), Y(QS[q.k][i])); } g.stroke(); g.setLineDash([]);
+    const ni = Math.floor(wk / QSTEP);
+    g.beginPath(); g.moveTo(0, base);
+    for (let i = 0; i <= ni && i < NQ; i++) g.lineTo(X(i * QSTEP), Y(QS[q.k][i]));
+    g.lineTo(X(wk), Y(cur)); g.lineTo(X(wk), base); g.closePath();
+    g.globalAlpha = 0.22; g.fillStyle = q.col; g.fill(); g.globalAlpha = 1;
+    g.beginPath(); for (let i = 0; i <= ni && i < NQ; i++) { const p = [X(i * QSTEP), Y(QS[q.k][i])]; i ? g.lineTo(...p) : g.moveTo(...p); } g.lineTo(X(wk), Y(cur));
+    g.strokeStyle = q.col; g.lineWidth = 2.2; g.stroke();
+    g.fillStyle = q.col; g.beginPath(); g.arc(X(wk), Y(cur), 3.5, 0, TAU); g.fill();
+  });
+  const ay = 3 * RH + 4;
+  g.strokeStyle = 'rgba(246,215,166,.9)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(wk), 30); g.lineTo(X(wk), ay - 2); g.stroke();
+  g.font = '14px ui-monospace, "SF Mono", Menlo, monospace'; g.fillStyle = 'rgba(255,255,255,.6)';
+  for (const w of [0, 8, 16, 24, 32, 40, 48, 56]) { g.textAlign = w === 0 ? 'left' : w === WEEKS ? 'right' : 'center'; g.fillText(String(w), X(w), ay + 16); }
+  byId('qwk').textContent = 'Week ' + Math.min(WEEKS, Math.floor(wk) + 1);
+}
+
+/* ---------------- tour ---------------- */
+const C0 = new V3(0, 0, 0);
+function orbitCam(c, R, h, a0, a1, fe = t => t) {
+  return u => { const a = lerp(a0, a1, fe(u)); return { p: new V3(c.x + R * Math.sin(a), c.y + h, c.z + R * Math.cos(a)), t: c.clone() }; };
+}
+function keyCam(keys) {
+  return u => {
+    let i = 0; while (i < keys.length - 2 && u > keys[i + 1][0]) i++;
+    const k0 = keys[i], k1 = keys[i + 1], f = ease(clamp((u - k0[0]) / (k1[0] - k0[0])));
+    return { p: new V3(...k0[1]).lerp(new V3(...k1[1]), f), t: new V3(...k0[2]).lerp(new V3(...k1[2]), f) };
+  };
+}
+const ribT = p => 1.4 + p * 1.55;
+const SPANS_TXT = `${fmt(XP1 - XA)} + ${fmt(XP2 - XP1)} + ${fmt(XB - XP2)} m`;
+const CH = [
+  { pill: 'As built', dur: 9, legend: true,
+    c1: 'Finishes, concrete, reinforcement and steel in one model.',
+    c2: `Synthetic demonstration bridge · ${SPANS_TXT} · steel tied arch with concrete approach spans`,
+    cam: orbitCam(C0, 222, 50, 0.20, 0.38),
+    st(S, tl) { ['supA', 'supP1', 'supP2', 'supB'].forEach(l => S.lab.add(l)); if (tl > 2.5 && tl < 8.5) S.lab.add('pit'); } },
+  { pill: 'Peeled apart', dur: 11, legend: true,
+    c1: 'Taken apart layer by layer, from the outside in.',
+    c2: 'Surfacing lifts, barriers and railings move off, concrete turns translucent, steel separates.',
+    cam: orbitCam(new V3(0, 3, 0), 214, 70, 0.38, 0.12),
+    st(S, tl) {
+      S.ex.surf = sr(tl, 1.0, 3.0); S.ex.side = sr(tl, 2.6, 4.6); S.conc = 1 - 0.88 * sr(tl, 4.4, 6.6); S.ex.steel = sr(tl, 6.6, 9.0);
+      if (tl > 2.2) S.lab.add('lSurf'); if (tl > 3.9) S.lab.add('lSide'); if (tl > 5.6) S.lab.add('lConc');
+      if (tl > 6.0) S.lab.add('lRebar'); if (tl > 6.3) S.lab.add('lTend'); if (tl > 8.2) S.lab.add('lSteel');
+    } },
+  { pill: 'Together', dur: 6, legend: true,
+    c1: 'Put back together: one model, not four drawings.',
+    c2: 'Every part keeps its place, its quantities and its build order.',
+    cam: orbitCam(C0, 220, 52, 0.12, -0.08),
+    st(S, tl) { S.ex.steel = 1 - sr(tl, 0.1, 1.9); S.conc = 0.12 + 0.88 * sr(tl, 1.3, 3.3); S.ex.side = 1 - sr(tl, 2.4, 4.2); S.ex.surf = 1 - sr(tl, 3.2, 5.0); } },
+  { pill: 'Pile cages', dur: 13, panel: 'sched',
+    c1: 'Pile cages generated by mark, diameter, number and length.',
+    c2: `${CAGE.nb} × Ø${CAGE.d} longitudinal bars, then a Ø${CAGE.sd} spiral at ${Math.round(CAGE.pitch * 1000)} mm pitch, per pile.`,
+    cam: keyCam([
+      [0, [FP.x + 14, 3, FP.z + 36], [FP.x - 1, -9.5, FP.z - 2]],
+      [0.44, [FP.x + 9, -1, FP.z + 18], [FP.x, -4.5, FP.z]],
+      [0.78, [FP.x + 9, -14, FP.z + 17], [FP.x, -16, FP.z]],
+      [1, [FP.x + 24, 6, FP.z + 46], [FP.x - 2.5, -9, FP.z - 3]]
+    ]),
+    st(S, tl) {
+      S.conc = 1 - 0.89 * sr(tl, 0, 1.4); S.front = 1 - sr(tl, 0, 1.2); S.rb = new Set(['pile']); S.show.tendon = 0;
+      S.spY = FP.yTop - 0.05 - (PILE_L - 0.15) * ramp(tl, 6.2, 10.2) + 0.6;
+      if (tl > 1.8 && tl < 6.4) S.lab.add('m01'); if (tl > 6.3 && tl < 10.6) S.lab.add('m02'); if (tl > 10.9) S.lab.add('mAll');
+    },
+    fx(tl) {
+      const F = piles[FEAT];
+      F.eP.obj.visible = false;
+      F.cage.bars.count = tl < 1.6 ? 0 : Math.min(CAGE.nb, 1 + Math.floor((tl - 1.6) / 4.4 * CAGE.nb));
+      const f = ramp(tl, 6.2, 10.2);
+      F.cage.sp.geometry.setDrawRange(0, Math.floor(f * F.cage.segs) * 4 * 6); F.cage.sp.visible = f > 0;
+      piles.forEach((p, i) => { if (i !== FEAT && tl < 10.7 + 0.05 * i) p.eC.obj.visible = false; });
+      schedHL(tl < 6.2 ? ['01'] : tl < 10.5 ? ['02'] : ['01', '02']);
+    } },
+  { pill: 'Caps & columns', dur: 9, panel: 'sched',
+    c1: 'Pile-cap meshes and pier column bars, concrete shown translucent.',
+    c2: `Ø${CAP.d} at ${Math.round(CAP.sp * 1000)} both ways, top and bottom · ${COL.nb} × Ø${COL.d} with Ø${COL.ld} links at ${Math.round(COL.lsp * 1000)}.`,
+    cam: keyCam([
+      [0, [XP1 + 26, 4, 44], [XP1, 2.0, 0]],
+      [0.55, [XP1 + 30, 8, 43], [XP1, 3.4, 0]],
+      [1, [XP1 + 33, 12, 43], [XP1, 4.6, 0]]
+    ]),
+    st(S, tl) {
+      S.conc = 0.11; S.front = 0; S.rb = new Set(['pile', 'cap', 'col', 'xh']); S.show.tendon = 0;
+      if (tl > 0.9 && tl < 4.0) S.lab.add('mCap'); if (tl > 3.7) S.lab.add('mCol'); if (tl > 5.1) S.lab.add('mLink'); if (tl > 7.1) S.lab.add('mXh');
+    },
+    fx(tl) {
+      const C = caps[0];
+      C.mb.count = Math.floor(ramp(tl, 0.8, 2.4) * C.nb); C.mt.count = Math.floor(ramp(tl, 2.4, 3.6) * C.nt);
+      for (const c of piers[0].cols) { c.mv.count = Math.floor(ramp(tl, 3.6, 5.0) * COL.nb); c.mh.count = Math.floor(ramp(tl, 5.0, 7.0) * c.nh); }
+      const kx = ramp(tl, 7.0, 7.9), xb = piers[0].eXB.obj; xb.visible = kx > 0; xb.position.y += (1 - eOut(kx)) * 4;
+      schedHL(tl < 2.4 ? ['03', '04'] : tl < 3.6 ? ['05', '06'] : tl < 5.0 ? ['07'] : tl < 7.0 ? ['08'] : ['09', '10']);
+    } },
+  { pill: 'Tendons', dur: 9, panel: 'tend',
+    c1: 'Prestressing tendons follow their vertical profiles.',
+    c2: 'Four tendons per web in each approach girder, drawn from the profile table.',
+    cam: keyCam([[0, [-58, 6.5, 74], [-64, 10.4, 0]], [1, [-70, 9.0, 70], [-64, 10.6, 0]]]),
+    st(S, tl) { S.conc = 0.11; S.front = sr(tl, 0, 1.2); S.rb = new Set(['gird']); if (tl > 3.4) { S.lab.add('tLow'); S.lab.add('tHigh'); } },
+    fx(tl) {
+      for (const s of spans) s.tubes.forEach((t, i) => { const f = ramp(tl, 1.0 + (i % 4) * 0.3 + (i > 3 ? 0.9 : 0), 3.2 + (i % 4) * 0.3 + (i > 3 ? 0.9 : 0)); t.geometry.setDrawRange(0, Math.floor(f * 96) * 36); t.visible = f > 0; });
+    } },
+  { pill: 'Steel arch', dur: 13, panel: 'sect',
+    c1: 'Steel box arch ribs, segment by segment, every stiffener drawn.',
+    c2: `Two vertical ribs, ${NSEG} segments each, erected from both springings to the crown.`,
+    cam: keyCam([[0, [18, 22, 168], [0, 17.5, 0]], [1, [-16, 31, 162], [0, 18.5, 0]]]),
+    st(S, tl) {
+      S.conc = 0.11 + 0.89 * sr(tl, 0, 1.2); S.rb = new Set(); S.show.tendon = 0;
+      ribSegs.forEach(r => { if (tl > ribT(r.p) + 0.5) S.lab.add('S' + (r.j + 1)); });
+    },
+    fx(tl) {
+      for (const r of ribSegs) { const k = ramp(tl, ribT(r.p), ribT(r.p) + 0.9); for (const e of r.es) { e.obj.visible = k > 0; e.obj.position.y += (1 - eOut(k)) * 7; } }
+      const kb = ramp(tl, 10.3, 11.0); eBrace.obj.visible = kb > 0; eBrace.obj.position.y += (1 - eOut(kb)) * 6;
+      hangers.count = Math.floor(ramp(tl, 10.9, 12.4) * hangerList.length);
+    } },
+  { pill: 'Analysis', dur: 10, panel: 'anal',
+    c1: 'The same model goes straight into analysis.',
+    c2: `Illustrative: assumed load, not a design check · deflections drawn ×${AN.amp}.`,
+    cam: keyCam([[0, [-12, 13, 172], [0, 17, 0]], [1, [12, 16, 166], [0, 17.5, 0]]]),
+    st(S, tl) {
+      S.defl = sr(tl, 1.2, 3.4); S.hcol = sr(tl, 1.6, 3.6); S.arrows = sr(tl, 2.4, 3.6);
+      if (tl > 1.0) S.lab.add('aLoad'); if (tl > 3.0) S.lab.add('aThr'); if (tl > 2.6) S.lab.add('aDef');
+    } },
+  { pill: '4D build', dur: 22, panel: 'gantt',
+    c1: '4D: the time axis drives the 3D model.',
+    c2: 'Durations are assumed for illustration.',
+    cam: orbitCam(new V3(0, 5, 0), 236, 84, 0.78, 0.46),
+    st(S, tl) { S.week = ramp(tl, 1.0, 20.4) * WEEKS; S.show.temp = 1; S.crane = true; ['supA', 'supP1', 'supP2', 'supB'].forEach(l => S.lab.add(l)); } },
+  { pill: '5D quantities', dur: 11, panel: 'q5d',
+    c1: 'Steel, reinforcement and concrete quantities follow the programme.',
+    c2: 'Quantities computed from this model; programme durations assumed.',
+    cam: orbitCam(new V3(0, 0, 0), 236, 62, -0.62, -0.84),
+    st(S, tl) { S.week = ramp(tl, 0.8, 9.8) * WEEKS; S.show.temp = 1; S.crane = true; } },
+  { pill: 'Finished', dur: 14, legend: true,
+    c1: 'From drawings to the finished bridge, one model throughout.',
+    c2: 'Synthetic demonstration bridge · research prototype.',
+    cam: (u, tl) => orbitCam(C0, 222, 50, -0.75, 0.20, ease)(clamp(tl / 8)),
+    st(S) { ['supA', 'supP1', 'supP2', 'supB'].forEach(l => S.lab.add(l)); } }
+];
+const START = []; let TOTAL = 0; for (const c of CH) { START.push(TOTAL); TOTAL += c.dur; }
+const chapterAt = t => { let i = CH.length - 1; while (i > 0 && t < START[i]) i--; return i; };
+
+/* ---------------- UI wiring ---------------- */
+const pillsEl = byId('pills');
+CH.forEach((c, i) => {
+  const b = document.createElement('button'); b.type = 'button';
+  b.innerHTML = `<b>${i + 1}</b>${c.pill}<span class="pf"></span>`;
+  b.addEventListener('click', () => jumpTo(i));
+  pillsEl.appendChild(b);
+});
+const pillBtns = [...pillsEl.children];
+const capEl = byId('cap'), c1 = byId('c1'), c2 = byId('c2'), ck = byId('ck'), legendEl = byId('legend');
+let uiScale = 1;
+
+/* ---------------- controls ---------------- */
+const controls = new OrbitControls(camera, canvas);
+controls.enabled = false; controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 8; controls.maxDistance = 600; controls.maxPolarAngle = HALFTURN * 0.495;
+
+let T = 0, playing = true, userCam = false, cur = -1, blend = null, blendT0 = 0, viewOff = 0, panelOn = false;
+const target = new V3();
+const lastCaption = { i: -1 };
+function setCaption(i) {
+  const c = CH[i];
+  c1.classList.add('fade'); c2.classList.add('fade');
+  clearTimeout(setCaption.t);
+  setCaption.t = setTimeout(() => {
+    ck.textContent = String(i + 1).padStart(2, '0') + ' / ' + CH.length;
+    c1.textContent = c.c1; c2.textContent = c.c2;
+    c1.classList.remove('fade'); c2.classList.remove('fade');
+  }, lastCaption.i < 0 ? 0 : 260);
+  lastCaption.i = i;
+}
+function enterChapter(i, tl) {
+  cur = i;
+  const c = CH[i];
+  setCaption(i);
+  pillBtns.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); b.querySelector('.pf').style.width = '0'; });
+  legendEl.classList.toggle('on', !!c.legend);
+  for (const k in PANELS) PANELS[k].classList.toggle('on', k === c.panel);
+  panelOn = !!c.panel; panelEl.classList.toggle('on', panelOn); capEl.classList.toggle('narrow', panelOn);
+  schedKey = '';
+  if (c.panel === 'sched') schedHL([]);
+  blend = { p: camera.position.clone(), t: target.clone() }; blendT0 = tl;
+}
+function jumpTo(i) {
+  T = START[i] + 0.001;
+  setUser(false); playing = true; updPlayIcon();
+  enterChapter(i, 0);
+}
+function setUser(on) {
+  userCam = on; controls.enabled = on;
+  byId('resume').classList.toggle('on', on && !params.has('t'));
+  byId('hint').classList.toggle('on', on);
+  if (on) { controls.target.copy(target); controls.update(); }
+}
+function pauseForOrbit() { playing = false; setUser(true); updPlayIcon(); }
+function resume() {
+  playing = true; setUser(false); updPlayIcon();
+  blend = { p: camera.position.clone(), t: controls.target.clone() }; blendT0 = T - START[cur];
+  target.copy(controls.target);
+}
+function updPlayIcon() {
+  byId('iplay').innerHTML = playing ? '<rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/>' : '<path d="M4 2.2v11.6c0 .7.8 1.2 1.4.8l9-5.8c.6-.4.6-1.2 0-1.6l-9-5.8C4.8 1 4 1.5 4 2.2z"/>';
+  byId('bplay').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+canvas.addEventListener('pointerdown', () => { if (!userCam) pauseForOrbit(); }, { capture: true });
+byId('resume').addEventListener('click', resume);
+byId('bplay').addEventListener('click', () => { if (playing) pauseForOrbit(); else resume(); });
+byId('brestart').addEventListener('click', () => jumpTo(0));
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); if (playing) pauseForOrbit(); else resume(); }
+  else if (e.code === 'ArrowRight') jumpTo((cur + 1) % CH.length);
+  else if (e.code === 'ArrowLeft') jumpTo((cur - 1 + CH.length) % CH.length);
+});
+// progress ticks
+{ const p = byId('prog'); START.slice(1).forEach(s => { const u = document.createElement('u'); u.style.left = (s / TOTAL * 100) + '%'; p.appendChild(u); }); }
+
+/* ---------------- per-frame state ---------------- */
+function baseS() {
+  return { ex: { surf: 0, side: 0, steel: 0 }, conc: 1, show: { finish: 1, concrete: 1, rebar: 1, tendon: 1, steel: 1, bearing: 1, temp: 0 }, rb: null, front: 1, week: null, defl: 0, hcol: 0, arrows: 0, lab: new Set(), crane: false, spY: 0 };
+}
+const _off = new V3();
+let lastHcol = -1, lastWeekCount = -1;
+function applyState(S, dt) {
+  mat.conc.opacity = S.conc; mat.conc.depthWrite = S.conc > 0.99;
+  mat.edge.opacity = lerp(0.24, 0.1, S.conc);
+  mat.front.opacity = S.front; mat.front.depthWrite = S.front > 0.99; mat.frontLine.opacity = 0.045 * S.front;
+  if (S.week == null && S.conc > 0.995) { S.show.rebar = 0; S.show.tendon = 0; }
+  DU.uDA.value = S.defl * AN.amp;
+  if (Math.abs(S.hcol - lastHcol) > 1e-4) {
+    const c = new THREE.Color();
+    for (let i = 0; i < hangerList.length; i++) { c.copy(STEELC).lerp(HCOL[i], S.hcol); hangers.setColorAt(i, c); }
+    hangers.instanceColor.needsUpdate = true; lastHcol = S.hcol;
+  }
+  thrustG.visible = loadG.visible = S.arrows > 0.01;
+  if (thrustG.visible) thrustG.children.forEach(m => m.scale.setScalar(S.arrows));
+  // elements
+  for (const e of EL) {
+    let vis = !!S.show[e.cat];
+    if (vis && e.cat === 'rebar' && S.rb && !S.rb.has(e.grp)) vis = false;
+    _off.set(0, 0, 0); let sy = 1;
+    if (e.ex && e.key) _off.addScaledVector(e.ex, S.ex[e.key] || 0);
+    if (S.week != null) {
+      if (e.w) {
+        const dur = Math.max(0.05, e.w[1] - e.w[0]);
+        const p = (S.week - e.w[0]) / (e.kind === 'drop' ? Math.min(dur, 1.6) : dur);
+        if (p <= 0) vis = false;
+        else if (p < 1) {
+          const k = eOut(p);
+          if (e.kind === 'drop') _off.y += (1 - k) * 7;
+          else if (e.kind === 'lower') _off.y += (1 - k) * e.lowerH;
+          else if (e.kind === 'grow') sy = Math.max(0.001, ease(p));
+        }
+      }
+      if (e.wOut) {
+        const q = (S.week - e.wOut[0]) / Math.max(0.05, e.wOut[1] - e.wOut[0]);
+        if (q >= 1) vis = false; else if (q > 0) sy = Math.min(sy, Math.max(0.001, 1 - eIn(q)));
+      }
+    } else if (e.cat === 'temp') vis = false;
+    e.obj.visible = vis;
+    if (vis) { e.obj.position.copy(e.home).add(_off); e.obj.scale.y = sy; }
+    if (e.inst) e.obj.count = S.week != null ? e.inst.filter(w => w <= S.week).length : e.inst.length;
+  }
+  // crane
+  const cv = !!S.crane && S.week != null;
+  crane.root.visible = crane.line.visible = crane.hook.visible = cv;
+  if (cv) {
+    let tg = LIFT[0];
+    for (const e of LIFT) { if (e.w[0] <= S.week) tg = e; else break; }
+    const tp = tg.c, tx = clamp(tp.x, -72, 72);
+    const k = crane.init ? 1 - Math.exp(-dt * 2.2) : 1;
+    crane.x = lerp(crane.x, tx, k); crane.hy = lerp(crane.hy, tp.y + 3.2, k); crane.tz = lerp(crane.tz ?? tp.z, tp.z, k); crane.tx2 = lerp(crane.tx2 ?? tp.x, tp.x, k); crane.init = true;
+    crane.root.position.set(crane.x, 0, -27);
+    const dx = crane.tx2 - crane.x, dz = crane.tz + 27, yaw = Math.atan2(-dz, dx);
+    crane.slew.rotation.y = yaw;
+    const px = crane.x + 2 * Math.cos(yaw), pz = -27 - 2 * Math.sin(yaw);
+    const dh = Math.hypot(crane.tx2 - px, crane.tz - pz);
+    crane.boom.rotation.z = Math.acos(clamp(dh / crane.BL, 0.12, 0.96));
+    crane.root.updateMatrixWorld(true);
+    const tipW = crane.tip.getWorldPosition(new V3());
+    const hy = Math.min(crane.hy, tipW.y - 2);
+    const pa = crane.line.geometry.attributes.position; pa.setXYZ(0, tipW.x, tipW.y, tipW.z); pa.setXYZ(1, tipW.x, hy + 0.5, tipW.z); pa.needsUpdate = true;
+    crane.hook.position.set(tipW.x, hy, tipW.z);
+  } else crane.init = false;
+}
+function resetFeat() {
+  for (const p of piles) { p.cage.bars.count = CAGE.nb; p.cage.sp.geometry.setDrawRange(0, Infinity); p.cage.sp.visible = true; }
+  for (const c of caps) { c.mb.count = c.nb; c.mt.count = c.nt; }
+  for (const pr of piers) for (const c of pr.cols) { c.mv.count = COL.nb; c.mh.count = c.nh; }
+  for (const s of spans) for (const t of s.tubes) { t.geometry.setDrawRange(0, Infinity); t.visible = true; }
+}
+function updLabels(S) {
+  const W = innerWidth, H = innerHeight;
+  for (const id in LBL) {
+    const L = LBL[id], on = S.lab.has(id);
+    if (on !== L.on) { L.d.classList.toggle('on', on); L.on = on; }
+    if (!on) continue;
+    const p = L.posFn(S).project(camera);
+    const vis = p.z < 1 && Math.abs(p.x) < 1.2 && p.y > -1.2 && p.y < 0.72;   // labels that would land on the header row are hidden
+    if (vis !== L.vis) { L.d.style.visibility = vis ? '' : 'hidden'; L.vis = vis; }
+    if (vis) L.d.style.transform = `translate(${((p.x + 1) / 2 * W).toFixed(1)}px, ${((1 - p.y) / 2 * H).toFixed(1)}px) translate(-50%, -50%)`;
+  }
+}
+function layout() {
+  const W = innerWidth, H = innerHeight;
+  const pr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(4.6e6 / (W * H)));
+  renderer.setPixelRatio(pr); renderer.setSize(W, H);
+  camera.aspect = W / H;
+  // keep the 16:9 framing: on narrower screens hold the horizontal field of view and show more above and below
+  const a169 = 16 / 9, D2R = THREE.MathUtils.DEG2RAD;
+  camera.fov = camera.aspect < a169 ? 2 * Math.atan(Math.tan(15 * D2R) * a169 / camera.aspect) / D2R : 30;
+  camera.updateProjectionMatrix();
+  uiScale = Math.min(W / 1440, H / 810);
+  document.documentElement.style.setProperty('--s', uiScale);
+  sizeQ();
+}
+window.addEventListener('resize', layout);
+layout();
+
+const clockEl = byId('clock'), progI = byId('progi');
+let lastClock = '';
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function update(dt) {
+  if (playing) { T += dt; if (T >= TOTAL) T -= TOTAL; }
+  const ci = chapterAt(T);
+  if (ci !== cur) enterChapter(ci, T - START[ci]);
+  const c = CH[ci], tl = T - START[ci], u = clamp(tl / c.dur);
+  const S = baseS(); c.st(S, tl);
+  applyState(S, dt);
+  resetFeat();
+  if (c.fx) c.fx(tl);
+  if (c.panel === 'gantt') updGantt(S.week);
+  if (c.panel === 'q5d') drawQ(S.week);
+  // camera
+  const W = innerWidth, H = innerHeight;
+  const goal = panelOn ? W / 2 - ((W + 1440 * uiScale) / 2 - (28 + 460 + 26) * uiScale) / 2 : 0;
+  viewOff = lerp(viewOff, goal, 1 - Math.exp(-dt * 4));
+  camera.setViewOffset(W, H, viewOff, 0, W, H);
+  if (!userCam) {
+    const cc = c.cam(u, tl);
+    if (blend) {
+      const b = ease(clamp((tl - blendT0) / 1.8));
+      camera.position.lerpVectors(blend.p, cc.p, b); target.lerpVectors(blend.t, cc.t, b);
+      if (b >= 1) blend = null;
+    } else { camera.position.copy(cc.p); target.copy(cc.t); }
+    camera.lookAt(target);
+  } else { controls.update(); target.copy(controls.target); }
+  camera.updateProjectionMatrix();
+  updLabels(S);
+  // ui
+  pillBtns[ci].querySelector('.pf').style.width = (u * 100).toFixed(1) + '%';
+  progI.style.width = (T / TOTAL * 100).toFixed(2) + '%';
+  const ct = mmss(T) + ' / ' + mmss(TOTAL); if (ct !== lastClock) { clockEl.textContent = ct; lastClock = ct; }
+}
+
+/* ---------------- loop ---------------- */
+let last = performance.now(), running = false, firstFrame = true;
+function frame(now) {
+  if (document.hidden) { running = false; return; }
+  const dt = clamp((now - last) / 1000, 0, 0.1); last = now;
+  update(dt);
+  renderer.render(scene, camera);
+  if (firstFrame) { firstFrame = false; byId('load').classList.add('gone'); }
+  requestAnimationFrame(frame);
+}
+function start() { if (running || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+
+// optional deep link for checks: ?t=SECONDS holds the tour at that time
+if (params.has('t')) { T = clamp(parseFloat(params.get('t')) || 0, 0, TOTAL - 0.01); playing = false; updPlayIcon(); }
+if (params.has('ch')) { const i = clamp(parseInt(params.get('ch'), 10) - 1, 0, CH.length - 1); T = START[i] + 0.001; }
+{
+  const ci = chapterAt(T), cc = CH[ci].cam(clamp((T - START[ci]) / CH[ci].dur), T - START[ci]);
+  camera.position.copy(cc.p); target.copy(cc.t); camera.lookAt(target);
+  enterChapter(ci, T - START[ci]); blend = null;
+}
+start();
+</script>
+</body>
+</html>

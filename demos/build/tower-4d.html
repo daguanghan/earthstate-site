@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>EarthState · From drawings to the finished tower · 4D build (synthetic)</title>
+<style>
+:root{
+  --bg:#05070a;--ink:#fff;--mut:rgba(255,255,255,.6);--mut2:rgba(255,255,255,.45);
+  --line:rgba(255,255,255,.12);--acc:#e9b872;--accL:#f6d7a6;--teal:#5fd0bd;--orng:#f0a44f;
+  --sans:"Geist","Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+body{color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#c{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;outline:none;cursor:grab}
+#c:active{cursor:grabbing}
+#ui{position:fixed;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;pointer-events:none;overflow:hidden}
+#ui .ia{pointer-events:auto}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 46% 46%,transparent 58%,rgba(0,0,0,.5) 100%)}
+.scrim-t{position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(to bottom,rgba(3,4,6,.88),rgba(3,4,6,0))}
+.scrim-b{position:absolute;left:0;right:0;bottom:0;height:250px;background:linear-gradient(to top,rgba(3,4,6,.94),rgba(3,4,6,.55) 50%,rgba(3,4,6,0))}
+#lead{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#lead line{stroke:rgba(233,184,114,.75);stroke-width:1.5}
+#labs{position:absolute;inset:0}
+.lab{position:absolute;left:0;top:0;font-family:var(--mono);font-size:16px;line-height:1.35;color:#fff;background:rgba(7,9,12,.88);border:1px solid rgba(233,184,114,.42);border-left:3px solid var(--acc);padding:7px 12px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .35s}
+.lab b{color:var(--accL);font-weight:600}
+.lab small{display:block;color:rgba(255,255,255,.66);font-size:15px}
+.dot{position:absolute;left:0;top:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(233,184,114,.22);opacity:0;transition:opacity .35s}
+.top{position:absolute;left:36px;right:36px;top:22px;height:42px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:650;font-size:22px;letter-spacing:.01em}
+.brand i{width:13px;height:13px;background:var(--acc);transform:rotate(45deg);display:inline-block;border-radius:2px;box-shadow:0 0 14px rgba(233,184,114,.45)}
+.sep{width:1px;height:22px;background:var(--line)}
+.ttl{font-size:21px;color:var(--mut);font-weight:450}
+.badge{margin-left:auto;border:1px solid rgba(233,184,114,.55);color:var(--accL);font-size:16px;padding:6px 15px;border-radius:999px;letter-spacing:.02em;background:rgba(233,184,114,.07);white-space:nowrap}
+.pills{position:absolute;left:36px;right:36px;top:76px;display:flex;gap:8px}
+.pill{flex:1 1 auto;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);border-radius:999px;padding:7px 10px 8px;font:500 15px/1.2 var(--sans);white-space:nowrap;cursor:pointer;transition:color .3s,border-color .3s,background .3s}
+.pill:hover{color:#fff;border-color:rgba(255,255,255,.28)}
+.pill em{font:500 13px var(--mono);font-style:normal;color:var(--mut2)}
+.pill.on{color:#fff;border-color:rgba(233,184,114,.7);background:rgba(233,184,114,.12)}
+.pill.on em{color:var(--accL)}
+.pill.done{color:rgba(255,255,255,.8)}
+.pill .pr{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc)}
+.cap{position:absolute;left:40px;bottom:62px;max-width:1300px;transition:max-width .5s}
+.cap.narrow{max-width:850px}
+.cap .k{font:500 15px var(--mono);color:var(--acc);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.cap h1{margin:0;font-size:32px;line-height:1.2;font-weight:620;letter-spacing:-.01em;text-wrap:pretty}
+.cap p{margin:9px 0 0;font-size:20px;line-height:1.35;color:var(--mut);max-width:1060px}
+.cap .k,.cap h1,.cap p{transition:opacity .45s,transform .45s}
+.cap.fade .k,.cap.fade h1,.cap.fade p{opacity:0;transform:translateY(8px)}
+.panel{position:absolute;right:36px;top:128px;width:476px;bottom:118px;background:rgba(8,10,14,.86);border:1px solid var(--line);border-radius:16px;padding:20px 22px;opacity:0;transform:translateX(26px);transition:opacity .55s,transform .55s;overflow:hidden;pointer-events:none}
+.panel.show{opacity:1;transform:none;pointer-events:auto}
+.pv{display:none;height:100%;flex-direction:column}
+.pv.on{display:flex}
+.ph{font-size:22px;font-weight:620;display:flex;align-items:baseline;gap:10px}
+.ph .of{font-size:17px;color:var(--mut);font-weight:450}
+.ps{font-size:16px;color:var(--mut);margin-top:4px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 12px}
+.chips span{font:16px var(--mono);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:rgba(255,255,255,.82)}
+.chips b{color:var(--accL);font-weight:500}
+.tbl{font-family:var(--mono);font-size:16px;flex:1;min-height:0;display:flex;flex-direction:column}
+.thd,.tr{display:grid;grid-template-columns:82px 98px 110px 48px 56px;gap:0 7px;align-items:center}
+.thd{color:var(--mut2);padding:0 4px 7px;border-bottom:1px solid var(--line)}
+.thd span:nth-child(n+3),.tr span:nth-child(n+3){text-align:right}
+.tbody{flex:1;min-height:0;overflow:hidden;position:relative}
+.tin{position:absolute;left:0;right:0;top:0;will-change:transform}
+.tr{height:27px;padding:0 4px;color:rgba(255,255,255,.72);border-bottom:1px solid rgba(255,255,255,.05);transition:background .3s,color .3s}
+.tr.hot{background:rgba(233,184,114,.13);color:#fff}
+.tr.hot span:first-child{color:var(--accL)}
+.bom{font-size:16px;margin-top:12px;flex:1}
+.br{display:grid;grid-template-columns:1fr 64px 78px 92px;gap:0 8px;height:24px;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.8)}
+.br span:nth-child(n+2){text-align:right;font-family:var(--mono)}
+.br.h{color:var(--mut2);border-bottom:1px solid var(--line);height:26px}
+.br.h span{font-family:var(--sans)!important}
+.br.g{color:var(--accL)}
+.br.t{display:flex;justify-content:space-between;height:32px;border-bottom:0;border-top:1px solid rgba(233,184,114,.45);color:#fff;font-weight:600;margin-top:2px}
+.br.t2{display:flex;justify-content:space-between;height:26px;border-bottom:0;color:rgba(255,255,255,.75)}
+.cbar{height:14px;border-radius:4px;background:linear-gradient(90deg,#f0a44f,#8a929b 50%,#5fd0bd);margin:14px 0 6px}
+.cbl{display:flex;justify-content:space-between;font:16px var(--mono);color:rgba(255,255,255,.82)}
+.kv{margin-top:14px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.82)}
+.kv div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.05);padding:3px 0}
+.kv div span:last-child{font-family:var(--mono);color:#fff;text-align:right}
+.kv h4{margin:12px 0 4px;font-size:16px;font-weight:600;color:var(--acc)}
+.warn{margin-top:auto;font-size:16px;color:var(--accL);border:1px solid rgba(233,184,114,.35);border-radius:8px;padding:8px 11px;background:rgba(233,184,114,.06);line-height:1.35}
+.gantt{position:relative;margin-top:12px}
+.grow{margin-bottom:7px}
+.glab{font-size:16px;color:rgba(255,255,255,.84);display:flex;justify-content:space-between;gap:8px}
+.glab em{font-style:normal;color:var(--mut2);font:15px var(--mono);white-space:nowrap}
+.gtrack{position:relative;height:12px;margin-top:4px;background:rgba(255,255,255,.05);border-radius:3px}
+.gbar{position:absolute;top:0;bottom:0;border-radius:3px;background:rgba(233,184,114,.25);overflow:hidden}
+.gbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc)}
+.gbar.tl{background:rgba(95,208,189,.22)}
+.gbar.tl i{background:var(--teal)}
+.gtoday{position:absolute;top:-2px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8);border-radius:1px}
+.gaxis{position:relative;height:20px;font:14px var(--mono);color:var(--mut2);margin-top:2px}
+.gaxis span{position:absolute;top:0;transform:translateX(-50%)}
+.gnow{font-size:16px;color:rgba(255,255,255,.82);margin-top:6px;min-height:22px}
+.gnow b{color:var(--accL);font-weight:550}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tiles.two{grid-template-columns:repeat(2,1fr)}
+.tile{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.025)}
+.tile b{display:block;font:600 22px var(--mono);color:#fff;letter-spacing:-.02em}
+.tile b small{font-size:15px;color:var(--mut);font-weight:400}
+.tile span{font-size:16px;color:var(--mut)}
+#chart{width:432px;height:236px;display:block;margin-top:12px}
+.lgd{display:flex;gap:16px;font-size:16px;color:rgba(255,255,255,.8);margin-top:6px}
+.lgd i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.ctl{position:absolute;right:36px;bottom:54px;display:flex;gap:10px;align-items:center}
+.ib{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,16,.72);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .25s,background .25s}
+.ib:hover{border-color:rgba(233,184,114,.7);background:rgba(233,184,114,.12)}
+.ib svg{width:18px;height:18px}
+.resume{display:none;height:46px;border-radius:999px;border:1px solid rgba(233,184,114,.75);background:rgba(233,184,114,.16);color:var(--accL);font:600 17px var(--sans);padding:0 20px;cursor:pointer}
+.resume.on{display:block}
+.hint{position:absolute;left:36px;top:130px;font-size:16px;color:rgba(255,255,255,.78);background:rgba(8,10,14,.78);border:1px solid var(--line);border-radius:999px;padding:6px 16px;opacity:0;transition:opacity .4s;white-space:nowrap}
+.hint.on{opacity:1}
+.foot{position:absolute;left:40px;right:36px;bottom:16px;font-size:14px;color:var(--mut2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nogl{position:absolute;left:40px;top:180px;font-size:22px;color:var(--mut);display:none}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="c" aria-label="Auto-playing 3D tour of a synthetic lattice transmission tower"></canvas>
+<div id="ui">
+  <div class="vig"></div><div class="scrim-t"></div><div class="scrim-b"></div>
+  <svg id="lead" aria-hidden="true"></svg>
+  <div id="labs" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand"><i></i>EarthState</div><div class="sep"></div>
+    <div class="ttl">From drawings to the finished tower</div>
+    <div class="badge">UK patent pending</div>
+  </header>
+  <nav class="pills ia" id="pills" aria-label="Chapters"></nav>
+  <div class="hint" id="hint">Drag to orbit · scroll to zoom</div>
+  <section class="cap" id="cap" aria-live="polite"><div class="k" id="capK"></div><h1 id="capH"></h1><p id="capS"></p></section>
+  <aside class="panel" id="panel">
+    <div class="pv" data-v="sched">
+      <div class="ph">Member schedule</div>
+      <div class="ps" id="schedSub"></div>
+      <div class="chips" id="schedChips"></div>
+      <div class="tbl"><div class="thd"><span>Mark</span><span>Section</span><span>Length mm</span><span>Qty</span><span>Panel</span></div>
+        <div class="tbody"><div class="tin" id="schedRows"></div></div></div>
+    </div>
+    <div class="pv" data-v="bom">
+      <div class="ph">Bill of materials</div>
+      <div class="ps">Whole tower · every line computed from the model</div>
+      <div class="bom" id="bomRows"></div>
+    </div>
+    <div class="pv" data-v="fea">
+      <div class="ph">Beam model</div>
+      <div class="ps">Axial force colour, simple statics</div>
+      <div class="cbar"></div>
+      <div class="cbl" id="feaScale"></div>
+      <div class="kv" id="feaKV"></div>
+      <div class="warn">Illustrative: simple statics on an assumed wind, not a design check</div>
+    </div>
+    <div class="pv" data-v="gantt">
+      <div class="ph">4D build <span class="of" id="gDay"></span></div>
+      <div class="ps">Durations and crew assumed for illustration</div>
+      <div class="gantt" id="gantt"></div>
+      <div class="gnow" id="gNow"></div>
+      <div class="tiles" id="gTiles"></div>
+    </div>
+    <div class="pv" data-v="chart">
+      <div class="ph">5D quantities <span class="of" id="cDay"></span></div>
+      <div class="ps">Masses from the model · schedule and crew assumed</div>
+      <canvas id="chart"></canvas>
+      <div class="lgd"><span><i style="background:#e9b872"></i>Lift mass per day</span><span><i style="background:#5fd0bd;height:3px;vertical-align:3px"></i>Cumulative steel</span></div>
+      <div class="tiles two" id="cTiles"></div>
+    </div>
+  </aside>
+  <div class="ctl ia">
+    <button class="resume" id="bResume">Resume tour</button>
+    <button class="ib" id="bRestart" aria-label="Restart tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <button class="ib" id="bPlay" aria-label="Pause tour"></button>
+  </div>
+  <div class="nogl" id="nogl">This tour needs WebGL to display the 3D model.</div>
+  <footer class="foot">Synthetic demonstration tower, procedurally generated · Counts and masses computed from this model · Loads, durations and crew are assumed for illustration · Research prototype</footer>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ================= helpers ================= */
+const TAU = 6.283185307179586;
+const STEEL = 7850, GRAV = 9.81;
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const NF0 = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
+const NF1 = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const NF2 = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const f0 = x => NF0.format(Math.round(x)), f1 = x => NF1.format(x), f2 = x => NF2.format(x);
+const V = {
+  add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  len: a => Math.hypot(a[0], a[1], a[2]),
+  nrm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  lerp: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+};
+const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion();
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+function quatBasis(X, Y, Z) {
+  _m4.makeBasis(_v1.set(X[0], X[1], X[2]), _v2.set(Y[0], Y[1], Y[2]), _v3.set(Z[0], Z[1], Z[2]));
+  _q.setFromRotationMatrix(_m4); return [_q.x, _q.y, _q.z, _q.w];
+}
+const UPV = new THREE.Vector3(0, 1, 0);
+function quatUp(n) { _q.setFromUnitVectors(UPV, _v1.set(n[0], n[1], n[2]).normalize()); return [_q.x, _q.y, _q.z, _q.w]; }
+function compose(a, o, px, py, pz, qx, qy, qz, qw, sx, sy, sz) {
+  const x2 = qx + qx, y2 = qy + qy, z2 = qz + qz;
+  const xx = qx * x2, xy = qx * y2, xz = qx * z2, yy = qy * y2, yz = qy * z2, zz = qz * z2;
+  const wx = qw * x2, wy = qw * y2, wz = qw * z2;
+  a[o] = (1 - (yy + zz)) * sx; a[o + 1] = (xy + wz) * sx; a[o + 2] = (xz - wy) * sx; a[o + 3] = 0;
+  a[o + 4] = (xy - wz) * sy; a[o + 5] = (1 - (xx + zz)) * sy; a[o + 6] = (yz + wx) * sy; a[o + 7] = 0;
+  a[o + 8] = (xz + wy) * sz; a[o + 9] = (yz - wx) * sz; a[o + 10] = (1 - (xx + yy)) * sz; a[o + 11] = 0;
+  a[o + 12] = px; a[o + 13] = py; a[o + 14] = pz; a[o + 15] = 1;
+}
+function zero16(a, o) { for (let k = 0; k < 16; k++) a[o + k] = 0; }
+
+/* ================= synthetic tower: drawing-table inputs ================= */
+// Procedurally generated demonstration geometry. Not based on any existing structure.
+const SECT = {
+  'L160×14': { b: .160, t: .014, m: 33.9 }, 'L140×12': { b: .140, t: .012, m: 25.5 },
+  'L120×10': { b: .120, t: .010, m: 18.2 }, 'L100×8': { b: .100, t: .008, m: 12.2 },
+  'L90×7': { b: .090, t: .007, m: 9.61 }, 'L80×7': { b: .080, t: .007, m: 8.36 },
+  'L75×6': { b: .075, t: .006, m: 6.85 }, 'L63×6': { b: .063, t: .006, m: 5.72 }
+};
+const SECT_ORDER = Object.keys(SECT);
+const H = 48, GROUND_Y = -0.25, SPL = 0.45;
+const LEVELS = [0, 6.0, 11.5, 16.5, 21.0, 25.5, 30.0, 35.0, 40.0, 44.0, 48.0];
+const MIDS = { 7: [32.5], 8: [37.5], 9: [42.0] };
+const LEG_SEC = [null, 'L160×14', 'L160×14', 'L140×12', 'L140×12', 'L120×10', 'L120×10', 'L100×8', 'L100×8', 'L100×8', 'L90×7'];
+const DIAG_SEC = [null, 'L90×7', 'L90×7', 'L80×7', 'L80×7', 'L75×6', 'L75×6', 'L63×6', 'L63×6', 'L63×6', 'L63×6'];
+const STRUT_SEC = [null, 'L80×7', 'L80×7', 'L75×6', 'L75×6', 'L63×6', 'L63×6', 'L63×6', 'L63×6', 'L63×6', 'L63×6'];
+const ARMS = [{ panel: 11, y0: 30, yt: 32.5, L: 4.6, n: 3 }, { panel: 12, y0: 35, yt: 37.5, L: 5.6, n: 4 }, { panel: 13, y0: 40, yt: 42.0, L: 4.6, n: 3 }];
+function halfW(y) {
+  if (y <= 30) return 4.2 - 3.1 * (y / 30);
+  if (y <= 44) return 1.1 - 0.15 * ((y - 30) / 14);
+  return 0.95 - 0.7 * ((y - 44) / 4);
+}
+const splitY = j => { const y = LEVELS[j]; return (y === 30 || y === 44) ? y : y + SPL; };
+const CORN = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
+const FACES = [{ ax: 'x', s: 1 }, { ax: 'z', s: 1 }, { ax: 'x', s: -1 }, { ax: 'z', s: -1 }];
+const corner = (sx, sz, y) => { const a = halfW(y); return [sx * a, y, sz * a]; };
+const fp = (f, y, u) => { const a = halfW(y); return f.ax === 'x' ? [f.s * a, y, u * a] : [u * a, y, f.s * a]; };
+function fnorm(f, y0, y1) { const k = (halfW(y1) - halfW(y0)) / (y1 - y0); return V.nrm(f.ax === 'x' ? [f.s, -k, 0] : [0, -k, f.s]); }
+const panelOfLevel = y => { if (y <= 0) return 1; for (let p = 1; p <= 10; p++) if (y > LEVELS[p - 1] + 1e-6 && y <= LEVELS[p] + 1e-6) return p; return 10; };
+const panelAbove = y => { for (let p = 1; p <= 10; p++) if (y >= LEVELS[p - 1] - 1e-6 && y < LEVELS[p] - 1e-6) return p; return 10; };
+
+/* ---------- members (angles) ---------- */
+const M = [];
+function addMember(panel, role, sec, A, B, o = {}) {
+  const s = SECT[sec];
+  const full = V.sub(B, A), Lf = V.len(full), d = V.mul(full, 1 / Lf);
+  const tr = o.trim ?? 0;
+  const ta = Math.min(o.trimA ?? tr, Lf * 0.12), tb = Math.min(o.trimB ?? tr, Lf * 0.12);
+  let P = V.add(A, V.mul(d, ta)), Q = V.sub(B, V.mul(d, tb));
+  let f1, f2, n = null, gauge;
+  if (o.f1) { f1 = o.f1; f2 = o.f2; n = o.boltN || null; gauge = o.gauge || null; }
+  else {
+    n = o.n; f1 = V.nrm(V.cross(n, d)); f2 = n; gauge = f1;
+    const off = V.mul(n, 0.012); P = V.add(P, off); Q = V.add(Q, off);
+  }
+  const L = V.len(V.sub(Q, P));
+  const m = {
+    i: M.length, panel, role, sec, A, B, P, Q, d, L, q: quatBasis(...orthoL(f1, d, f2)), b: s.b,
+    mass: L * s.m, n, gauge, unit: o.unit ?? panel, corner: o.corner ?? -1, face: o.face ?? -1, arm: o.arm || null
+  };
+  M.push(m); return m;
+}
+function orthoL(f1, d, f2) {
+  let X = V.nrm(V.sub(f1, V.mul(d, V.dot(f1, d)))), Z = V.cross(X, d);
+  if (V.dot(Z, f2) < 0) { X = V.nrm(V.sub(f2, V.mul(d, V.dot(f2, d)))); Z = V.cross(X, d); }
+  return [X, d, Z];
+}
+const crossings = [];
+const legOf = {}; // `${panel}|${corner}` -> member index
+for (let p = 1; p <= 10; p++) {
+  const y0 = LEVELS[p - 1], y1 = LEVELS[p], lv = [y0, ...(MIDS[p] || []), y1];
+  CORN.forEach(([sx, sz], ci) => {
+    const ya = p === 1 ? 0 : splitY(p - 1), yb = p === 10 ? H : splitY(p);
+    const m = addMember(p, 'leg', LEG_SEC[p], corner(sx, sz, ya), corner(sx, sz, yb), { f1: [-sx, 0, 0], f2: [0, 0, -sz], corner: ci });
+    legOf[p + '|' + ci] = m.i;
+  });
+  FACES.forEach((f, fi) => {
+    const n = fnorm(f, y0, y1);
+    for (let k = 0; k < lv.length - 1; k++) {
+      const a = lv[k], b = lv[k + 1];
+      addMember(p, 'diag', DIAG_SEC[p], fp(f, a, -1), fp(f, b, 1), { n, trim: 0.15, face: fi });
+      const d2 = addMember(p, 'diag', DIAG_SEC[p], fp(f, a, 1), fp(f, b, -1), { n, trim: 0.15, face: fi });
+      const ha = halfW(a), hb = halfW(b), yc = a + ha / (ha + hb) * (b - a), C = fp(f, yc, 0);
+      crossings.push({ p: V.add(C, V.mul(n, 0.012)), n, host: d2.i });
+      addMember(p, 'strut', STRUT_SEC[p], fp(f, b, -1), fp(f, b, 1), { n, trim: 0.15, face: fi });
+      if (p <= 4) {
+        const ym = (a + b) / 2;
+        addMember(p, 'redundant', 'L63×6', fp(f, ym, -1), C, { n, trimA: 0.1, trimB: 0.12, face: fi });
+        addMember(p, 'redundant', 'L63×6', fp(f, ym, 1), C, { n, trimA: 0.1, trimB: 0.12, face: fi });
+      }
+    }
+  });
+  if ([30, 35, 40, 44].includes(y1)) {
+    const a = halfW(y1), pts = [[a, y1, 0], [0, y1, a], [-a, y1, 0], [0, y1, -a]];
+    for (let k = 0; k < 4; k++) addMember(p, 'plan', y1 === 30 ? 'L75×6' : 'L63×6', pts[k], pts[(k + 1) % 4], { n: [0, -1, 0], trim: 0.1 });
+  }
+}
+// cross-arms: triangular trusses, both sides, three levels
+const armUnits = [];
+ARMS.forEach((A, li) => [1, -1].forEach((sx, si) => {
+  const unit = 11 + li * 2 + si, panel = A.panel;
+  const a0 = halfW(A.y0), at = halfW(A.yt);
+  const T = [sx * (a0 + A.L), A.y0, 0];
+  const Bp = [sx * a0, A.y0, a0], Bm = [sx * a0, A.y0, -a0], Up = [sx * at, A.yt, at], Um = [sx * at, A.yt, -at];
+  const big = A.n === 4, secB = big ? 'L100×8' : 'L90×7', secT = big ? 'L90×7' : 'L80×7';
+  const info = { sx, y0: A.y0, yt: A.yt, L: A.L, li, unit, tip: T };
+  armUnits.push(info);
+  const ch = (R, sec, role, zs, up) => addMember(panel, role, sec, R, T, { f1: [0, 0, -zs], f2: [0, up, 0], trimA: 0.1, trimB: 0.14, unit, arm: info, boltN: [0, 0, zs], gauge: [0, up, 0] });
+  ch(Bp, secB, 'chordB', 1, 1); ch(Bm, secB, 'chordB', -1, 1); ch(Up, secT, 'chordT', 1, -1); ch(Um, secT, 'chordT', -1, -1);
+  const planes = [[Bp, Bm, 'bot'], [Up, Um, 'top'], [Bp, Up, 'sideP'], [Bm, Um, 'sideM']];
+  for (const [RA, RB, kind] of planes) {
+    let n;
+    if (kind === 'bot') n = [0, -1, 0];
+    else if (kind === 'top') { n = V.nrm(V.cross(V.sub(Um, Up), V.sub(T, Up))); if (n[1] < 0) n = V.mul(n, -1); }
+    else { n = V.nrm(V.cross(V.sub(T, RA), V.sub(RB, RA))); const zs = kind === 'sideP' ? 1 : -1; if (n[2] * zs < 0) n = V.mul(n, -1); }
+    const N = A.n;
+    for (let i = 1; i < N; i++) addMember(panel, 'armV', 'L63×6', V.lerp(RA, T, i / N), V.lerp(RB, T, i / N), { n, trim: 0.08, unit, arm: { ...info, kind } });
+    for (let i = 0; i < N - 1; i++) addMember(panel, 'armD', 'L63×6', V.lerp(RA, T, i / N), V.lerp(RB, T, (i + 1) / N), { n, trim: 0.08, unit, arm: { ...info, kind } });
+  }
+}));
+
+/* ---------- marks: identical pieces share a mark ---------- */
+const markMap = new Map(), MARKS = [], perPanel = {};
+for (const m of M) {
+  const key = `${m.panel}|${m.role}|${m.sec}|${Math.round(m.L * 1000)}`;
+  let mk = markMap.get(key);
+  if (!mk) {
+    perPanel[m.panel] = (perPanel[m.panel] || 0) + 1;
+    mk = { mark: `${m.panel}-${String(perPanel[m.panel]).padStart(3, '0')}`, panel: m.panel, sec: m.sec, lenmm: Math.round(m.L * 1000), qty: 0, role: m.role };
+    markMap.set(key, mk); MARKS.push(mk);
+  }
+  mk.qty++; m.mark = mk.mark;
+}
+
+/* ---------- plates ---------- */
+const PL = [];
+function addPlate(kind, panel, c, n, hint, size, unit, ex = {}) {
+  let u = V.cross(hint, n); if (V.len(u) < 1e-3) u = V.cross([1, 0, 0], n); u = V.nrm(u);
+  const v = V.cross(n, u);
+  const p = { i: PL.length, kind, panel, c, n, q: quatBasis(u, v, n), size, mass: size[0] * size[1] * size[2] * STEEL, unit, ...ex };
+  PL.push(p); return p;
+}
+const nodeLevels = [...new Set([...LEVELS, ...Object.values(MIDS).flat()])].sort((a, b) => a - b);
+for (const y of nodeLevels) {
+  const p = panelOfLevel(y), pa = panelAbove(y);
+  const big = y <= 21, mid = y <= 30;
+  const w = y >= 48 ? 0.20 : big ? 0.35 : mid ? 0.30 : 0.26, h = y >= 48 ? 0.18 : big ? 0.30 : mid ? 0.26 : 0.22, tg = mid ? 0.010 : 0.008;
+  FACES.forEach(f => {
+    const n = fnorm(f, LEVELS[pa - 1], LEVELS[pa]);
+    for (const u of [-1, 1]) {
+      const P0 = fp(f, y, u), inward = V.nrm(V.sub(fp(f, y, -u), P0));
+      let c = V.add(P0, V.mul(inward, w / 2));
+      c[1] += y === 0 ? h / 2 : y >= 48 ? -h / 2 : 0;
+      c = V.add(c, V.mul(n, tg / 2 + ((y === 30 || y === 44) ? 0.012 : 0)));
+      addPlate('gusset', p, c, n, [0, 1, 0], [w, h, tg], p, { y });
+    }
+  });
+}
+const spliceInfo = [];
+for (let j = 1; j <= 9; j++) {
+  const y = splitY(j), sL = SECT[LEG_SEC[j]], len = sL.b >= 0.14 ? 0.60 : 0.50, tp = sL.b >= 0.14 ? 0.012 : 0.010;
+  const offs = sL.b >= 0.14 ? [0.07, 0.14, 0.21] : [0.08, 0.16];
+  CORN.forEach(([sx, sz], ci) => {
+    const host = M[legOf[(j + 1) + '|' + ci]], Cn = corner(sx, sz, y), d = host.d;
+    const pa = j + 1;
+    const flanges = [
+      { n: fnorm({ ax: 'x', s: sx }, LEVELS[pa - 1], LEVELS[pa]), w: [0, 0, -sz], ax: 'x' },
+      { n: fnorm({ ax: 'z', s: sz }, LEVELS[pa - 1], LEVELS[pa]), w: [-sx, 0, 0], ax: 'z' }];
+    const info = { j, ci, y, plates: [], bolts: [], tp, sec: LEG_SEC[j], len, offs };
+    for (const fl of flanges) {
+      const wi = sL.b - sL.t - 0.01;
+      const co = V.add(V.add(Cn, V.mul(fl.w, sL.b / 2)), V.mul(fl.n, tp / 2));
+      const cin = V.add(V.add(Cn, V.mul(fl.w, sL.t + wi / 2)), V.mul(fl.n, -(sL.t + tp / 2)));
+      info.plates.push(addPlate('spliceO', pa, co, fl.n, d, [sL.b, len, tp], host.unit, { joint: j, corner: ci, host: host.i }).i);
+      info.plates.push(addPlate('spliceI', pa, cin, fl.n, d, [wi, len, tp], host.unit, { joint: j, corner: ci, host: host.i }).i);
+      fl.gp = V.add(Cn, V.mul(fl.w, sL.b * 0.55));
+    }
+    info.flanges = flanges; info.host = host.i; info.d = d;
+    spliceInfo.push(info);
+  });
+}
+const baseInfo = [];
+CORN.forEach(([sx, sz], ci) => {
+  const a = halfW(0), c = [sx * (a - 0.1), -0.015, sz * (a - 0.1)];
+  const bp = addPlate('base', 0, c, [0, 1, 0], [1, 0, 0], [0.55, 0.55, 0.03], 0, { corner: ci });
+  baseInfo.push({ c, i: bp.i, sx, sz, ci });
+});
+const armPlates = [];
+for (const A of armUnits) {
+  const a0 = halfW(A.y0), at = halfW(A.yt);
+  for (const zs of [1, -1]) {
+    for (const [yy, aa] of [[A.y0, a0], [A.yt, at]]) {
+      const c = [A.sx * (aa + 0.16), yy, zs * aa + zs * 0.005];
+      addPlate('armRoot', ARMS[A.li].panel, c, [0, 0, zs], [0, 1, 0], [0.32, 0.26, 0.010], A.unit, { y: yy });
+    }
+  }
+  addPlate('armTip', ARMS[A.li].panel, [A.tip[0] - A.sx * 0.15, A.tip[1] + 0.05, 0], [0, 0, 1], [0, 1, 0], [0.30, 0.24, 0.012], A.unit, { y: A.tip[1] });
+}
+// plate marks
+const pMarkMap = new Map(), pPer = {};
+for (const p of PL) {
+  const key = `${p.panel}|${p.kind}|${p.size.map(v => Math.round(v * 1000)).join('x')}`;
+  let mk = pMarkMap.get(key);
+  if (!mk) { pPer[p.panel] = (pPer[p.panel] || 0) + 1; mk = { mark: `${p.panel}-P${String(pPer[p.panel]).padStart(2, '0')}`, qty: 0 }; pMarkMap.set(key, mk); }
+  mk.qty++; p.mark = mk.mark;
+}
+
+/* ---------- bolts ---------- */
+const BOLT_MASS = { M16: 0.17, M20: 0.30, step: 0.36 }; // assumed unit masses: bolt + nut + washer
+const BL = [], ST = [];
+function addBolt(p, n, size, kind, host, ex = {}) { BL.push({ i: BL.length, p, n, size, kind, host, q: quatUp(n), ...ex }); }
+const nbFor = m => {
+  if (m.role === 'leg') return [0, 0];
+  if (m.role === 'chordB' || m.role === 'chordT') return [4, 3];
+  if (m.role === 'diag') { const k = { 'L90×7': 4, 'L80×7': 3, 'L75×6': 3, 'L63×6': 2 }[m.sec]; return [k, k]; }
+  if (m.role === 'strut') { const k = m.sec === 'L80×7' ? 3 : 2; return [k, k]; }
+  return [2, 2];
+};
+for (const m of M) {
+  const [na, nb] = nbFor(m); if (!na && !nb) continue;
+  const size = m.b >= 0.08 ? 'M20' : 'M16';
+  const g = m.gauge || [0, 1, 0], n = m.n || [0, 0, 1];
+  const ends = [[m.P, m.d, na], [m.Q, V.mul(m.d, -1), nb]];
+  for (const [E, dir, cnt] of ends) for (let k = 0; k < cnt; k++) {
+    addBolt(V.add(V.add(E, V.mul(dir, 0.045 + k * 0.065)), V.mul(g, m.b * 0.55)), n, size, 'brace', { m: m.i });
+  }
+}
+for (const c of crossings) addBolt(c.p, c.n, 'M16', 'cross', { m: c.host });
+for (const s of spliceInfo) {
+  for (const fl of s.flanges) for (const o of s.offs) for (const sg of [-1, 1]) {
+    s.bolts.push(BL.length);
+    addBolt(V.add(fl.gp, V.mul(s.d, sg * o)), fl.n, 'M20', 'splice', { m: s.host }, { joint: s.j, corner: s.ci, ax: fl.ax, grip: s.tp * 2 + SECT[sg > 0 ? LEG_SEC[s.j + 1] : LEG_SEC[s.j]].t });
+  }
+}
+for (const b of baseInfo) {
+  const leg = M[legOf['1|' + b.ci]], s = SECT[leg.sec];
+  for (const [dx, dz] of [[-.2, -.2], [.2, -.2], [.2, .2], [-.2, .2]]) addBolt([b.c[0] + dx, 0.0, b.c[2] + dz], [0, 1, 0], 'M30', 'anchor', { p: b.i });
+  const fls = [{ n: fnorm({ ax: 'x', s: b.sx }, 0, 6), w: [0, 0, -b.sz] }, { n: fnorm({ ax: 'z', s: b.sz }, 0, 6), w: [-b.sx, 0, 0] }];
+  for (const fl of fls) for (const yy of [0.10, 0.20]) for (const gg of [0.35, 0.72]) {
+    const base = corner(b.sx, b.sz, yy);
+    addBolt(V.add(base, V.mul(fl.w, s.b * gg)), fl.n, 'M20', 'base', { m: leg.i });
+  }
+}
+// step bolts on one leg (corner A), every 0.4 m
+{
+  let k = 0;
+  for (let y = 2.4; y <= 44.0001; y += 0.4, k++) {
+    let p = 1; for (let q = 1; q <= 10; q++) { const ya = q === 1 ? 0 : splitY(q - 1), yb = q === 10 ? H : splitY(q); if (y >= ya && y < yb) { p = q; break; } }
+    const leg = M[legOf[p + '|0']], s = SECT[leg.sec];
+    const fx = k % 2 === 0;
+    const n = fx ? fnorm({ ax: 'x', s: 1 }, LEVELS[panelAbove(y) - 1], LEVELS[panelAbove(y)]) : fnorm({ ax: 'z', s: 1 }, LEVELS[panelAbove(y) - 1], LEVELS[panelAbove(y)]);
+    const w = fx ? [0, 0, -1] : [-1, 0, 0];
+    const t = (y - leg.A[1]) / (leg.B[1] - leg.A[1]);
+    const pos = V.add(V.lerp(leg.A, leg.B, t), V.mul(w, s.b * 0.45));
+    ST.push({ i: ST.length, p: pos, n, q: quatUp(n), host: { m: leg.i }, size: 'step' });
+  }
+}
+const NM = M.length, NP = PL.length, NB = BL.length, NS = ST.length;
+
+/* ---------- units: lift sections and build order ---------- */
+const NU = 17;
+const UNITS = [...Array(NU)].map((_, i) => ({ id: i, mi: [], qi: [], bi: [], si: [], mass: 0, min: [1e9, 1e9, 1e9], max: [-1e9, -1e9, -1e9] }));
+const grow = (u, p) => { for (let k = 0; k < 3; k++) { u.min[k] = Math.min(u.min[k], p[k]); u.max[k] = Math.max(u.max[k], p[k]); } };
+M.forEach(m => { const u = UNITS[m.unit]; u.mi.push(m.i); u.mass += m.mass; grow(u, m.P); grow(u, m.Q); });
+PL.forEach(p => { const u = UNITS[p.unit]; u.qi.push(p.i); u.mass += p.mass; grow(u, p.c); });
+const hostUnit = h => h.m !== undefined ? M[h.m].unit : PL[h.p].unit;
+BL.forEach(b => { b.unit = hostUnit(b.host); UNITS[b.unit].bi.push(b.i); });
+ST.forEach(s => { s.unit = hostUnit(s.host); UNITS[s.unit].si.push(s.i); });
+// schedule (days are 0-based floats; day n on screen = [n-1, n))
+UNITS[0].s = 0; UNITS[0].e = 2; UNITS[0].mode = 'found'; UNITS[0].name = 'Foundation: base plates and anchor bolts';
+UNITS[1].s = 2; UNITS[1].e = 4; UNITS[1].mode = 'piece'; UNITS[1].name = 'Legs and panel 1';
+for (let k = 2; k <= 9; k++) Object.assign(UNITS[k], { s: k + 2, e: k + 3, mode: 'lift', name: 'Panel ' + k, topPrev: splitY(k - 1) });
+Object.assign(UNITS[10], { s: 15, e: 16, mode: 'lift', name: 'Earth-wire peak', topPrev: splitY(9) });
+armUnits.forEach((A, k) => Object.assign(UNITS[A.unit], { s: 12 + k * 0.5, e: 12.5 + k * 0.5, mode: 'lift', name: `Cross-arm at ${A.y0} m (${A.sx > 0 ? '1' : '2'} of 2)`, arm: A }));
+for (const u of UNITS) {
+  if (u.mode !== 'lift') continue;
+  const yb = u.min[1];
+  if (u.arm) { u.G = [u.arm.sx * 3.6, (GROUND_Y + 0.12) - yb, 2.6]; u.Cy = 0; }
+  else { u.G = [0, (GROUND_Y + 0.12) - yb, halfW(0) + halfW(yb) + 2.4]; u.Cy = u.topPrev + 0.8 - yb; }
+}
+const ROLE_ORD = { leg: 0, strut: 1, diag: 2, redundant: 3, plan: 4, chordB: 5, chordT: 6, armV: 7, armD: 8 };
+// order inside each unit, place-day per item
+const mOrd = new Float32Array(NM), pOrd = new Float32Array(NP), bOrd = new Float32Array(NB);
+const mPlace = new Float32Array(NM), pPlace = new Float32Array(NP), bPlace = new Float32Array(NB), sPlace = new Float32Array(NS);
+for (const u of UNITS) {
+  const items = [...u.mi.map(i => ({ t: 'm', i, k: ROLE_ORD[M[i].role] * 100 + (M[i].P[1] + M[i].Q[1]) / 2 })),
+                 ...u.qi.map(i => ({ t: 'p', i, k: (u.mode === 'piece' ? 150 : 1000) + PL[i].c[1] }))].sort((a, b) => a.k - b.k);
+  items.forEach((it, r) => { const o = items.length > 1 ? r / (items.length - 1) : 0; (it.t === 'm' ? mOrd : pOrd)[it.i] = o; });
+  const bs = u.bi.slice().sort((a, b) => BL[a].p[1] - BL[b].p[1]);
+  bs.forEach((i, r) => bOrd[i] = bs.length > 1 ? r / (bs.length - 1) : 0);
+  const span = u.e - u.s;
+  const placeOf = o => u.mode === 'lift' ? u.s + 0.85 * span : u.mode === 'piece' ? u.s + 0.04 + o * span * 0.9 + 0.06 : u.s + 0.3 + o * 0.8;
+  u.mi.forEach(i => mPlace[i] = placeOf(mOrd[i]));
+  u.qi.forEach(i => pPlace[i] = placeOf(pOrd[i]));
+}
+BL.forEach(b => { const h = b.host; const u = UNITS[b.unit]; bPlace[b.i] = u.mode === 'lift' ? u.s + (0.86 + 0.12 * bOrd[b.i]) * (u.e - u.s) : (h.m !== undefined ? mPlace[h.m] : pPlace[h.p]); });
+ST.forEach(s => { const u = UNITS[s.unit]; sPlace[s.i] = u.mode === 'lift' ? u.s + 0.95 * (u.e - u.s) : mPlace[s.host.m]; });
+
+/* ---------- quantities (all computed from the tables above) ---------- */
+const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+const QTY = {};
+QTY.members = NM; QTY.marks = MARKS.length;
+QTY.angleMass = sum(M, m => m.mass);
+QTY.bySec = SECT_ORDER.map(sec => { const ms = M.filter(m => m.sec === sec); return { sec, n: ms.length, len: sum(ms, m => m.L), mass: sum(ms, m => m.mass) }; }).filter(r => r.n);
+const plateKinds = [['Gusset plates', ['gusset', 'armRoot', 'armTip']], ['Leg splice plates', ['spliceO', 'spliceI']], ['Base plates', ['base']]];
+QTY.plates = plateKinds.map(([name, ks]) => { const ps = PL.filter(p => ks.includes(p.kind)); return { name, n: ps.length, mass: sum(ps, p => p.mass) }; });
+QTY.plateMass = sum(PL, p => p.mass); QTY.nPlates = NP;
+QTY.m20 = BL.filter(b => b.size === 'M20').length; QTY.m16 = BL.filter(b => b.size === 'M16').length;
+QTY.anchors = BL.filter(b => b.size === 'M30').length; QTY.steps = NS;
+QTY.bolts = QTY.m20 + QTY.m16; QTY.allBolts = QTY.bolts + QTY.steps;
+QTY.boltMass = QTY.m20 * BOLT_MASS.M20 + QTY.m16 * BOLT_MASS.M16 + QTY.steps * BOLT_MASS.step;
+QTY.net = QTY.angleMass + QTY.plateMass; QTY.total = QTY.net + QTY.boltMass;
+const itemMass = { m: i => M[i].mass, p: i => PL[i].mass, b: i => BOLT_MASS[BL[i].size] || 0 };
+
+/* ---------- 4D / 5D schedule (assumed) ---------- */
+const DAYS = 19;
+const TASKS = [
+  { name: 'Foundation check and stubs', s: 0, e: 2, crew: 4 },
+  { name: 'Legs and panel 1', s: 2, e: 4, crew: 8 },
+  { name: 'Body panels lifted one by one', s: 4, e: 12, crew: 9 },
+  { name: 'Cross-arms', s: 12, e: 15, crew: 9 },
+  { name: 'Earth-wire peak', s: 15, e: 16, crew: 9 },
+  { name: 'Bolts tightened and re-tightened', s: 3, e: 18, crew: 2, split: 16, crew2: 4 },
+  { name: 'Gin pole removed, inspection', s: 18, e: 19, crew: 6 }
+];
+const crewOn = d => TASKS.reduce((s, t) => s + ((d >= t.s && d < t.e) ? (t.split !== undefined && d >= t.split ? t.crew2 : t.crew) : 0), 0);
+const dayMass = new Float32Array(DAYS), dayBolts = new Float32Array(DAYS), dayCrew = new Float32Array(DAYS);
+for (let i = 0; i < NM; i++) dayMass[clamp(Math.floor(mPlace[i]), 0, DAYS - 1)] += M[i].mass;
+for (let i = 0; i < NP; i++) dayMass[clamp(Math.floor(pPlace[i]), 0, DAYS - 1)] += PL[i].mass;
+for (let i = 0; i < NB; i++) if (BL[i].size !== 'M30') dayBolts[clamp(Math.floor(bPlace[i]), 0, DAYS - 1)]++;
+for (let i = 0; i < NS; i++) dayBolts[clamp(Math.floor(sPlace[i]), 0, DAYS - 1)]++;
+for (let d = 0; d < DAYS; d++) dayCrew[d] = crewOn(d);
+QTY.crewDays = sum([...dayCrew], x => x);
+QTY.lifts = UNITS.filter(u => u.mode === 'lift').length;
+
+/* ---------- analysis: simple statics on an assumed wind (illustrative) ---------- */
+const LOAD = { wBody: 1.2, ph: 6, pv: 10, phE: 3, pvE: 4 }; // kN/m, kN per arm tip, kN at peak
+const weightItems = [];
+M.forEach(m => weightItems.push([(m.P[1] + m.Q[1]) / 2, m.mass]));
+PL.forEach(p => weightItems.push([p.c[1], p.mass]));
+BL.forEach(b => { if (b.size !== 'M30') weightItems.push([b.p[1], BOLT_MASS[b.size]]); });
+ST.forEach(s => weightItems.push([s.p[1], BOLT_MASS.step]));
+const Wabove = y => sum(weightItems, ([yy, m]) => yy > y ? m : 0) * GRAV / 1000 + ARMS.reduce((s, A) => s + (A.y0 > y ? 2 * LOAD.pv : 0), 0) + (y < H ? LOAD.pvE : 0);
+const Vsh = y => LOAD.wBody * (H - y) + ARMS.reduce((s, A) => s + (A.y0 > y ? 2 * LOAD.ph : 0), 0) + (y < H ? LOAD.phE : 0);
+const Mom = y => LOAD.wBody * (H - y) ** 2 / 2 + ARMS.reduce((s, A) => s + (A.y0 > y ? 2 * LOAD.ph * (A.y0 - y) : 0), 0) + LOAD.phE * (H - y);
+const FORCE = new Float32Array(NM);
+for (const m of M) {
+  const ym = (m.A[1] + m.B[1]) / 2, d = m.d;
+  let N = 0;
+  if (m.role === 'leg') {
+    const sx = CORN[m.corner][0], a = halfW(ym), c = Math.abs(d[1]);
+    N = (-Wabove(ym) / 4 + (sx < 0 ? 1 : -1) * Mom(ym) / (4 * a)) / c;
+  } else if (m.role === 'diag' && FACES[m.face].ax === 'z') {
+    N = Vsh(ym) / (4 * Math.max(Math.abs(d[0]), 0.2)) * (d[0] * d[1] > 0 ? 1 : -1);
+  } else if (m.arm && (m.role === 'chordB' || m.role === 'chordT')) {
+    const A = m.arm, h = A.yt - A.y0, hx = Math.max(Math.abs(d[0]), 0.3);
+    N = (m.role === 'chordT' ? 1 : -1) * LOAD.pv * A.L / (2 * h) / hx + (A.sx > 0 ? 1 : -1) * LOAD.ph / 4 / hx;
+  } else if (m.arm && m.role === 'armD' && (m.arm.kind === 'sideP' || m.arm.kind === 'sideM')) {
+    N = (d[1] * d[0] * m.arm.sx < 0 ? 1 : -1) * LOAD.pv / (2 * Math.max(Math.abs(d[1]), 0.25));
+  }
+  FORCE[m.i] = N;
+}
+let FMAX = 0; for (let i = 0; i < NM; i++) FMAX = Math.max(FMAX, Math.abs(FORCE[i]));
+const legFoot = M.filter(m => m.role === 'leg' && m.panel === 1).map(m => FORCE[m.i]);
+QTY.legCmp = Math.min(...legFoot); QTY.legTen = Math.max(...legFoot);
+QTY.diagMax = Math.max(...M.filter(m => m.role === 'diag').map(m => Math.abs(FORCE[m.i])));
+// leg-bending deflection by double integration (bracing shear deformation ignored)
+const DY = 0.1, NSMP = Math.round(H / DY) + 1, DEF = new Float32Array(NSMP), ROT = new Float32Array(NSMP);
+{
+  const E = 2.1e8; let th = 0, de = 0;
+  for (let k = 0; k < NSMP; k++) {
+    const y = k * DY; const p = panelAbove(Math.min(y, H - 1e-3)); const A = SECT[LEG_SEC[p]].m / STEEL;
+    const I = 4 * A * halfW(y) ** 2, kap = Mom(y) / (E * I);
+    ROT[k] = th; DEF[k] = de; th += kap * DY; de += th * DY;
+  }
+}
+const sampleDef = (arr, y) => { const f = clamp(y, 0, H) / DY, k = Math.min(Math.floor(f), NSMP - 2), t = f - k; return arr[k] * (1 - t) + arr[k + 1] * t; };
+QTY.tipSway = DEF[NSMP - 1];
+const AMP = [10, 20, 25, 50, 100, 200, 250, 500].reduce((best, f) => Math.abs(f * QTY.tipSway - 3.2) < Math.abs(best * QTY.tipSway - 3.2) ? f : best, 50);
+// analysis nodes
+const nodeKey = p => `${Math.round(p[0] * 200)}|${Math.round(p[1] * 200)}|${Math.round(p[2] * 200)}`;
+const NODES = new Map();
+M.forEach(m => { for (const p of [m.A, m.B]) { const k = nodeKey(p); if (!NODES.has(k)) NODES.set(k, p); } });
+const NODE_LIST = [...NODES.values()];
+
+// exposed for automated checks only
+
+/* ================= renderer & scene ================= */
+const canvas = document.getElementById('c');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { document.getElementById('nogl').style.display = 'block'; throw e; }
+renderer.setClearColor(0x05070a, 1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x05070a, 170, 460);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.5;
+scene.add(new THREE.HemisphereLight(0xdfe8f5, 0x0b0d10, 1.0));
+const sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.position.set(40, 80, 60); scene.add(sun);
+const rim = new THREE.DirectionalLight(0x9fd6ff, 0.55); rim.position.set(-60, 30, -40); scene.add(rim);
+const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.2, 1500);
+const controls = new OrbitControls(camera, canvas);
+controls.enabled = false; controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 1.2; controls.maxDistance = 320; controls.maxPolarAngle = TAU * 0.247;
+
+// ground: grid that fades into the background (no textures)
+{
+  const g = new THREE.PlaneGeometry(900, 900); g.rotateX(-TAU / 4);
+  const mat = new THREE.ShaderMaterial({
+    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }',
+    fragmentShader: `varying vec3 vW;
+      float gridL(vec2 p, float s){ vec2 q = p/s; vec2 g = abs(fract(q-0.5)-0.5)/fwidth(q); return 1.0-min(min(g.x,g.y),1.0); }
+      void main(){
+        vec2 p = vW.xz; float d = length(p);
+        vec3 bg = vec3(5.0,7.0,10.0)/255.0;
+        vec3 col = vec3(0.028,0.035,0.047);
+        float fade = exp(-d*d/(2.0*52.0*52.0));
+        col += vec3(0.75,0.82,0.9)*(gridL(p,2.0)*0.045 + gridL(p,10.0)*0.09)*fade;
+        col += vec3(0.05,0.055,0.06)*exp(-d*d/(2.0*13.0*13.0));
+        col = mix(bg, col, smoothstep(190.0, 70.0, d));
+        gl_FragColor = vec4(col,1.0);
+      }`
+  });
+  const ground = new THREE.Mesh(g, mat); ground.position.y = GROUND_Y; scene.add(ground);
+}
+// concrete pedestals (foundations, not counted as steel)
+const pedMat = new THREE.MeshStandardMaterial({ color: 0x5d6268, roughness: 0.92, metalness: 0, emissive: 0x5fd0bd, emissiveIntensity: 0 });
+for (const b of baseInfo) {
+  const ped = new THREE.Mesh(new THREE.BoxGeometry(0.95, -0.03 - GROUND_Y, 0.95), pedMat);
+  ped.position.set(b.c[0], (GROUND_Y - 0.03) / 2, b.c[2]); scene.add(ped);
+}
+
+/* ---------- geometry ---------- */
+const angleGeo = (() => {
+  const t = 0.09, s = new THREE.Shape();
+  s.moveTo(0, 0); s.lineTo(1, 0); s.lineTo(1, -t); s.lineTo(t, -t); s.lineTo(t, -1); s.lineTo(0, -1); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false, steps: 1 });
+  g.rotateX(-TAU / 4); return g;
+})();
+const boltGeo = new THREE.LatheGeometry([
+  new THREE.Vector2(0, -0.040), new THREE.Vector2(0.017, -0.040), new THREE.Vector2(0.017, -0.024), new THREE.Vector2(0.0095, -0.024),
+  new THREE.Vector2(0.0095, 0.012), new THREE.Vector2(0.017, 0.012), new THREE.Vector2(0.017, 0.025), new THREE.Vector2(0, 0.025)], 6);
+const stepGeo = new THREE.LatheGeometry([
+  new THREE.Vector2(0, -0.03), new THREE.Vector2(0.009, -0.03), new THREE.Vector2(0.009, 0.15), new THREE.Vector2(0.017, 0.15),
+  new THREE.Vector2(0.017, 0.168), new THREE.Vector2(0, 0.168)], 6);
+const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+const beamGeo = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+
+const steelMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.6, roughness: 0.45, transparent: true });
+const plateMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.55, roughness: 0.5, transparent: true });
+const boltMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.65, roughness: 0.4, transparent: true });
+function mkInst(geo, mat, n) {
+  const mesh = new THREE.InstancedMesh(geo, mat, n);
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
+  mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
+  mesh.frustumCulled = false; scene.add(mesh); return mesh;
+}
+const memMesh = mkInst(angleGeo, steelMat, NM);
+const plateMesh = mkInst(boxGeo, plateMat, NP);
+const boltMesh = mkInst(boltGeo, boltMat, NB);
+const stepMesh = mkInst(stepGeo, boltMat, NS);
+
+const C = {
+  steel: new THREE.Color(0xb9c5d1), plate: new THREE.Color(0xa0acb8), bolt: new THREE.Color(0x8995a1),
+  acc: new THREE.Color(0xe9b872), accL: new THREE.Color(0xf6d7a6), teal: new THREE.Color(0x5fd0bd), orng: new THREE.Color(0xf0a44f),
+  dim: new THREE.Color(0x2c333b), neut: new THREE.Color(0x8a929b), white: new THREE.Color(0xffffff)
+};
+// per-instance state arrays
+const mVis = new Float32Array(NM), mOff = new Float32Array(NM * 3), mCol = new Float32Array(NM * 3);
+const pVis = new Float32Array(NP), pOff = new Float32Array(NP * 3), pCol = new Float32Array(NP * 3);
+const bVis = new Float32Array(NB), bExt = new Float32Array(NB * 3), bCol = new Float32Array(NB * 3);
+const sVis = new Float32Array(NS);
+const fillCol = (arr, c) => { for (let i = 0; i < arr.length; i += 3) { arr[i] = c.r; arr[i + 1] = c.g; arr[i + 2] = c.b; } };
+const setCol = (arr, i, c, k = 1, base) => { const o = i * 3; if (k >= 1 || !base) { arr[o] = c.r; arr[o + 1] = c.g; arr[o + 2] = c.b; } else { arr[o] = base.r + (c.r - base.r) * k; arr[o + 1] = base.g + (c.g - base.g) * k; arr[o + 2] = base.b + (c.b - base.b) * k; } };
+
+/* ---------- line skeleton (drawing tables) ---------- */
+const segOrder = M.map(m => m.i).sort((a, b) => Math.min(M[a].A[1], M[a].B[1]) - Math.min(M[b].A[1], M[b].B[1]) || Math.max(M[a].A[1], M[a].B[1]) - Math.max(M[b].A[1], M[b].B[1]));
+const segY = segOrder.map(i => Math.max(M[i].A[1], M[i].B[1]));
+const skel = (() => {
+  const pos = new Float32Array(NM * 6);
+  segOrder.forEach((i, k) => { pos.set(M[i].A, k * 6); pos.set(M[i].B, k * 6 + 3); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xf6d7a6, transparent: true, opacity: 0.95, toneMapped: false }));
+  l.frustumCulled = false; scene.add(l); return l;
+})();
+const scan = (() => {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(15), 3));
+  const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x5fd0bd, transparent: true, opacity: 0.9, toneMapped: false }));
+  l.frustumCulled = false; scene.add(l); return l;
+})();
+// dimension lines for the drawing-table chapter
+const DIMS = (() => {
+  const a0 = halfW(0), aw = halfW(30), am = halfW(35), xH = -(a0 + 2.6), zB = a0 + 1.4;
+  const segs = [], add = (p, q) => segs.push(...p, ...q);
+  add([xH, 0, 0], [xH, H, 0]); for (const y of LEVELS) add([xH - 0.35, y, 0], [xH + 0.35, y, 0]);
+  add([-a0, 0.02, zB], [a0, 0.02, zB]); add([-a0, 0.02, a0], [-a0, 0.02, zB + 0.4]); add([a0, 0.02, a0], [a0, 0.02, zB + 0.4]);
+  add([-aw, 28.8, aw], [aw, 28.8, aw]); add([-aw, 28.6, aw], [-aw, 30, aw]); add([aw, 28.6, aw], [aw, 30, aw]);
+  add([am, 36.6, 0], [am + 5.6, 36.6, 0]); add([am, 36.3, 0], [am, 36.9, 0]); add([am + 5.6, 36.3, 0], [am + 5.6, 36.9, 0]);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(segs), 3));
+  const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0, toneMapped: false }));
+  l.frustumCulled = false; scene.add(l);
+  return { line: l, lab: [
+    { y: 0.5, pos: new THREE.Vector3(a0 * 0.5, 0.02, zB), html: `<b>Base</b> ${f2(2 * a0)} m`, ox: 120, oy: -16 },
+    { y: 30, pos: new THREE.Vector3(aw, 28.8, aw), html: `<b>Waist</b> ${f2(2 * aw)} m at ${f1(30)} m`, ox: 40, oy: 34 },
+    { y: 36, pos: new THREE.Vector3(am + 5.6, 36.6, 0), html: `<b>Arms</b> ${ARMS.map(A => f1(A.L)).join(' / ')} m`, ox: 34, oy: -30 },
+    { y: 20, pos: new THREE.Vector3(xH, H * 0.5, 0), html: `<b>Height</b> ${f1(H)} m<small>9 panels + peak</small>`, ox: -34, oy: -20 }] };
+})();
+
+/* ---------- analysis beam model ---------- */
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+const beamMesh = new THREE.InstancedMesh(beamGeo, beamMat, NM);
+beamMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+beamMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(NM * 3), 3);
+beamMesh.frustumCulled = false; scene.add(beamMesh);
+const nodeMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.17, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), NODE_LIST.length);
+nodeMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); nodeMesh.frustumCulled = false; scene.add(nodeMesh);
+const windGroup = new THREE.Group(); scene.add(windGroup);
+for (const y of [5, 13, 21, 29, 37, 45]) {
+  const ar = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(-(halfW(y) + 7.5), y, 0), 4.5, 0xf6d7a6, 1.1, 0.7);
+  ar.line.material.toneMapped = false; ar.cone.material.toneMapped = false; windGroup.add(ar);
+}
+const forceCol = (N, k = 1) => {
+  const t = clamp(Math.abs(N) / FMAX, 0, 1) ** 0.65 * k;
+  return _col.copy(C.neut).lerp(N >= 0 ? C.teal : C.orng, t);
+};
+const _col = new THREE.Color();
+
+/* ---------- gin pole, ropes, winch ---------- */
+const ginMat = new THREE.MeshStandardMaterial({ color: 0xf0a44f, metalness: 0.3, roughness: 0.55, transparent: true });
+const GIN_LEN = 14;
+const gin = (() => {
+  const parts = [];
+  for (const [x, z] of [[.2, .2], [-.2, .2], [-.2, -.2], [.2, -.2]]) parts.push([[x, 0, z], [x, GIN_LEN, z], 0.06]);
+  for (let y = 0; y < GIN_LEN - 0.01; y += 0.5) {
+    parts.push([[.2, y, .2], [-.2, y + .5, .2], .035], [[-.2, y, .2], [-.2, y + .5, -.2], .035], [[-.2, y, -.2], [.2, y + .5, -.2], .035], [[.2, y, -.2], [.2, y + .5, .2], .035]);
+  }
+  const mesh = new THREE.InstancedMesh(beamGeo, ginMat, parts.length + 1);
+  const m4 = new THREE.Matrix4();
+  parts.forEach(([a, b, s], k) => {
+    const d = V.sub(b, a), L = V.len(d);
+    m4.compose(new THREE.Vector3(...a), new THREE.Quaternion().setFromUnitVectors(UPV, new THREE.Vector3(...d).normalize()), new THREE.Vector3(s, L, s));
+    mesh.setMatrixAt(k, m4);
+  });
+  m4.compose(new THREE.Vector3(0, GIN_LEN, 0), new THREE.Quaternion(), new THREE.Vector3(0.6, 0.25, 0.6)); mesh.setMatrixAt(parts.length, m4);
+  mesh.frustumCulled = false;
+  const g = new THREE.Group(); g.add(mesh); scene.add(g); return g;
+})();
+const winch = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.7, 0.8), ginMat); winch.position.set(-9, GROUND_Y + 0.35, 8); scene.add(winch);
+const ropes = (() => {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(16 * 3), 3));
+  const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xf6d7a6, transparent: true, opacity: 0.85, toneMapped: false }));
+  l.frustumCulled = false; scene.add(l); return l;
+})();
+
+/* ---------- exploded bolt (leg splice close-up) ---------- */
+const SPLICE = spliceInfo.find(s => s.j === 2 && s.ci === 0);
+const XB_I = SPLICE.bolts.filter(i => BL[i].ax === 'x').sort((a, b) => BL[b].p[1] - BL[a].p[1])[0];
+const XB = BL[XB_I];
+const XB_T = SECT[LEG_SEC[3]].t, XB_TP = SPLICE.tp, XB_GRIP = XB_TP * 2 + XB_T;
+const XB_LEN = Math.ceil((Math.round(XB_GRIP * 1000) + 24) / 5) * 5;
+// exploded along the hole axis, kept outside the joint so every part stays in view:
+// head furthest out, then washer, then nut nearest the hole
+function xbPos(e) {
+  const k = easeIO(clamp(e * 1.6, 0, 1)), s = sstep(0.45, 1, e);
+  return {
+    head: XB_TP + 0.30 * k + 0.13 * s,
+    // washer and nut sit on the inner face; drawn through the steel so they stay visible
+    washer: -(XB_T + XB_TP) - 0.004 - 0.05 * k - 0.03 * s,
+    nut: -(XB_T + XB_TP) - 0.022 - 0.11 * k - 0.05 * s,
+    op: 0.25 + 0.75 * sstep(0.05, 0.4, e)
+  };
+}
+const xb = (() => {
+  const mat = new THREE.MeshStandardMaterial({ color: 0xf6d7a6, metalness: 0.55, roughness: 0.35 });
+  const mat2 = new THREE.MeshStandardMaterial({ color: 0xf6d7a6, metalness: 0.55, roughness: 0.35, transparent: true, depthTest: false, depthWrite: false });
+  const g = new THREE.Group();
+  const shank = XB_LEN / 1000;
+  const head = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, -shank), new THREE.Vector2(0.0095, -shank), new THREE.Vector2(0.0095, 0), new THREE.Vector2(0.017, 0), new THREE.Vector2(0.017, 0.013), new THREE.Vector2(0, 0.013)], 6), mat);
+  const washer = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.011, 0), new THREE.Vector2(0.0185, 0), new THREE.Vector2(0.0185, 0.004), new THREE.Vector2(0.011, 0.004), new THREE.Vector2(0.011, 0)], 28), mat2);
+  const nut = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.0105, 0), new THREE.Vector2(0.017, 0), new THREE.Vector2(0.017, 0.016), new THREE.Vector2(0.0105, 0.016), new THREE.Vector2(0.0105, 0)], 6), mat2);
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(0.011, 24), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.0118, 0.0145, 32), new THREE.MeshBasicMaterial({ color: 0xe9b872, toneMapped: false, side: THREE.DoubleSide }));
+  hole.rotation.x = -TAU / 4; ring.rotation.x = -TAU / 4;
+  washer.renderOrder = 20; nut.renderOrder = 21; washer.rotation.x = TAU / 2; nut.rotation.x = TAU / 2;
+  g.add(head, washer, nut, hole, ring);
+  g.position.set(...XB.p); g.quaternion.set(...XB.q);
+  scene.add(g);
+  return { g, head, washer, nut, hole, ring, mat2 };
+})();
+
+/* ================= UI ================= */
+const ui = document.getElementById('ui');
+const $ = id => document.getElementById(id);
+let uiScale = 1;
+const CH = [
+  { pill: 'Finished tower', dur: 8, cap: 'A 48 m double-circuit tower, modelled down to every angle, plate and bolt.', sub: 'Synthetic demonstration tower.' },
+  { pill: 'Drawing tables', dur: 10, cap: 'Start from the drawing tables: base widths, panel heights, arm spans.', sub: `Member schedule of the synthetic tower: ${MARKS.length} marks, ${NM} pieces.`, panel: 'sched' },
+  { pill: 'Members', dur: 11, cap: 'Every piece from the member schedule, placed panel by panel.', sub: `${f0(NM)} angle members: nine body panels, the peak and three cross-arm levels.` },
+  { pill: 'Plates & bolts', dur: 12, cap: 'Leg splice: plates, holes and bolts as drawn.', sub: `Inner and outer splice plates with ${SPLICE.bolts.length} × M20 bolts at this joint.` },
+  { pill: 'Every piece', dur: 11, cap: 'Each piece carries its mark, size, length and mass.', sub: '', panel: 'bom' },
+  { pill: 'Analysis', dur: 12, cap: 'The same model becomes a beam model for analysis.', sub: 'Illustrative: simple statics on an assumed wind, not a design check.', panel: 'fea' },
+  { pill: '4D build', dur: 28, cap: '4D: the model on a day-by-day timeline.', sub: 'Durations and crew are assumed for illustration.', panel: 'gantt' },
+  { pill: '5D quantities', dur: 11, cap: 'Lift mass, cumulative steel and bolts update with progress.', sub: 'Masses from the model; schedule and crew assumed.', panel: 'chart' },
+  { pill: 'One model', dur: 15, cap: 'From drawing tables to analysis, briefing and a 4D/5D build: one model.', sub: 'Synthetic demonstration tower · research prototype.' }
+];
+{
+  const u4 = UNITS[4];
+  CH[4].sub = `Panel 4 in pieces: ${u4.mi.length} angles, ${u4.qi.length} plates, ${u4.bi.length} bolts.`;
+}
+let acc = 0; CH.forEach(c => { c.start = acc; acc += c.dur; });
+const TOTAL = acc;
+const pillsEl = $('pills');
+CH.forEach((c, i) => {
+  const b = document.createElement('button'); b.className = 'pill';
+  b.innerHTML = `<em>${String(i + 1).padStart(2, '0')}</em>${c.pill}<span class="pr"></span>`;
+  b.addEventListener('click', () => jumpTo(i)); pillsEl.appendChild(b); c.el = b; c.pr = b.querySelector('.pr');
+});
+// schedule table
+{
+  $('schedSub').textContent = `Synthetic tower: ${MARKS.length} marks, ${f0(NM)} pieces, ${f2(QTY.angleMass / 1000)} t of angles.`;
+  const a0 = halfW(0);
+  $('schedChips').innerHTML = [
+    ['Height', `${f1(H)} m`], ['Base', `${f2(2 * a0)} m`], ['Waist', `${f2(2 * halfW(30))} m`],
+    ['Arms', ARMS.map(A => f1(A.L)).join(' / ') + ' m'], ['Panels', '9 + peak']].map(([k, v]) => `<span>${k} <b>${v}</b></span>`).join('');
+  const rows = MARKS.slice().sort((a, b) => a.panel - b.panel || (a.mark < b.mark ? -1 : 1));
+  $('schedRows').innerHTML = rows.map(r => `<div class="tr" data-p="${r.panel}"><span>${r.mark}</span><span>${r.sec}</span><span>${f0(r.lenmm)}</span><span>${r.qty}</span><span>${r.panel}</span></div>`).join('');
+}
+const schedRowEls = [...$('schedRows').children];
+const schedFirstRow = {}; schedRowEls.forEach((el, k) => { const p = +el.dataset.p; if (schedFirstRow[p] === undefined) schedFirstRow[p] = k; });
+// bill of materials
+{
+  let h = `<div class="br h"><span>Item</span><span>Pieces</span><span>Length m</span><span>Mass kg</span></div>`;
+  for (const r of QTY.bySec) h += `<div class="br"><span>Angle ${r.sec}</span><span>${f0(r.n)}</span><span>${f0(r.len)}</span><span>${f0(r.mass)}</span></div>`;
+  for (const r of QTY.plates) h += `<div class="br"><span>${r.name}</span><span>${f0(r.n)}</span><span>–</span><span>${f0(r.mass)}</span></div>`;
+  h += `<div class="br g"><span>Bolt sets M20 *</span><span>${f0(QTY.m20)}</span><span>–</span><span>${f0(QTY.m20 * BOLT_MASS.M20)}</span></div>`;
+  h += `<div class="br g"><span>Bolt sets M16 *</span><span>${f0(QTY.m16)}</span><span>–</span><span>${f0(QTY.m16 * BOLT_MASS.M16)}</span></div>`;
+  h += `<div class="br g"><span>Step bolts M16 *</span><span>${f0(QTY.steps)}</span><span>–</span><span>${f0(QTY.steps * BOLT_MASS.step)}</span></div>`;
+  h += `<div class="br t"><span>Net steel: ${f0(NM)} angles + ${f0(NP)} plates</span><span>${f2(QTY.net / 1000)} t</span></div>`;
+  h += `<div class="br t2"><span>* Bolt sets, unit masses assumed</span><span>+${f0(QTY.boltMass)} kg</span></div>`;
+  $('bomRows').innerHTML = h;
+}
+// analysis legend
+{
+  $('feaScale').innerHTML = `<span>−${f0(FMAX)} kN</span><span>0</span><span>+${f0(FMAX)} kN</span>`;
+  $('feaKV').innerHTML = `<div><span>Compression · tension</span><span>orange · teal</span></div>
+    <div><span>Beam elements · nodes</span><span>${f0(NM)} · ${f0(NODE_LIST.length)}</span></div>
+    <div><span>Self-weight from the model</span><span>${f2(QTY.total / 1000)} t</span></div>
+    <h4>Assumed loads</h4>
+    <div><span>Wind on the body</span><span>${f1(LOAD.wBody)} kN/m</span></div>
+    <div><span>Per arm tip: wind · weight</span><span>${f0(LOAD.ph)} · ${f0(LOAD.pv)} kN</span></div>
+    <div><span>Earth-wire peak: wind · weight</span><span>${f0(LOAD.phE)} · ${f0(LOAD.pvE)} kN</span></div>
+    <h4>From simple statics</h4>
+    <div><span>Panel 1 legs</span><span>${f0(QTY.legCmp)} / +${f0(QTY.legTen)} kN</span></div>
+    <div><span>Deflected shape</span><span>×${AMP}, leg bending only</span></div>`;
+}
+// Gantt
+const gRows = [];
+{
+  let h = '';
+  TASKS.forEach((t, k) => {
+    const L = t.s / DAYS * 100, W = (t.e - t.s) / DAYS * 100;
+    const days = t.e - t.s === 1 ? `Day ${t.e}` : `Days ${t.s + 1}–${t.e}`;
+    let bars = `<div class="gbar" style="left:${L}%;width:${W}%"><i></i></div>`;
+    if (t.split !== undefined) bars = `<div class="gbar" style="left:${L}%;width:${(t.split - t.s) / DAYS * 100}%"><i></i></div><div class="gbar tl" style="left:${t.split / DAYS * 100}%;width:${(t.e - t.split) / DAYS * 100}%"><i></i></div>`;
+    h += `<div class="grow"><div class="glab"><span>${t.name}</span><em>${days}</em></div><div class="gtrack">${bars}</div></div>`;
+  });
+  h += `<div class="gaxis">${[1, 5, 10, 15, 19].map(d => `<span style="left:${(d - 0.5) / DAYS * 100}%">${d}</span>`).join('')}</div><div class="gtoday" id="gToday"></div>`;
+  $('gantt').innerHTML = h;
+  $('gantt').querySelectorAll('.grow').forEach((row, k) => gRows.push([...row.querySelectorAll('.gbar')].map(b => b.querySelector('i'))));
+  $('gTiles').innerHTML = `<div class="tile"><b id="tCrew">0</b><span>Crew today, assumed</span></div><div class="tile"><b id="tSteel">0</b><span>Steel erected</span></div><div class="tile"><b id="tBolts">0</b><span>Bolts in</span></div>`;
+  $('cTiles').innerHTML = `<div class="tile"><b id="cSteel">0</b><span>Steel erected</span></div><div class="tile"><b id="cBolts">0</b><span>Bolts installed</span></div><div class="tile"><b id="cCrew">0</b><span>Crew-days, assumed</span></div><div class="tile"><b id="cLifts">0</b><span>Lifts completed</span></div>`;
+}
+const gToday = $('gToday');
+// labels pool
+const labsEl = $('labs'), leadEl = $('lead');
+const LABS = [...Array(6)].map(() => {
+  const el = document.createElement('div'); el.className = 'lab';
+  const dot = document.createElement('div'); dot.className = 'dot';
+  const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  labsEl.append(dot, el); leadEl.appendChild(ln);
+  return { el, dot, ln, html: '', used: false, on: false };
+});
+const _pv = new THREE.Vector3();
+function label(k, html, pos, ox, oy) {
+  const L = LABS[k]; L.used = true;
+  if (L.html !== html) { L.el.innerHTML = html; L.html = html; }
+  _pv.copy(pos).project(camera);
+  const behind = _pv.z > 1;
+  const x = (_pv.x + 1) / 2 * innerWidth / uiScale, y = (1 - _pv.y) / 2 * innerHeight / uiScale;
+  L.el.style.transform = `translate(${x + ox}px,${y + oy}px) translate(${ox < 0 ? -100 : 0}%,${oy < 0 ? -100 : 0}%)`;
+  L.dot.style.transform = `translate(${x}px,${y}px)`;
+  L.ln.setAttribute('x1', x); L.ln.setAttribute('y1', y); L.ln.setAttribute('x2', x + ox); L.ln.setAttribute('y2', y + oy);
+  const on = !behind;
+  if (on !== L.on) { L.on = on; L.el.style.opacity = on ? 1 : 0; L.dot.style.opacity = on ? 1 : 0; L.ln.style.opacity = on ? 1 : 0; }
+}
+function endLabels() { for (const L of LABS) { if (!L.used && L.on) { L.on = false; L.el.style.opacity = 0; L.dot.style.opacity = 0; L.ln.style.opacity = 0; } L.used = false; } }
+LABS.forEach(L => { L.ln.style.opacity = 0; L.ln.style.transition = 'opacity .35s'; });
+
+/* ================= state & timeline ================= */
+const qp = new URLSearchParams(location.search);
+let T = clamp(parseFloat(qp.get('t')) || 0, 0, TOTAL - 0.01);
+let playing = qp.get('pause') !== '1', userPaused = false;
+let curCh = -1, chT0 = 0, blendFrom = null, blendStart = 0;
+const cam = { tgt: [0, 24, 0], r: 132, th: 0.55, el: 0.12, sx: 0, sy: 0.05 };
+const chAt = t => { for (let i = CH.length - 1; i >= 0; i--) if (t >= CH[i].start) return i; return 0; };
+const capEl = $('cap');
+function setPanel(v) {
+  const panel = $('panel');
+  panel.classList.toggle('show', !!v);
+  panel.querySelectorAll('.pv').forEach(el => el.classList.toggle('on', el.dataset.v === v));
+  capEl.classList.toggle('narrow', !!v);
+}
+let capTimer = 0;
+function enterChapter(i) {
+  curCh = i;
+  CH.forEach((c, k) => { c.el.classList.toggle('on', k === i); c.el.classList.toggle('done', k < i); if (k !== i) c.pr.style.width = k < i ? '100%' : '0'; });
+  capEl.classList.add('fade'); clearTimeout(capTimer);
+  capTimer = setTimeout(() => {
+    $('capK').textContent = `${String(i + 1).padStart(2, '0')} / ${String(CH.length).padStart(2, '0')} · ${CH[i].pill}`;
+    $('capH').textContent = CH[i].cap; $('capS').textContent = CH[i].sub;
+    capEl.classList.remove('fade');
+  }, 260);
+  setPanel(CH[i].panel || null);
+  blendFrom = { ...cam, tgt: cam.tgt.slice() }; blendStart = T;
+}
+function jumpTo(i) { T = CH[i].start + 0.001; curCh = -1; resume(); }
+function camFromControls() {
+  const off = camera.position.clone().sub(controls.target), r = off.length();
+  cam.tgt = controls.target.toArray(); cam.r = r; cam.el = Math.asin(clamp(off.y / r, -1, 1)); cam.th = Math.atan2(off.x, off.z);
+}
+function pause(byUser) {
+  playing = false; userPaused = byUser;
+  controls.target.set(...cam.tgt); controls.enabled = true; canvas.style.touchAction = 'none';
+  syncButtons();
+}
+function resume() {
+  if (controls.enabled) { camFromControls(); controls.enabled = false; }
+  blendFrom = { ...cam, tgt: cam.tgt.slice() }; blendStart = T;
+  playing = true; userPaused = false; canvas.style.touchAction = 'pan-y'; syncButtons();
+}
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+function syncButtons() {
+  $('bPlay').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  $('bPlay').setAttribute('aria-label', playing ? 'Pause tour' : 'Play tour');
+  $('bResume').classList.toggle('on', !playing);
+  $('hint').classList.toggle('on', !playing);
+}
+$('bPlay').addEventListener('click', () => playing ? pause(false) : resume());
+$('bResume').addEventListener('click', resume);
+$('bRestart').addEventListener('click', () => { T = 0; curCh = -1; resume(); });
+document.addEventListener('pointerdown', e => { if (e.target === canvas && playing) pause(true); }, { capture: true });
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); playing ? pause(false) : resume(); }
+  else if (e.code === 'ArrowRight') jumpTo((chAt(T) + 1) % CH.length);
+  else if (e.code === 'ArrowLeft') jumpTo((chAt(T) + CH.length - 1) % CH.length);
+});
+canvas.style.touchAction = 'pan-y';
+
+/* ---------- camera per chapter ---------- */
+const lerpAng = (a, b, t) => { let d = (b - a) % TAU; if (d > TAU / 2) d -= TAU; if (d < -TAU / 2) d += TAU; return a + d * t; };
+function mixCam(a, b, t) {
+  return { tgt: V.lerp(a.tgt, b.tgt, t), r: Math.exp(lerp(Math.log(a.r), Math.log(b.r), t)), th: lerpAng(a.th, b.th, t), el: lerp(a.el, b.el, t), sx: lerp(a.sx, b.sx, t), sy: lerp(a.sy, b.sy, t) };
+}
+const HI_LEG = M[legOf['3|0']];
+const HI_MID = V.lerp(HI_LEG.P, HI_LEG.Q, 0.5);
+const SPL_C = corner(1, 1, SPLICE.y);
+function camFor(i, t) {
+  switch (i) {
+    case 0: return { tgt: [0, 24, 0], r: 132, th: 0.55 + t * 0.05, el: 0.12, sx: 0, sy: 0.05 };
+    case 1: return { tgt: [0, 24, 0], r: 138, th: 0.92 + t * 0.025, el: 0.12, sx: 0.155, sy: 0.053 };
+    case 2: return mixCam({ tgt: [0, 24, 0], r: 132, th: 1.15 + t * 0.03, el: 0.12, sx: 0, sy: 0.05 },
+                          { tgt: [HI_MID[0] - 0.6, HI_MID[1] - 1.0, HI_MID[2] - 0.6], r: 20, th: 0.6 + t * 0.008, el: 0.14, sx: 0, sy: 0.04 }, sstep(6.0, 9.0, t));
+    case 3: return mixCam({ tgt: [SPL_C[0] - 0.8, SPL_C[1] + 0.6, SPL_C[2] - 0.8], r: 13, th: 0.62, el: 0.15, sx: 0, sy: 0.02 },
+                          { tgt: [SPL_C[0] + 0.1, SPL_C[1] + 0.12, SPL_C[2] - 0.1], r: 1.75, th: 0.62 + t * 0.004, el: 0.1, sx: 0.04, sy: 0.04 }, sstep(2.2, 5.4, t));
+    case 4: return { tgt: [0, 18.9, 0], r: 33, th: 0.62 + t * 0.02, el: 0.22, sx: 0.16, sy: 0.07 };
+    case 5: return { tgt: [0, 24, 0], r: 138, th: 0.32 + t * 0.018, el: 0.1, sx: 0.155, sy: 0.053 };
+    case 6: return { tgt: [0, 22.5, 3.5], r: 128, th: 0.6 + t * 0.008, el: 0.16, sx: 0.155, sy: 0.055 };
+    case 7: return { tgt: [0, 24, 0], r: 138, th: 1.0 + t * 0.02, el: 0.13, sx: 0.155, sy: 0.053 };
+    default: return { tgt: [0, 24, 0], r: 132, th: 2.3 + t * 0.03, el: 0.12, sx: 0, sy: 0.05 };
+  }
+}
+
+/* ---------- per-frame effects state ---------- */
+let FX;
+function resetFX() {
+  FX = { skel: 0, skelN: NM, dims: 0, scanY: null, beam: 0, beamK: 0, defA: 0, wind: 0, gin: null, rope: null, xb: null, steelOp: 1, plateOp: 1, boltOp: 1, ped: 0 };
+  mVis.fill(1); mOff.fill(0); fillCol(mCol, C.steel);
+  pVis.fill(1); pOff.fill(0); fillCol(pCol, C.plate);
+  bVis.fill(1); bExt.fill(0); fillCol(bCol, C.bolt);
+  sVis.fill(1);
+}
+const unitOffset = new Float32Array(NU * 3);
+function applyUnitOffsets() {
+  for (const u of UNITS) {
+    const ox = unitOffset[u.id * 3], oy = unitOffset[u.id * 3 + 1], oz = unitOffset[u.id * 3 + 2];
+    if (!ox && !oy && !oz) continue;
+    for (const i of u.mi) { mOff[i * 3] += ox; mOff[i * 3 + 1] += oy; mOff[i * 3 + 2] += oz; }
+    for (const i of u.qi) { pOff[i * 3] += ox; pOff[i * 3 + 1] += oy; pOff[i * 3 + 2] += oz; }
+  }
+}
+
+/* ---------- chapter: 4D build state ---------- */
+function pathOff(u, g) {
+  if (g < 0.55) { const k = easeIO(g / 0.55); return [u.G[0], lerp(u.G[1], u.Cy, k), u.G[2]]; }
+  if (g < 0.8) { const k = easeIO((g - 0.55) / 0.25); return [lerp(u.G[0], 0, k), u.Cy, lerp(u.G[2], 0, k)]; }
+  const k = easeIO((g - 0.8) / 0.2); return [0, lerp(u.Cy, 0, k), 0];
+}
+const baseK = k => k <= 2 ? 0 : Math.max(0, splitY(k - 1) - 6.5);
+const GIN_TOP_BASE = 37.5;
+function ginState(D) {
+  if (D < 3.55) return null;
+  if (D < 4) { const k = sstep(3.55, 3.97, D); return { base: 0, tilt: (1 - k) * 1.35, op: Math.min(1, k * 3), top: splitY(1) }; }
+  if (D < 12) { const k = Math.floor(D), f = D - k, n = k - 2; return { base: lerp(baseK(n - 1 + 0), baseK(n), sstep(0, 0.18, f)), tilt: 0, op: 1, top: splitY(Math.max(1, n - 1)) }; }
+  if (D < 18) return { base: D < 12.18 ? lerp(baseK(9), GIN_TOP_BASE, sstep(12, 12.18, D)) : GIN_TOP_BASE, tilt: 0, op: 1, top: splitY(9) };
+  if (D < 19) { const k = sstep(18, 18.6, D); return { base: lerp(GIN_TOP_BASE, 0, k), tilt: 0, op: 1 - sstep(18.6, 18.95, D), top: splitY(9) }; }
+  return null;
+}
+let liftNow = null;
+function build4D(D, mode5D) {
+  liftNow = null;
+  unitOffset.fill(0);
+  const sweepY = D >= 16 ? lerp(-2, 50, (D - 16) / 2) : -10;
+  for (const u of UNITS) {
+    const span = u.e - u.s, f = (D - u.s) / span;
+    if (mode5D) {
+      for (const i of u.mi) { mVis[i] = D >= mPlace[i] ? 1 : 0; }
+      for (const i of u.qi) { pVis[i] = D >= pPlace[i] ? 1 : 0; }
+      for (const i of u.bi) bVis[i] = D >= bPlace[i] ? 1 : 0;
+      for (const i of u.si) sVis[i] = D >= sPlace[i] ? 1 : 0;
+      continue;
+    }
+    if (u.mode === 'lift') {
+      if (f < 0) { for (const i of u.mi) mVis[i] = 0; for (const i of u.qi) pVis[i] = 0; for (const i of u.bi) bVis[i] = 0; for (const i of u.si) sVis[i] = 0; continue; }
+      if (f < 1) {
+        for (const i of u.mi) { const a = 0.02 + mOrd[i] * 0.24; mVis[i] = sstep(a, a + 0.05, f); }
+        for (const i of u.qi) { const a = 0.02 + pOrd[i] * 0.24; pVis[i] = sstep(a, a + 0.05, f); }
+        for (const i of u.bi) { const a = 0.86 + 0.12 * bOrd[i]; bVis[i] = sstep(a, a + 0.015, f); }
+        for (const i of u.si) sVis[i] = f >= 0.95 ? 1 : 0;
+        const off = f < 0.3 ? u.G : f < 0.85 ? pathOff(u, (f - 0.3) / 0.55) : [0, 0, 0];
+        unitOffset.set(off, u.id * 3);
+        if (f < 0.97) { const k = f < 0.85 ? 0.6 : 0.6 * (1 - (f - 0.85) / 0.12); for (const i of u.mi) setCol(mCol, i, C.accL, k, C.steel); }
+        if (f >= 0.3 && f < 0.86) {
+          const cx = (u.min[0] + u.max[0]) / 2, cz = (u.min[2] + u.max[2]) / 2;
+          liftNow = { u, attach: [cx + off[0], u.max[1] + off[1] + 0.2, cz + off[2]] };
+        } else if (f < 0.3 && !liftNow) liftNow = { u, ground: true, attach: [(u.min[0] + u.max[0]) / 2 + u.G[0], u.max[1] + u.G[1] + 0.2, (u.min[2] + u.max[2]) / 2 + u.G[2]] };
+      }
+    } else {
+      for (const i of u.mi) { const a = mPlace[i] - 0.06; mVis[i] = sstep(a, a + 0.06, D); if (D >= a && D < u.e + 0.02) setCol(mCol, i, C.accL, 0.6 * (1 - sstep(a + 0.06, a + 0.5, D)), C.steel); }
+      for (const i of u.qi) { const a = pPlace[i] - 0.06; pVis[i] = sstep(a, a + 0.06, D); }
+      for (const i of u.bi) { const a = bPlace[i] - 0.06; bVis[i] = sstep(a, a + 0.06, D); }
+      for (const i of u.si) { const a = sPlace[i]; sVis[i] = D >= a ? 1 : 0; }
+    }
+  }
+  applyUnitOffsets();
+  // bolt state: snug (warm), tightened (steel), re-tightening sweep (teal)
+  for (let i = 0; i < NB; i++) {
+    if (bVis[i] <= 0) continue;
+    const y = BL[i].p[1];
+    if (D >= 16 && D < 18.2 && Math.abs(y - sweepY) < 1.6) setCol(bCol, i, C.teal);
+    else if (!(D >= bPlace[i] + 1 || (D >= 16 && y <= sweepY) || D >= 18.2)) setCol(bCol, i, C.acc);
+  }
+  if (mode5D) return;
+  FX.gin = ginState(D);
+  FX.ped = D < 2.1 ? sstep(0, 0.3, D) * (1 - sstep(1.7, 2.1, D)) * (0.55 + 0.45 * Math.sin(D * 9)) : 0;
+}
+function counts4D(D) {
+  let steel = 0, bolts = 0, tight = 0;
+  for (let i = 0; i < NM; i++) if (D >= mPlace[i]) steel += M[i].mass;
+  for (let i = 0; i < NP; i++) if (D >= pPlace[i]) steel += PL[i].mass;
+  const sweepY = D >= 16 ? lerp(-2, 50, (D - 16) / 2) : -10;
+  for (let i = 0; i < NB; i++) { if (BL[i].size === 'M30') continue; if (D >= bPlace[i]) { bolts++; if (D >= bPlace[i] + 1 || (D >= 16 && BL[i].p[1] <= sweepY) || D >= 18.2) tight++; } }
+  for (let i = 0; i < NS; i++) if (D >= sPlace[i]) { bolts++; tight++; }
+  let crew = 0; const dd = Math.min(Math.floor(D), DAYS - 1); for (let d = 0; d <= dd; d++) crew += dayCrew[d] * (d < dd ? 1 : clamp(D - d, 0, 1));
+  let lifts = 0; for (const u of UNITS) if (u.mode === 'lift' && D >= u.s + 0.85 * (u.e - u.s)) lifts++;
+  return { steel, bolts, tight, crew, lifts };
+}
+function nowText(D) {
+  if (D < 2) return 'Foundation check: base plates and anchor bolts';
+  if (D < 4) return 'Legs and panel 1, piece by piece';
+  if (liftNow && !liftNow.ground) return `Lifting <b>${liftNow.u.name}</b> · ${f2(liftNow.u.mass / 1000)} t`;
+  if (liftNow && liftNow.ground) return `Assembling <b>${liftNow.u.name}</b> on the ground`;
+  if (D < 16) return 'Bolting up';
+  if (D < 18) return 'Re-tightening all bolts, foot to peak';
+  if (D < 19) return 'Gin pole lowered out; inspection';
+  return '<b>Complete</b>';
+}
+
+/* ---------- chart (5D) ---------- */
+const chartEl = $('chart'), cctx = chartEl.getContext('2d');
+let chartK = 0;
+const cum = []; { let s = 0; for (let d = 0; d < DAYS; d++) { s += dayMass[d]; cum.push(s / 1000); } }
+const maxDay = Math.max(...dayMass) / 1000, maxCum = cum[DAYS - 1];
+const niceUp = x => { const p = 10 ** Math.floor(Math.log10(x)), m = x / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
+const yMaxBar = niceUp(maxDay * 1.05), yMaxCum = niceUp(maxCum * 1.02);
+function drawChart(D) {
+  const k = Math.max(1, (window.devicePixelRatio || 1) * uiScale);
+  const W = 432, Hh = 236;
+  if (k !== chartK) { chartK = k; chartEl.width = Math.round(W * k); chartEl.height = Math.round(Hh * k); }
+  const c = cctx; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, Hh);
+  const L = 44, R = W - 46, Tp = 22, B = Hh - 28, w = (R - L) / DAYS;
+  c.font = '14px ui-monospace, "SF Mono", Menlo, monospace'; c.textBaseline = 'middle';
+  c.strokeStyle = 'rgba(255,255,255,.10)'; c.lineWidth = 1;
+  for (let g = 0; g <= 4; g++) { const y = B - (B - Tp) * g / 4; c.beginPath(); c.moveTo(L, y + .5); c.lineTo(R, y + .5); c.stroke(); }
+  c.fillStyle = 'rgba(255,255,255,.55)'; c.textAlign = 'right';
+  for (let g = 0; g <= 4; g += 2) c.fillText(f1(yMaxBar * g / 4), L - 6, B - (B - Tp) * g / 4);
+  c.textAlign = 'left';
+  for (let g = 0; g <= 4; g += 2) c.fillText(f0(yMaxCum * g / 4), R + 6, B - (B - Tp) * g / 4);
+  c.fillStyle = 'rgba(233,184,114,.9)'; c.textAlign = 'left'; c.fillText('t / day', L - 38, 8);
+  c.fillStyle = 'rgba(95,208,189,.95)'; c.textAlign = 'right'; c.fillText('total t', W, 8);
+  for (let d = 0; d < DAYS; d++) {
+    const v = dayMass[d] / 1000, h = (B - Tp) * v / yMaxBar, x = L + d * w + w * 0.14;
+    const frac = clamp(D - d, 0, 1);
+    c.fillStyle = 'rgba(233,184,114,.18)'; c.fillRect(x, B - h, w * 0.72, h);
+    if (frac > 0) { c.fillStyle = '#e9b872'; c.fillRect(x, B - h * frac, w * 0.72, h * frac); }
+  }
+  c.fillStyle = 'rgba(255,255,255,.55)'; c.textAlign = 'center';
+  for (const d of [1, 5, 10, 15, 19]) c.fillText(String(d), L + (d - 0.5) * w, B + 15);
+  // cumulative steel: faint full line, bright up to the cursor
+  const yC = v => B - (B - Tp) * v / yMaxCum;
+  c.strokeStyle = 'rgba(95,208,189,.25)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(L, B);
+  for (let d = 1; d <= DAYS; d++) c.lineTo(L + d * w, yC(cum[d - 1]));
+  c.stroke();
+  const Dc = clamp(D, 0, DAYS), nFull = Math.floor(Dc);
+  c.strokeStyle = '#5fd0bd'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(L, B);
+  for (let d = 1; d <= nFull; d++) c.lineTo(L + d * w, yC(cum[d - 1]));
+  if (nFull < DAYS) { const fr = Dc - nFull, v0 = nFull ? cum[nFull - 1] : 0, v1 = cum[nFull]; c.lineTo(L + Dc * w, yC(v0 + (v1 - v0) * fr)); }
+  c.stroke();
+  const cx = L + clamp(D, 0, DAYS) * w;
+  c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(cx, Tp - 6); c.lineTo(cx, B); c.stroke();
+}
+
+/* ---------- chapter update ---------- */
+function updateChapter(i, t) {
+  switch (i) {
+    case 0: case 8: break;
+    case 1: { // drawing tables -> line skeleton
+      mVis.fill(0); pVis.fill(0); bVis.fill(0); sVis.fill(0);
+      const prog = sstep(0.4, 8.2, t), y = prog * (H + 0.5);
+      let n = 0; while (n < NM && segY[n] <= y + 1e-6) n++;
+      FX.skel = 1; FX.skelN = n; FX.scanY = prog < 1 ? y : null; FX.dims = sstep(1.0, 2.5, t);
+      DIMS.lab.forEach((d, k) => { if (y >= d.y) label(k, d.html, d.pos, d.ox, d.oy); });
+      const p = clamp(panelAbove(Math.min(y, H - 0.01)), 1, 10), pp = prog >= 0.995 ? 11 : p;
+      let target = schedFirstRow[pp] !== undefined ? schedFirstRow[pp] : schedRowEls.length;
+      target = Math.max(0, target - 2) * 27;
+      const maxS = Math.max(0, schedRowEls.length * 27 - $('schedRows').parentElement.clientHeight);
+      schedScroll = lerp(schedScroll, Math.min(target, maxS), 0.08);
+      $('schedRows').style.transform = `translateY(${-schedScroll}px)`;
+      const hotP = prog >= 0.995 ? 11 : p;
+      if (hotP !== schedHot) { schedHot = hotP; schedRowEls.forEach(el => { const q = +el.dataset.p; el.classList.toggle('hot', q === hotP || (hotP === 11 && q >= 11)); }); }
+      break;
+    }
+    case 2: { // members by panel
+      pVis.fill(0); bVis.fill(0); sVis.fill(0);
+      for (let k = 0; k < NM; k++) { const tr = 0.4 + rank3[k] / NM * 5.4; mVis[k] = sstep(tr, tr + 0.45, t); }
+      FX.skel = 0.75 * (1 - sstep(1.0, 6.5, t)) + 0.08; FX.skelN = NM;
+      const hk = sstep(6.2, 7.0, t);
+      if (hk > 0) {
+        setCol(mCol, HI_LEG.i, C.acc, hk, C.steel);
+        if (t > 7.4) label(0, `<b>${HI_LEG.mark}</b> · ${HI_LEG.sec}<small>Length ${f0(HI_LEG.L * 1000)} mm · ${f1(HI_LEG.mass)} kg · panel ${HI_LEG.panel} leg</small>`, new THREE.Vector3(...V.lerp(HI_LEG.P, HI_LEG.Q, 0.62)), 70, -40);
+      }
+      break;
+    }
+    case 3: { // plates & bolts, leg splice
+      for (let k = 0; k < NP; k++) { const tr = 0.2 + PL[k].c[1] / 52 * 1.8; pVis[k] = sstep(tr, tr + 0.35, t); }
+      for (let k = 0; k < NB; k++) { const tr = 0.3 + BL[k].p[1] / 52 * 1.8; bVis[k] = sstep(tr, tr + 0.35, t); }
+      for (let k = 0; k < NS; k++) { const tr = 0.3 + ST[k].p[1] / 52 * 1.8; sVis[k] = sstep(tr, tr + 0.35, t); }
+      const hl = sstep(3.0, 4.2, t);
+      FX.steelOp = 1 - 0.6 * hl;
+      for (const pj of SPLICE.plates) setCol(pCol, pj, C.acc, hl * 0.75, C.plate);
+      for (const bj of SPLICE.bolts) setCol(bCol, bj, C.accL, hl * 0.7, C.bolt);
+      for (let k = 0; k < NS; k++) if (Math.abs(ST[k].p[1] - SPLICE.y) < 1.0) sVis[k] = 1 - hl;
+      if (t > 3.6 && t < 6.4) {
+        const po = PL[SPLICE.plates[2]];
+        label(0, `<b>${po.mark}</b> outer splice plate<small>PL ${f0(po.size[0] * 1000)} × ${f0(po.size[1] * 1000)} × ${f0(po.size[2] * 1000)} · ${f1(po.mass)} kg</small>`, new THREE.Vector3(...po.c).add(new THREE.Vector3(0, -0.12, 0)), -130, -60);
+        label(1, `<b>${SPLICE.bolts.length} × M20</b> at this splice<small>Ø22 holes · inner plates behind the flanges</small>`, new THREE.Vector3(...BL[SPLICE.bolts[SPLICE.bolts.length - 1]].p), 120, -50);
+      }
+      const e = sstep(6.4, 9.0, t);
+      if (t > 6.2) {
+        bVis[XB_I] = 0;
+        FX.xb = e;
+        const ax = new THREE.Vector3(...XB.n), p0 = new THREE.Vector3(...XB.p);
+        if (t > 8.6) {
+          label(0, `<b>Bolt M20 × ${XB_LEN}</b><small>grip ${f0(XB_GRIP * 1000)} mm</small>`, p0.clone().addScaledVector(ax, xbPos(e).head + 0.006), 70, -70);
+          label(1, `<b>Washer</b><small>inner face</small>`, p0.clone().addScaledVector(ax, xbPos(e).washer - 0.002), -150, 40);
+          label(2, `<b>Nut M20</b><small>inner face, seen through the steel</small>`, p0.clone().addScaledVector(ax, xbPos(e).nut - 0.008), -130, 120);
+          label(3, `<b>Hole Ø22</b><small>through plates and flange</small>`, p0.clone().addScaledVector(ax, XB_TP), -120, -60);
+        }
+      }
+      break;
+    }
+    case 4: { // explode panel 4, bill of materials
+      const e = sstep(0.8, 3.6, t), u = UNITS[4];
+      const pc = [0, (LEVELS[3] + LEVELS[4]) / 2, 0];
+      for (let k = 0; k < NM; k++) if (M[k].unit !== 4) setCol(mCol, k, C.dim, e * 0.92, C.steel);
+      for (let k = 0; k < NP; k++) if (PL[k].unit !== 4) setCol(pCol, k, C.dim, e * 0.85, C.plate);
+      for (let k = 0; k < NB; k++) if (BL[k].unit !== 4) bVis[k] = 1 - e * 0.9;
+      for (let k = 0; k < NS; k++) sVis[k] = 1 - e * 0.9;
+      // faces peel off the four legs along their outward normals; plates step out from the legs
+      const faceDir = fi => FACES[fi].ax === 'x' ? [FACES[fi].s, 0, 0] : [0, 0, FACES[fi].s];
+      for (const k of u.mi) {
+        const m = M[k];
+        let o = [0, 0, 0];
+        if (m.role === 'leg') { const [sx, sz] = CORN[m.corner]; o = [sx * 0.25 * e, 0, sz * 0.25 * e]; }
+        else if (m.face >= 0) o = V.mul(faceDir(m.face), ({ diag: 1.9, strut: 1.9, redundant: 2.8 }[m.role] || 1.9) * e);
+        mOff.set(o, k * 3);
+      }
+      for (const k of u.qi) {
+        const p = PL[k], h = V.nrm([p.c[0], 0, p.c[2]]);
+        if (p.kind === 'gusset') mOffP(k, V.add(V.mul([p.n[0], 0, p.n[2]], 1.0 * e), [0, 0.35 * e, 0]));
+        else mOffP(k, V.add(V.mul(h, 0.45 * e), [0, -0.55 * e, 0]));
+      }
+      for (const k of u.bi) { const b = BL[k]; bExt.set(V.mul(b.n, 0.22 * e), k * 3); }
+      if (t > 3.9) {
+        const leg = M[u.mi.find(i => M[i].role === 'leg' && M[i].corner === 0)];
+        const dg = M[u.mi.find(i => M[i].role === 'diag' && M[i].face === 1)];
+        const gs = PL[u.qi.find(i => PL[i].kind === 'gusset' && PL[i].c[0] > 0 && PL[i].c[2] > 0)];
+        const lp = V.add(V.lerp(leg.P, leg.Q, 0.7), [mOff[leg.i * 3], mOff[leg.i * 3 + 1], mOff[leg.i * 3 + 2]]);
+        const dp = V.add(V.lerp(dg.P, dg.Q, 0.35), [mOff[dg.i * 3], mOff[dg.i * 3 + 1], mOff[dg.i * 3 + 2]]);
+        const gp = V.add(gs.c, [pOff[gs.i * 3], pOff[gs.i * 3 + 1], pOff[gs.i * 3 + 2]]);
+        label(0, `<b>${leg.mark}</b> · ${leg.sec}<small>${f0(leg.L * 1000)} mm · ${f1(leg.mass)} kg</small>`, new THREE.Vector3(...lp), 80, -60);
+        label(1, `<b>${dg.mark}</b> · ${dg.sec}<small>${f0(dg.L * 1000)} mm · ${f1(dg.mass)} kg</small>`, new THREE.Vector3(...dp), -60, 70);
+        label(2, `<b>${gs.mark}</b> gusset<small>PL ${f0(gs.size[0] * 1000)} × ${f0(gs.size[1] * 1000)} × ${f0(gs.size[2] * 1000)} · ${f1(gs.mass)} kg</small>`, new THREE.Vector3(...gp), 90, 40);
+      }
+      break;
+    }
+    case 5: { // analysis model
+      const k = sstep(0.2, 1.8, t);
+      FX.steelOp = 1 - 0.9 * k; FX.plateOp = 1 - k; FX.boltOp = 1 - k;
+      if (k >= 1) { pVis.fill(0); bVis.fill(0); sVis.fill(0); }
+      FX.beam = sstep(0.8, 2.2, t); FX.beamK = sstep(2.0, 4.0, t);
+      FX.defA = sstep(4.2, 7.2, t) * (1 + 0.045 * Math.sin((t - 4.2) * 1.9));
+      FX.wind = sstep(1.5, 3.0, t);
+      if (t > 3) label(0, `<b>Assumed wind</b><small>${f1(LOAD.wBody)} kN/m on the body</small>`, new THREE.Vector3(-(halfW(13) + 7.5), 13, 0), -24, 40);
+      if (t > 7.5) label(1, `<b>Deflected shape ×${AMP}</b><small>tip ${f0(QTY.tipSway * 1000)} mm, simple statics</small>`, new THREE.Vector3(QTY.tipSway * AMP * FX.defA, H, 0), 70, 18);
+      break;
+    }
+    case 6: { // 4D
+      const D = clamp((t - 1.0) / (CH[6].dur - 3.0) * DAYS, 0, DAYS);
+      build4D(D, false);
+      update4DPanel(D);
+      if (liftNow && !liftNow.ground && liftNow.u.mode === 'lift') label(0, `<b>${liftNow.u.name}</b><small>${f2(liftNow.u.mass / 1000)} t, from the model</small>`, new THREE.Vector3(...liftNow.attach), 60, -40);
+      if (FX.gin && D > 4 && D < 7) label(1, `<b>Gin pole</b><small>climbs inside the tower</small>`, new THREE.Vector3(0, FX.gin.base + GIN_LEN, 0), -50, -50);
+      break;
+    }
+    case 7: { // 5D
+      const D = clamp((t - 0.8) / (CH[7].dur - 2.6) * DAYS, 0, DAYS);
+      build4D(D, true);
+      for (let k = 0; k < NM; k++) if (mVis[k] > 0) setCol(mCol, k, _col.copy(C.teal).lerp(C.acc, clamp(mPlace[k] / 16, 0, 1)));
+      update5DPanel(D);
+      break;
+    }
+  }
+}
+function mOffP(k, o) { pOff[k * 3] += o[0]; pOff[k * 3 + 1] += o[1]; pOff[k * 3 + 2] += o[2]; }
+let schedScroll = 0, schedHot = -1;
+const rank3 = new Float32Array(NM);
+M.map(m => m.i).sort((a, b) => (M[a].panel - M[b].panel) || (ROLE_ORD[M[a].role] - ROLE_ORD[M[b].role]) || (M[a].P[1] - M[b].P[1])).forEach((i, r) => rank3[i] = r);
+let lastPanelTxt = '';
+function update4DPanel(D) {
+  const day = Math.min(DAYS, Math.floor(D) + 1);
+  $('gDay').textContent = `· Day ${day} of ${DAYS}`;
+  TASKS.forEach((t, k) => {
+    const bars = gRows[k];
+    if (t.split !== undefined) { bars[0].style.width = clamp((D - t.s) / (t.split - t.s), 0, 1) * 100 + '%'; bars[1].style.width = clamp((D - t.split) / (t.e - t.split), 0, 1) * 100 + '%'; }
+    else bars[0].style.width = clamp((D - t.s) / (t.e - t.s), 0, 1) * 100 + '%';
+  });
+  const gh = $('gantt').querySelectorAll('.grow'); const last = gh[gh.length - 1];
+  gToday.style.left = (clamp(D, 0, DAYS) / DAYS * 100) + '%';
+  gToday.style.height = (last.offsetTop + last.offsetHeight + 4) + 'px';
+  const txt = nowText(D);
+  if (txt !== lastPanelTxt) { $('gNow').innerHTML = 'Now: ' + txt; lastPanelTxt = txt; }
+  const c = counts4D(D);
+  $('tCrew').textContent = D >= DAYS ? '0' : String(dayCrew[Math.min(Math.floor(D), DAYS - 1)]);
+  $('tSteel').innerHTML = `${f1(c.steel / 1000)}<small> t</small>`;
+  $('tBolts').innerHTML = `${f0(c.bolts)}`;
+}
+function update5DPanel(D) {
+  $('cDay').textContent = `· Day ${Math.min(DAYS, Math.floor(D) + 1)} of ${DAYS}`;
+  drawChart(D);
+  const c = counts4D(D);
+  $('cSteel').innerHTML = `${f2(c.steel / 1000)}<small> / ${f2(QTY.net / 1000)} t</small>`;
+  $('cBolts').innerHTML = `${f0(c.bolts)}<small> / ${f0(QTY.allBolts)}</small>`;
+  $('cCrew').innerHTML = `${f0(c.crew)}<small> / ${f0(QTY.crewDays)}</small>`;
+  $('cLifts').innerHTML = `${c.lifts}<small> / ${QTY.lifts}</small>`;
+}
+
+/* ---------- write instances ---------- */
+function writeInstances(thick) {
+  const ma = memMesh.instanceMatrix.array;
+  for (let i = 0; i < NM; i++) {
+    const v = mVis[i], o = i * 16;
+    if (v <= 0.002) { zero16(ma, o); continue; }
+    const m = M[i], q = m.q, b = m.b * thick;
+    compose(ma, o, m.P[0] + mOff[i * 3], m.P[1] + mOff[i * 3 + 1], m.P[2] + mOff[i * 3 + 2], q[0], q[1], q[2], q[3], b, m.L * v, b);
+  }
+  memMesh.instanceMatrix.needsUpdate = true; memMesh.instanceColor.array.set(mCol); memMesh.instanceColor.needsUpdate = true;
+  const pa = plateMesh.instanceMatrix.array;
+  for (let i = 0; i < NP; i++) {
+    const v = pVis[i], o = i * 16;
+    if (v <= 0.002) { zero16(pa, o); continue; }
+    const p = PL[i], q = p.q;
+    compose(pa, o, p.c[0] + pOff[i * 3], p.c[1] + pOff[i * 3 + 1], p.c[2] + pOff[i * 3 + 2], q[0], q[1], q[2], q[3], p.size[0] * v, p.size[1] * v, p.size[2] * v);
+  }
+  plateMesh.instanceMatrix.needsUpdate = true; plateMesh.instanceColor.array.set(pCol); plateMesh.instanceColor.needsUpdate = true;
+  const ba = boltMesh.instanceMatrix.array;
+  for (let i = 0; i < NB; i++) {
+    const v = bVis[i], o = i * 16;
+    if (v <= 0.002) { zero16(ba, o); continue; }
+    const b = BL[i], q = b.q, h = b.host;
+    let ox = bExt[i * 3], oy = bExt[i * 3 + 1], oz = bExt[i * 3 + 2];
+    if (h.m !== undefined) { ox += mOff[h.m * 3]; oy += mOff[h.m * 3 + 1]; oz += mOff[h.m * 3 + 2]; }
+    else { ox += pOff[h.p * 3]; oy += pOff[h.p * 3 + 1]; oz += pOff[h.p * 3 + 2]; }
+    const s = (b.size === 'M16' ? 0.82 : b.size === 'M30' ? 1.45 : 1) * v;
+    compose(ba, o, b.p[0] + ox, b.p[1] + oy, b.p[2] + oz, q[0], q[1], q[2], q[3], s, s, s);
+  }
+  boltMesh.instanceMatrix.needsUpdate = true; boltMesh.instanceColor.array.set(bCol); boltMesh.instanceColor.needsUpdate = true;
+  const sa = stepMesh.instanceMatrix.array, sc = stepMesh.instanceColor.array;
+  for (let i = 0; i < NS; i++) {
+    const v = sVis[i], o = i * 16; sc[i * 3] = C.bolt.r; sc[i * 3 + 1] = C.bolt.g; sc[i * 3 + 2] = C.bolt.b;
+    if (v <= 0.002) { zero16(sa, o); continue; }
+    const s = ST[i], q = s.q, hm = s.host.m;
+    compose(sa, o, s.p[0] + mOff[hm * 3], s.p[1] + mOff[hm * 3 + 1], s.p[2] + mOff[hm * 3 + 2], q[0], q[1], q[2], q[3], v, v, v);
+  }
+  stepMesh.instanceMatrix.needsUpdate = true; stepMesh.instanceColor.needsUpdate = true;
+}
+const _qb = new THREE.Quaternion(), _pa = new THREE.Vector3(), _pb = new THREE.Vector3(), _dir = new THREE.Vector3(), _m = new THREE.Matrix4(), _s3 = new THREE.Vector3();
+function dispAt(p, A, out) {
+  const y = p[1];
+  out.set(p[0] + sampleDef(DEF, y) * A, y - sampleDef(ROT, y) * p[0] * A, p[2]);
+  return out;
+}
+function writeBeams() {
+  const A = AMP * FX.defA, bk = FX.beamK, sz = 0.11 * FX.beam;
+  for (let i = 0; i < NM; i++) {
+    const m = M[i];
+    dispAt(m.A, A, _pa); dispAt(m.B, A, _pb);
+    _dir.subVectors(_pb, _pa); const L = _dir.length(); _dir.multiplyScalar(1 / L);
+    _qb.setFromUnitVectors(UPV, _dir);
+    _m.compose(_pa, _qb, _s3.set(sz, L, sz)); beamMesh.setMatrixAt(i, _m);
+    beamMesh.setColorAt(i, bk > 0 ? forceCol(FORCE[i], bk) : C.neut);
+  }
+  beamMesh.instanceMatrix.needsUpdate = true; beamMesh.instanceColor.needsUpdate = true;
+  NODE_LIST.forEach((p, k) => { dispAt(p, A, _pa); _m.compose(_pa, _qb.identity(), _s3.setScalar(FX.beam)); nodeMesh.setMatrixAt(k, _m); });
+  nodeMesh.instanceMatrix.needsUpdate = true;
+}
+
+/* ---------- resize ---------- */
+let prCap = 2;
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  uiScale = Math.min(w / 1440, h / 810);
+  ui.style.width = (w / uiScale) + 'px'; ui.style.height = (h / uiScale) + 'px'; ui.style.transform = `scale(${uiScale})`;
+  const pr = Math.min(window.devicePixelRatio || 1, prCap, Math.sqrt(3.7e6 / (w * h)));
+  renderer.setPixelRatio(Math.max(0.75, pr)); renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const base = 34, a169 = 16 / 9;
+  camera.fov = camera.aspect >= a169 ? base : 2 * Math.atan(Math.tan(base * TAU / 720) * a169 / camera.aspect) * 360 / TAU;
+}
+addEventListener('resize', resize); resize();
+
+/* ---------- frame loop ---------- */
+let last = performance.now(), running = false, slow = 0, frames = 0, camInit = true;
+function frame(now) {
+  if (document.hidden) { running = false; return; }
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  // adaptive resolution for slower machines
+  frames++; slow = slow * 0.97 + (dt > 0.03 ? 0.03 : 0);
+  if (frames > 120 && slow > 0.6 * 0.03 && prCap > 1) { prCap = Math.max(1, prCap - 0.25); slow = 0; frames = 0; resize(); }
+  if (playing) { T += dt; if (T >= TOTAL) { T = 0; curCh = -1; } }
+  const ci = chAt(T);
+  if (ci !== curCh) enterChapter(ci);
+  const t = T - CH[ci].start;
+  CH[ci].pr.style.width = (clamp(t / CH[ci].dur, 0, 1) * 100) + '%';
+
+  resetFX();
+  if (playing || camInit) {
+    if (camInit) blendFrom = null;
+    const want = camFor(ci, t);
+    const bk = blendFrom ? easeIO(clamp((T - blendStart) / 2.2, 0, 1)) : 1;
+    Object.assign(cam, bk < 1 ? mixCam(blendFrom, want, bk) : want);
+    if (bk >= 1) blendFrom = null;
+    camera.position.set(cam.tgt[0] + cam.r * Math.cos(cam.el) * Math.sin(cam.th), cam.tgt[1] + cam.r * Math.sin(cam.el), cam.tgt[2] + cam.r * Math.cos(cam.el) * Math.cos(cam.th));
+    camera.lookAt(cam.tgt[0], cam.tgt[1], cam.tgt[2]);
+    if (camInit && !playing) { controls.target.set(...cam.tgt); controls.enabled = true; canvas.style.touchAction = 'none'; }
+    camInit = false;
+  } else { controls.update(); }
+  const r = camera.position.distanceTo(controls.enabled ? controls.target : _v1.set(...cam.tgt));
+  camera.near = clamp(r * 0.005, 0.02, 1.0); camera.far = 1500;
+  camera.setViewOffset(innerWidth, innerHeight, cam.sx * innerWidth, cam.sy * innerHeight, innerWidth, innerHeight);
+  camera.updateProjectionMatrix();
+
+  updateChapter(ci, t);
+  // apply effects
+  steelMat.opacity = FX.steelOp; steelMat.depthWrite = FX.steelOp > 0.9;
+  plateMat.opacity = FX.plateOp; boltMat.opacity = FX.boltOp;
+  memMesh.visible = FX.steelOp > 0.01; plateMesh.visible = FX.plateOp > 0.01; boltMesh.visible = stepMesh.visible = FX.boltOp > 0.01;
+  writeInstances(clamp(1 + (r - 8) / 70, 1, 1.55));
+  skel.visible = FX.skel > 0; skel.material.opacity = FX.skel * 0.95; skel.geometry.setDrawRange(0, FX.skelN * 2);
+  DIMS.line.material.opacity = FX.dims * 0.55; DIMS.line.visible = FX.dims > 0;
+  if (FX.scanY !== null) {
+    const y = FX.scanY, a = halfW(Math.min(y, H)) + 0.9, pa = scan.geometry.attributes.position;
+    [[a, a], [-a, a], [-a, -a], [a, -a], [a, a]].forEach(([x, z], k) => pa.setXYZ(k, x, y, z)); pa.needsUpdate = true; scan.visible = true;
+  } else scan.visible = false;
+  beamMesh.visible = nodeMesh.visible = FX.beam > 0;
+  if (FX.beam > 0) writeBeams();
+  windGroup.visible = FX.wind > 0; windGroup.children.forEach(a => { a.line.material.transparent = a.cone.material.transparent = true; a.line.material.opacity = a.cone.material.opacity = FX.wind * 0.85; });
+  pedMat.emissiveIntensity = FX.ped * 0.6;
+  // gin pole and ropes
+  const gs = FX.gin;
+  gin.visible = winch.visible = !!gs;
+  ropes.visible = false;
+  if (gs) {
+    gin.position.set(0, gs.base, 0); gin.rotation.z = gs.tilt; ginMat.opacity = gs.op;
+    const head = [0, gs.base + GIN_LEN, 0], pa = ropes.geometry.attributes.position;
+    let k = 0; const seg = (p, q) => { pa.setXYZ(k++, ...p); pa.setXYZ(k++, ...q); };
+    if (gs.tilt < 0.05) {
+      const hz = [0.3, gs.base + GIN_LEN, 0.3];
+      if (liftNow && !liftNow.ground) seg(hz, liftNow.attach); else seg(hz, hz);
+      seg(hz, [0.3, gs.base + 0.3, 0.3]); seg([0.3, Math.max(gs.base, 0) + 0.3, 0.3], [winch.position.x, winch.position.y + 0.3, winch.position.z]);
+      for (const [sx, sz] of CORN) seg(head, corner(sx, sz, gs.top));
+      ropes.visible = true;
+    } else { while (k < 16) seg(head, head); }
+    while (k < 16) pa.setXYZ(k++, 0, -50, 0);
+    pa.needsUpdate = true; ropes.material.opacity = 0.85 * gs.op;
+  }
+  // exploded bolt
+  xb.g.visible = FX.xb !== null;
+  if (FX.xb !== null) {
+    const P = xbPos(FX.xb), e = FX.xb;
+    xb.head.position.y = P.head; xb.washer.position.y = P.washer; xb.nut.position.y = P.nut; xb.mat2.opacity = P.op;
+    xb.hole.position.y = XB_TP + 0.0006; xb.ring.position.y = XB_TP + 0.0008;
+    xb.ring.visible = e > 0.05;
+  }
+  endLabels();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+syncButtons();
+function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+start();
+</script>
+</body>
+</html>

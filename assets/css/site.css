@@ -288,6 +288,7 @@ dl.facts dd { margin: 0; color: var(--ink-2); }
 .dcard .num { margin: 0; font-size: 10.5px; }
 .dcard b { font: 500 16.5px/1.25 var(--f-display); letter-spacing: -0.015em; color: #fff; }
 .dcard .txt > span:last-child { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+@media (min-width: 901px) { .dgrid.lead2 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .dgrid.lead2 > * { grid-column: span 2; } .dgrid.lead2 > :nth-child(-n+2) { grid-column: span 3; } .dgrid.lead2 > :nth-child(-n+2) img { aspect-ratio: 16 / 8; } }
 .cap2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
 .glass .callout { font-size: 14px; margin-top: 22px; }
 
