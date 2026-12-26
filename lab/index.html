@@ -139,14 +139,21 @@
 </section>
 
 <section class="section" id="robot-arm">
-  <div class="wrap feature">
-    <figure class="media"><img src="../assets/img/lab-robot-arm.jpg" alt="A live 3D twin of a six-axis industrial robot arm on a bench, with the tool point and its coordinates marked." loading="lazy"><figcaption>Six-axis arm · live 3D twin · laboratory prototype</figcaption></figure>
-    <div>
-      <p class="kicker">Robotics &middot; laboratory prototype</p>
-      <h2>A robot arm with a live twin</h2>
-      <p>A six-axis industrial arm runs on a real EtherCAT drive at 125 Hz cyclic synchronous position control, with a live 3D twin, a machine-vision camera feed, a safety envelope (motion lock, speed cap, preset safe poses) and a continuous audit log of every trajectory.</p>
-      <p>AI control and multi-view vision are being built on top of it. It is a laboratory prototype and has not been used on site.</p>
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Robotics &middot; laboratory prototype</p><h2>A control system for a six-axis robot arm</h2></div>
+    <figure class="media">
+      <video controls preload="none" playsinline poster="../assets/img/robot-arm-poster.jpg"><source src="film/robot-arm.mp4" type="video/mp4"></video>
+      <figcaption>Six-axis industrial arm and its live 3D twin &middot; English and Chinese captions &middot; 1 min 25 s, no sound</figcaption>
+    </figure>
+    <div class="grid g3" style="margin-top:40px">
+      <div class="card"><span class="num">Hardware</span><h3>Our own control layer</h3><p>A Linux-based controller drives the servos directly over EtherCAT, with the vendor controller reduced to a hardware interface. End-effector I/O, a machine-vision camera, four-point tool calibration and three-point user-frame calibration are part of the same stack.</p></div>
+      <div class="card"><span class="num">Control</span><h3>Preview first, then move</h3><p>Every motion is first previewed in a live 3D twin and checked against joint limits before the real arm moves. Programs are written in a motion language or through a Python SDK, and can be stepped or dry-run in 3D.</p></div>
+      <div class="card"><span class="num">Safety</span><h3>Interlocks and alarms</h3><p>Teach and automatic modes are interlocked, a 3D safety fence stops moves that leave the set volume, and bus faults are raised as alarms with a history and diagnostics.</p></div>
+      <div class="card"><span class="num">In simulation</span><h3>A three-arm climbing robot</h3><p>A climbing robot for lattice towers, with three gaits and electro-permanent adhesion on wide angle steel. Reachability and passability are logged metre by metre. It runs in simulation only.</p></div>
+      <div class="card"><span class="num">Next step</span><h3>Simulation to real arms</h3><p>Train the policy in simulation, then deploy it to three physical arms.</p></div>
+      <div class="card"><span class="num">Next step</span><h3>An AI-native control layer</h3><p>So that a model can drive the joints without passing through layers of vendor software. The current system already has an interface open to that.</p></div>
     </div>
+    <p class="data-note">Laboratory prototype, developed by Daguang Han. It has not been used on site.</p>
   </div>
 </section>
 
