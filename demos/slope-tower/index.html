@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A line tower on a moving slope · EarthState</title>
+<meta name="description" content="Concept design and simulation for a line tower at the edge of a shallow landslide: satellite radar to screen, drone laser scans to measure, ground sensors and one warning model, then micropiles and anchors that can be carried in by hand. Film and calculation results on a generic slope with synthetic data.">
+<link rel="canonical" href="https://earthstate.co.uk/demos/slope-tower/">
+<meta property="og:title" content="A line tower on a moving slope · EarthState">
+<meta property="og:description" content="Concept design and simulation for a line tower at the edge of a shallow landslide: satellite radar to screen, drone laser scans to measure, ground sensors and one warning model, then micropiles and anchors that can be carried in by hand. Film and calculation results on a generic slope with synthetic data.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://earthstate.co.uk/assets/img/hero-tower-line.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../assets/img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css?v=810191a59b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../index.html" aria-label="EarthState home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" data-spin><circle cx="35.35" cy="6.22" r="0.90" fill="currentColor"/><circle cx="27.74" cy="6.65" r="1.02" fill="currentColor"/><circle cx="37.32" cy="7.52" r="1.12" fill="currentColor"/><circle cx="28.94" cy="8.82" r="1.25" fill="currentColor"/><circle cx="44.53" cy="9.68" r="1.04" fill="currentColor"/><circle cx="19.02" cy="10.12" r="1.07" fill="currentColor"/><circle cx="36.58" cy="10.98" r="1.36" fill="currentColor"/><circle cx="22.25" cy="12.28" r="1.33" fill="currentColor"/><circle cx="45.69" cy="13.15" r="1.26" fill="currentColor"/><circle cx="13.66" cy="13.58" r="0.92" fill="currentColor"/><circle cx="31.11" cy="14.45" r="1.50" fill="currentColor"/><circle cx="51.76" cy="15.32" r="0.98" fill="currentColor"/><circle cx="15.34" cy="15.75" r="1.26" fill="currentColor"/><circle cx="42.42" cy="16.62" r="1.47" fill="currentColor"/><circle cx="23.56" cy="17.92" r="1.53" fill="currentColor"/><circle cx="51.82" cy="18.78" r="1.22" fill="currentColor"/><circle cx="10.11" cy="19.22" r="1.08" fill="currentColor"/><circle cx="35.91" cy="20.08" r="1.61" fill="currentColor"/><circle cx="15.88" cy="21.38" r="1.44" fill="currentColor"/><circle cx="48.19" cy="22.25" r="1.46" fill="currentColor"/><circle cx="27.60" cy="23.55" r="1.65" fill="currentColor"/><circle cx="55.99" cy="24.42" r="1.10" fill="currentColor"/><circle cx="9.76" cy="24.85" r="1.26" fill="currentColor"/><circle cx="41.51" cy="25.72" r="1.63" fill="currentColor"/><circle cx="19.10" cy="27.02" r="1.59" fill="currentColor"/><circle cx="52.93" cy="27.88" r="1.36" fill="currentColor"/><circle cx="6.46" cy="28.32" r="1.00" fill="currentColor"/><circle cx="32.94" cy="29.18" r="1.70" fill="currentColor"/><circle cx="57.89" cy="30.05" r="0.94" fill="currentColor"/><circle cx="11.99" cy="30.48" r="1.42" fill="currentColor"/><circle cx="46.74" cy="31.35" r="1.57" fill="currentColor"/><circle cx="23.98" cy="32.65" r="1.67" fill="currentColor"/><circle cx="55.89" cy="33.52" r="1.22" fill="currentColor"/><circle cx="7.56" cy="33.95" r="1.17" fill="currentColor"/><circle cx="38.47" cy="34.82" r="1.68" fill="currentColor"/><circle cx="16.18" cy="36.12" r="1.53" fill="currentColor"/><circle cx="50.65" cy="36.98" r="1.44" fill="currentColor"/><circle cx="6.57" cy="37.42" r="0.89" fill="currentColor"/><circle cx="29.55" cy="38.28" r="1.68" fill="currentColor"/><circle cx="56.57" cy="39.15" r="1.04" fill="currentColor"/><circle cx="10.89" cy="39.58" r="1.31" fill="currentColor"/><circle cx="43.12" cy="40.45" r="1.58" fill="currentColor"/><circle cx="21.57" cy="41.75" r="1.58" fill="currentColor"/><circle cx="52.42" cy="42.62" r="1.28" fill="currentColor"/><circle cx="8.97" cy="43.05" r="1.05" fill="currentColor"/><circle cx="34.75" cy="43.92" r="1.61" fill="currentColor"/><circle cx="54.63" cy="44.78" r="0.88" fill="currentColor"/><circle cx="15.98" cy="45.22" r="1.39" fill="currentColor"/><circle cx="45.84" cy="46.08" r="1.43" fill="currentColor"/><circle cx="27.20" cy="47.38" r="1.54" fill="currentColor"/><circle cx="51.27" cy="48.25" r="1.10" fill="currentColor"/><circle cx="13.82" cy="48.68" r="1.16" fill="currentColor"/><circle cx="38.32" cy="49.55" r="1.46" fill="currentColor"/><circle cx="22.17" cy="50.85" r="1.37" fill="currentColor"/><circle cx="45.30" cy="51.72" r="1.23" fill="currentColor"/><circle cx="15.61" cy="52.15" r="0.94" fill="currentColor"/><circle cx="31.78" cy="53.02" r="1.38" fill="currentColor"/><circle cx="45.97" cy="53.88" r="0.94" fill="currentColor"/><circle cx="21.30" cy="54.32" r="1.15" fill="currentColor"/><circle cx="38.17" cy="55.18" r="1.21" fill="currentColor"/><circle cx="28.88" cy="56.48" r="1.15" fill="currentColor"/><circle cx="37.20" cy="57.35" r="0.98" fill="currentColor"/><circle cx="28.79" cy="57.78" r="0.93" fill="currentColor"/><circle cx="40" cy="27" r="3.6" fill="#f0a44f"/></svg>
+      EarthState
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="../../platforms/index.html">Platforms</a>
+      <a href="../../modelling.html">Modelling</a>
+      <a href="../../aiot.html">AIoT</a>
+      <a href="../../lab/index.html">3D Lab</a>
+      <a href="../../explore.html">Two ways in</a>
+      <a href="../../demos/index.html" aria-current="page">Demos</a>
+      <a href="../../condition-to-action.html">Condition to action</a>
+      <a href="../../collaborate.html">Collaborate</a>
+      <a href="../../network.html">Network</a>
+      <a href="../../about.html">About</a>
+      <a class="cta" href="../../contact.html">Request a walkthrough</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<style>
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b0d10; }
+.film .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); background: rgba(255,255,255,.03); font: 12px/1.4 var(--f-mono); color: var(--ink-2); }
+.film .bar button { font: inherit; color: #fff; background: rgba(255,255,255,.05); border: 1px solid var(--line-2); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+.film .bar button:hover { border-color: rgba(255,255,255,.55); }
+.film .bar button[aria-pressed="true"], .film .chap button[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: #000; }
+.film .chap { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px 16px; border-top: 1px solid var(--line); }
+.film .chap button { font: 12px/1.3 var(--f-mono); color: var(--ink-2); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; text-align: left; }
+.film .chap button:hover { color: #fff; border-color: var(--line-2); }
+.film .chap button[aria-current="true"] { color: #000; }
+.words { margin-top: 18px; border: 1px solid var(--line); border-radius: var(--r); padding: 14px 20px; }
+.words summary { cursor: pointer; color: #fff; }
+.words p { font-size: 15.5px; margin: 14px 0 0; } .words b { color: #fff; font-weight: 500; }
+.rfig { margin: 0; } .rfig img { display: block; width: 100%; height: auto; }
+.rfig figcaption { font: 14.5px/1.55 var(--f-body); color: var(--ink-2); letter-spacing: 0; padding: 14px 18px 16px; }
+.rgrid { align-items: start; } .rgrid + .rgrid, .rfig + .rgrid, .rgrid + .rfig { margin-top: 20px; }
+@media (max-width: 760px) { .rfig.wide a { display: block; overflow-x: auto; } .rfig.wide img { width: 860px; max-width: none; } }
+.kt td:last-child { color: #fff; }
+</style>
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker">Demos &middot; Slopes</p>
+    <h1>A line tower on a moving slope</h1>
+    <p class="lede">Two legs of a line tower stand at the edge of a shallow landslide. The study follows the whole chain: see the slope move, warn in time, hold it in place, and check that it is held. Each step was simulated, including where it fails.</p>
+    <p><span class="stage dev">Concept design and simulation</span></p>
+  </div>
+</section>
+
+<section class="section tight" id="film">
+  <div class="wrap">
+    <figure class="media player film" style="margin:0">
+      <video controls muted playsinline preload="metadata" poster="poster.jpg"><source src="film.mp4" type="video/mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English"></video>
+      <div class="bar"><button type="button" data-sound>Turn sound on</button><span>Speed</span><button type="button" data-rate="1" aria-pressed="true">1&times;</button><button type="button" data-rate="2" aria-pressed="false">2&times;</button><button type="button" data-rate="4" aria-pressed="false">4&times;</button><button type="button" data-rate="5" aria-pressed="false">5&times;</button></div>
+      <div class="chap" aria-label="Chapters"></div>
+      <figcaption><span>Concept design, simulation and synthetic data &middot; 4 minutes 20 seconds &middot; plays by itself, with subtitles</span><a href="film.mp4">Open the video file &rarr;</a></figcaption>
+    </figure>
+    <details class="words"><summary>Read the narration</summary>
+<p><b>The problem.</b> A line tower stands on a hillside. Its two downhill legs sit at the edge of a shallow landslide. The task is to see it move early, to hold it, and to show that it is held.</p>
+<p><b>Inside the slope.</b> Five metres of soil lie on weathered rock. In dry conditions the safety factor is 1.47. In the design storm it falls to 1.09, below the target of 1.20.</p>
+<p><b>How rain does it.</b> Rain soaks in, water pressure builds up on the rock, and the soil loses its grip. A slice method and a finite element analysis point to the same slip surface.</p>
+<p><b>The tower feels it first.</b> The tower is more sensitive than the slope. Even with no wind, the leg bracing is over its limit when one leg has settled by eight millimetres. So the warning has to come from the difference between the legs.</p>
+<p><b>Satellites: screen.</b> Satellite radar comes first. Short-wave radar loses its signal over plants, and long-wave radar keeps it. In tests on synthetic data, moving areas over fifty metres are measured well. This slide is smaller, and its speed is underestimated by about half. So satellites screen, and the next steps measure.</p>
+<p><b>Drone: measure.</b> A drone then scans the slope with a laser, in crossed passes, a hundred metres above the ground. We estimate about fifty points on each square metre of ground, even through plants.</p>
+<p><b>Compare two scans.</b> Two scans are compared point by point. In the tests, movement of 0.3 metres or more was always found, 0.2 metres in about three tests out of four, and 0.1 metres was missed. Ground instruments close that gap.</p>
+<p><b>Watch the surface.</b> Satellite positioning, rain gauges, soil moisture probes, crack gauges and a camera watch the surface every day.</p>
+<p><b>Watch the depth.</b> In the boreholes, inclinometers show which depth is moving, and piezometers show how high the water pressure is.</p>
+<p><b>Watch the tower.</b> On the tower, tilt sensors and a water level compare the four legs. In this example, two millimetres is a reminder, four stops work for a check, and six is an emergency.</p>
+<p><b>One warning.</b> One model turns rain, water pressure and movement into a probability and four alert levels. Over 1,200 simulated storms, level three warned before 96 per cent of the failures, with a median lead of eight hours. It also sounded in about one in three storms that did no harm. Rain alone did so in six to eight out of ten.</p>
+<p><b>Before a storm.</b> Before a storm, cover the slope, seal the cracks, lead the water away and add temporary guys. This buys time. It is not counted as strengthening.</p>
+<p><b>First, the water.</b> Permanent work starts with water: a ditch above the tower, drains drilled into the slope, and a stone berm at the toe.</p>
+<p><b>Two rows of micropiles.</b> Thirty-six micropiles in two rows pass through the slip surface into the rock. The rig comes up in small parts. Every other hole is drilled first and grouted at once.</p>
+<p><b>A beam ties them.</b> A beam ties the pile heads together. It adds no resistance by itself. It makes the two rows move as one.</p>
+<p><b>Anchors and grillage.</b> Sixteen ground anchors hold a steel grillage on the slope. No part weighs more than seventy kilograms, so people can carry it in where there is no road.</p>
+<p><b>Tension in steps.</b> The anchors are tensioned in five steps and locked off at 240 kilonewtons. The check showed that the grillage could be pulled uphill, so shear keys were added under its nodes.</p>
+<p><b>Bring the leg back.</b> A settled leg is jacked back two millimetres at a time. After each step, all four legs and the bracing are read before the next one.</p>
+<p><b>Checked again.</b> After strengthening, the safety factor in the design storm rises from 1.09 to 1.37. In three thousand random soil samples, failures fall from 28.8 per cent to 0.3 per cent.</p>
+<p><b>Keep watching.</b> Planting restores the surface, and the instruments stay on for at least two more years. The work is accepted only when movement, water pressure and anchor force have all settled.</p>
+    </details>
+  </div>
+</section>
+<section class="section" id="slope">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">The slope</p><h2>How close is it to failure?</h2><p>Five metres of soil lie on weathered rock at 33&deg;. Rain soaking in was calculated first, and then the safety factor hour by hour. A slice method and a finite element analysis point to the same slip surface.</p></div>
+    <div class="grid g2 rgrid"><figure class="media rfig"><a href="fig/rain.jpg"><img src="fig/rain.jpg" width="1440" height="1160" alt="Rain and safety factor over the hours of the design storm. The factor falls to 1.09 as it is and to 1.37 after strengthening." loading="lazy"></a><figcaption>Safety factor through the design storm. Without works it falls from 1.47 to 1.09, below the target of 1.20.</figcaption></figure>
+<figure class="media rfig"><a href="fig/slip-band.jpg"><img src="fig/slip-band.jpg" width="1440" height="1480" alt="Two finite element pictures of the slope. Before, a band of high strain runs through the soil. After, the band is broken." loading="lazy"></a><figcaption>The same storm with soil strength divided by 1.15. Before the works a slip band runs through; after them it does not.</figcaption></figure></div>
+  </div>
+</section>
+<section class="section" id="tower">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">The tower</p><h2>The tower feels it before the slope fails</h2><p>A generic lattice tower was loaded by settling one leg. The leg bracing reaches its limit at about 6 mm with no wind, and is well over it at 8 mm. With strong wind it gets there at between 3 and 4 mm. The main legs reach theirs at about 36 mm and 26 mm. So the warning has to watch the difference between the legs, in millimetres.</p></div>
+    <div class="grid g2 rgrid"><figure class="media rfig"><a href="fig/leg-settlement.jpg"><img src="fig/leg-settlement.jpg" width="1440" height="1120" alt="Line chart of capacity used against settlement of one leg. The bracing passes the limit first, the main legs much later." loading="lazy"></a><figcaption>Share of capacity used as one leg settles.</figcaption></figure>
+<figure class="media rfig"><a href="fig/jacking.jpg"><img src="fig/jacking.jpg" width="1440" height="1000" alt="Bar chart of bracing capacity used as a leg is jacked back from ten millimetres to zero in steps of two." loading="lazy"></a><figcaption>Bringing a settled leg back, two millimetres at a time. All four legs and the bracing are read after each step.</figcaption></figure></div>
+  </div>
+</section>
+<section class="section" id="see">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Seeing it move</p><h2>What each instrument can see, and what it misses</h2><p>Each method was run on synthetic data with a known answer, so its errors could be measured.</p></div>
+    <figure class="media rfig wide"><a href="fig/radar.jpg"><img src="fig/radar.jpg" width="2920" height="980" alt="Three maps of ground speed: the true pattern, the result from long-wave radar and the result from short-wave radar." loading="lazy"></a><figcaption><b>Satellite radar.</b> Over plants, long-wave radar keeps its signal and finds both moving areas. Short-wave radar loses it.</figcaption></figure><div class="grid g2 rgrid"><figure class="media rfig"><a href="fig/radar-size.jpg"><img src="fig/radar-size.jpg" width="1440" height="1000" alt="Line chart of the share of the true speed recovered against the size of the moving area." loading="lazy"></a><figcaption>A 24 m slide, like this one, shows only about half its true speed. Satellites are good for screening a whole line, not for measuring one small slope.</figcaption></figure>
+<figure class="media rfig"><a href="fig/scan-limit.jpg"><img src="fig/scan-limit.jpg" width="1440" height="1000" alt="Line chart of the share of tests in which movement was found, against true movement." loading="lazy"></a><figcaption><b>Drone laser scans.</b> Movement of 0.3 m or more was always found, 0.2 m in about three tests out of four, and 0.1 m was missed.</figcaption></figure></div><figure class="media rfig wide after"><a href="fig/scan.jpg"><img src="fig/scan.jpg" width="2920" height="980" alt="Three maps: height change between two scans, the zones that were put in, and the zones the program found." loading="lazy"></a><figcaption>Zones that were put in and zones the program found. The sliding mass, the fallen area and the deposit come out well. The loosened zone is found, but drawn too large, with a few false patches.</figcaption></figure>
+  </div>
+</section>
+<section class="section" id="warn">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Warning</p><h2>One model instead of single limits</h2><p>Rain, water pressure and movement go into one model that gives a probability and four alert levels. It was tested on 1,200 simulated storms, of which 123 ended in failure.</p></div>
+    <div class="grid g2 rgrid"><figure class="media rfig"><a href="fig/warning.jpg"><img src="fig/warning.jpg" width="1440" height="1160" alt="Bar chart comparing the fused model with one movement sensor and with rain limits: failures warned in time, and harmless storms with an alarm." loading="lazy"></a><figcaption>Level 3 warned before 96% of the failures, with a median lead of 8 hours. It also sounded in 35% of the harmless storms; level 4 did so in 12%. Rain limits alone did so in 58 to 84%.</figcaption></figure>
+<figure class="media rfig"><a href="fig/storm.jpg"><img src="fig/storm.jpg" width="1440" height="1160" alt="One simulated storm over 96 hours: rain, movement with readings and the fused estimate, and the alert level." loading="lazy"></a><figcaption>One of the storms. Readings are noisy and drop out; the model fills the gap from the rain and the water pressure.</figcaption></figure></div>
+  </div>
+</section>
+<section class="section" id="hold">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Holding it</p><h2>Works that people can carry up a hill</h2><p>Water first: a ditch above the tower, drains and a stone berm at the toe. Then two rows of micropiles tied by a beam, and ground anchors on a steel grillage. No grillage part weighs more than 70 kg.</p></div>
+    <figure class="media rfig wide"><a href="fig/section.jpg"><img src="fig/section.jpg" width="2920" height="1520" alt="Section through the slope with micropiles, anchors, a steel grillage, drains and a stone berm in front of the tower." loading="lazy"></a><figcaption>The complete works in section.</figcaption></figure><div class="grid g2 rgrid"><figure class="media rfig"><a href="fig/steps.jpg"><img src="fig/steps.jpg" width="1440" height="1120" alt="Line chart of the safety factor after each construction step, dry and in the design storm." loading="lazy"></a><figcaption>Every step was checked. The storm factor passes 1.20 when the piles are in, and reaches 1.37 when the anchors are locked.</figcaption></figure>
+<figure class="media rfig"><a href="fig/uncertainty.jpg"><img src="fig/uncertainty.jpg" width="1440" height="1040" alt="Two histograms of the safety factor over three thousand samples, before and after the works." loading="lazy"></a><figcaption>Soil is never known exactly. Over 3,000 samples, failures in the design storm fall from 28.8% to 0.3%.</figcaption></figure></div>
+  </div>
+</section>
+<section class="section" id="numbers">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Key results</p><h2>The numbers in one place</h2><p>All of them are calculated on one generic slope.</p></div>
+    <div class="table-wrap"><table class="plain kt"><tr><th>Safety factor, dry</th><td>1.47 before, 1.76 after</td></tr><tr><th>Safety factor, design storm</th><td>1.09 before, 1.37 after; target 1.20</td></tr><tr><th>With soil 10% weaker, design storm</th><td>0.98 before, 1.26 after</td></tr><tr><th>Samples that fail, out of 3,000</th><td>28.8% before, 0.3% after</td></tr><tr><th>Micropiles</th><td>36 in two rows, 10 m long</td></tr><tr><th>Ground anchors</th><td>16, tensioned in five steps, locked at 240 kN</td></tr><tr><th>Alert on settlement between legs</th><td>2 mm reminder, 4 mm stop and check, 6 mm emergency</td></tr><tr><th>Warning lead, median</th><td>8 hours at level 3</td></tr></table></div>
+  </div>
+</section>
+<section class="section" id="status">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Status</p><h2>What has been done, and what has not</h2><p>The design and every step of the chain have been simulated. None of it has been tried on a real slope.</p></div>
+    <div class="grid g2"><div class="card"><h3>Done</h3><ul class="ticks"><li>Rain infiltration, slope stability by two methods, 3,000 soil samples</li><li>Tower response to one or two legs settling or moving outwards</li><li>Satellite radar processing on synthetic signals</li><li>Drone scans, change detection and zone finding on synthetic points</li><li>Warning model on 1,200 simulated storms</li><li>Piles, anchors, grillage and each construction step checked</li></ul></div><div class="card"><h3>Next</h3><ul class="ticks"><li>Ground investigation and soil tests on a real slope</li><li>Radar and laser data from the same slope, compared with ground instruments</li><li>Alert levels set again from measured data</li><li>A field trial at one tower</li></ul></div></div><p class="callout">Generic slope, generic tower and synthetic data. They stand for no real site. The figures are calculation results, and any real slope needs its own investigation and an engineer to confirm the design.</p>
+  </div>
+</section>
+<section class="section tight band">
+  <div class="wrap"><div><h2 style="margin:0">The other half of the problem: the tower</h2></div><div class="actions"><a class="btn primary sm" href="../tubular-tower/index.html">A tubular line tower, built from the bottom up</a><a class="btn ghost sm" href="../index.html">All demos</a><a class="btn ghost sm" href="../../contact.html">Ask a question</a></div></div>
+</section>
+<script>
+(function () {
+  var box = document.querySelector('.film'), v = box.querySelector('video'), C = [{"t": 2.8, "ch": "The problem"}, {"t": 15.5, "ch": "Inside the slope"}, {"t": 29.8, "ch": "How rain does it"}, {"t": 40.7, "ch": "The tower feels it first"}, {"t": 54.2, "ch": "Satellites: screen"}, {"t": 76.6, "ch": "Drone: measure"}, {"t": 88.7, "ch": "Compare two scans"}, {"t": 105.8, "ch": "Watch the surface"}, {"t": 113.9, "ch": "Watch the depth"}, {"t": 121.4, "ch": "Watch the tower"}, {"t": 133.3, "ch": "One warning"}, {"t": 156.8, "ch": "Before a storm"}, {"t": 168.3, "ch": "First, the water"}, {"t": 176.1, "ch": "Two rows of micropiles"}, {"t": 188.5, "ch": "A beam ties them"}, {"t": 197.7, "ch": "Anchors and grillage"}, {"t": 208.2, "ch": "Tension in steps"}, {"t": 219.9, "ch": "Bring the leg back"}, {"t": 229.1, "ch": "Checked again"}, {"t": 244.1, "ch": "Keep watching"}], chap = box.querySelector('.chap');
+  var snd = box.querySelector('[data-sound]'), rates = box.querySelectorAll('[data-rate]');
+  var calm = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+  C.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + '  ' + c.ch; b.onclick = function () { v.currentTime = c.t + 0.05; v.play(); }; chap.appendChild(b); });
+  function mark() { var k = -1; C.forEach(function (c, i) { if (v.currentTime >= c.t) k = i; }); Array.prototype.forEach.call(chap.children, function (b, i) { b.setAttribute('aria-current', i === k ? 'true' : 'false'); }); }
+  function sound() { snd.textContent = v.muted ? 'Turn sound on' : 'Turn sound off'; }
+  v.addEventListener('timeupdate', mark); v.addEventListener('volumechange', sound);
+  rates.forEach(function (b) { b.onclick = function () { v.playbackRate = +b.dataset.rate; rates.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); if (v.paused) v.play(); }; });
+  snd.onclick = function () { v.muted = !v.muted; if (!v.muted && v.volume === 0) v.volume = 1; if (v.paused) v.play(); };
+  sound(); if (!calm) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">EarthState</p>
+        <p>World models for infrastructure.</p>
+        <p>A series of research prototypes developed by Dr Daguang Han's research team.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../../platforms/structural-twin.html">EarthState Twin</a></li>
+          <li><a href="../../platforms/standfast.html">Standfast</a></li>
+          <li><a href="../../platforms/index.html#grid">EarthState Grid</a></li>
+          <li><a href="../../platforms/water.html">EarthState Water</a></li>
+          <li><a href="../../platforms/bridges-roads.html">EarthState Bridges &amp; Roads</a></li>
+          <li><a href="../../platforms/facility-twin.html">EarthState Facilities</a></li>
+          <li><a href="../../modelling.html">Automated modelling</a></li>
+          <li><a href="../../aiot.html">AIoT and sensors</a></li>
+          <li><a href="../../lab/index.html">3D Lab</a></li>
+          <li><a href="../../demos/index.html">Demos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Research</h4>
+        <ul>
+          <li><a href="../../collaborate.html">Collaborate</a></li>
+          <li><a href="../../network.html">Network</a></li>
+          <li><a href="../../method.html">Method</a></li>
+          <li><a href="../../work.html">Work</a></li>
+          <li><a href="../../research.html">Research</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:daguang.han@gmail.com">daguang.han@gmail.com</a></li>
+          <li><a href="../../contact.html">Request a walkthrough</a></li>
+          <li><a href="../../about.html">About the team</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span id="year">2026</span> Dr Daguang Han. EarthState is a series of research prototypes developed by his research team.</span>
+      <span><a href="../../privacy.html">Privacy and cookies</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js?v=810191a59b" defer></script>
+</body>
+</html>

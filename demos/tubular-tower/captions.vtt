@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:02.800 --> 00:00:07.129
+This is a concept design for a line tower on a hillside with no road.
+
+00:00:07.672 --> 00:00:10.535
+It stands 28.8 metres tall.
+
+00:00:11.065 --> 00:00:16.090
+The shaft is made of short tubular sections, and the tower goes up from the bottom.
+
+00:00:16.590 --> 00:00:22.028
+Seven sections taper from 1.2 metres to 0.84 metres across.
+
+00:00:22.572 --> 00:00:24.567
+The heaviest weighs about two tonnes,
+
+00:00:24.587 --> 00:00:28.250
+so a small goods cableway can carry it to the site.
+
+00:00:28.750 --> 00:00:31.216
+Inside each section are eight ribs.
+
+00:00:31.747 --> 00:00:36.383
+For the same weight of steel, they add only one to four per cent of bending strength.
+
+00:00:36.913 --> 00:00:42.020
+Their real job is to resist dents, and to spread the lifting force into the wall.
+
+00:00:42.520 --> 00:00:44.986
+The head is an open frame of tubes.
+
+00:00:45.530 --> 00:00:49.222
+Two legs, one beam and two small peaks carry the lines.
+
+00:00:49.752 --> 00:00:53.340
+No piece weighs more than 0.9 tonnes.
+
+00:00:53.840 --> 00:00:58.105
+Plates are rolled into cones, and the ribs are welded in opposite pairs.
+
+00:00:58.636 --> 00:01:02.226
+A welding simulation shows how the wall ripples as it cools.
+
+00:01:02.756 --> 00:01:09.290
+With a bracing ring inside, the ripple falls from 2.0 to 0.85 millimetres.
+
+00:01:09.790 --> 00:01:15.203
+On site there is one small foundation, four metres square, on nine slim piles.
+
+00:01:15.747 --> 00:01:19.311
+Sections arrive by cableway and small parts by drone.
+
+00:01:19.841 --> 00:01:22.220
+No access road is cut.
+
+00:01:22.720 --> 00:01:26.653
+The erection frame has four columns and four hydraulic cylinders.
+
+00:01:27.197 --> 00:01:30.950
+Guides hold the shaft upright while a carrier lifts it.
+
+00:01:31.450 --> 00:01:36.276
+The head is put together first, at the top of the frame, with a small jib crane.
+
+00:01:36.820 --> 00:01:40.710
+No large crane and no large flat area are needed.
+
+00:01:41.210 --> 00:01:44.276
+The frame lifts everything above by one section.
+
+00:01:44.820 --> 00:01:48.499
+The next section slides in underneath and settles into place.
+
+00:01:49.029 --> 00:01:51.542
+In simulation, every docking worked with offsets
+
+00:01:51.542 --> 00:01:55.850
+up to nine millimetres and a twist up to 0.4 degrees.
+
+00:01:56.350 --> 00:02:00.551
+The same cycle repeats six times, and the tower grows from below.
+
+00:02:01.082 --> 00:02:04.990
+Every cylinder stays below 45 kilonewtons.
+
+00:02:05.490 --> 00:02:09.933
+The finished tower is lowered onto its anchor bolts, and the frame comes away.
+
+00:02:10.477 --> 00:02:16.810
+Over four thousand simulated runs with hourly wind, the median time was 5.6 days.
+
+00:02:17.310 --> 00:02:21.690
+Eleven load cases were checked, with wind, ice and broken wires.
+
+00:02:22.233 --> 00:02:27.630
+The shaft reaches 72 per cent of its capacity, and the head 82 per cent.
+
+00:02:28.130 --> 00:02:31.629
+Lifting stops if the four points differ by five millimetres,
+
+00:02:31.649 --> 00:02:34.346
+or if gusts reach twelve metres a second.
+
+00:02:34.877 --> 00:02:39.240
+A stopped frame can see uplift at its feet, so it must be anchored.
+
+00:02:39.740 --> 00:02:42.155
+So far these are calculations.
+
+00:02:42.686 --> 00:02:47.156
+The next step is testing: full-scale bending, the joint under repeated load,
+
+00:02:47.176 --> 00:02:51.380
+and the lifting frame at one and a quarter times its working load.
