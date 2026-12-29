@@ -77,7 +77,7 @@
       <video controls muted playsinline preload="metadata" poster="poster.jpg"><source src="film.mp4" type="video/mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English"></video>
       <div class="bar"><button type="button" data-sound>Turn sound on</button><span>Speed</span><button type="button" data-rate="1" aria-pressed="true">1&times;</button><button type="button" data-rate="2" aria-pressed="false">2&times;</button><button type="button" data-rate="4" aria-pressed="false">4&times;</button><button type="button" data-rate="5" aria-pressed="false">5&times;</button></div>
       <div class="chap" aria-label="Chapters"></div>
-      <figcaption><span>Concept design, simulation and synthetic data &middot; 4 minutes 20 seconds &middot; plays by itself, with subtitles</span><a href="film.mp4">Open the video file &rarr;</a></figcaption>
+      <figcaption><span>Concept design, simulation and synthetic data &middot; 4 minutes 8 seconds &middot; plays by itself, with subtitles</span><a href="film.mp4">Open the video file &rarr;</a></figcaption>
     </figure>
     <details class="words"><summary>Read the narration</summary>
 <p><b>The problem.</b> A line tower stands on a hillside. Its two downhill legs sit at the edge of a shallow landslide. The task is to see it move early, to hold it, and to show that it is held.</p>
@@ -89,7 +89,6 @@
 <p><b>Compare two scans.</b> Two scans are compared point by point. In the tests, movement of 0.3 metres or more was always found, 0.2 metres in about three tests out of four, and 0.1 metres was missed. Ground instruments close that gap.</p>
 <p><b>Watch the surface.</b> Satellite positioning, rain gauges, soil moisture probes, crack gauges and a camera watch the surface every day.</p>
 <p><b>Watch the depth.</b> In the boreholes, inclinometers show which depth is moving, and piezometers show how high the water pressure is.</p>
-<p><b>Watch the tower.</b> On the tower, tilt sensors and a water level compare the four legs. In this example, two millimetres is a reminder, four stops work for a check, and six is an emergency.</p>
 <p><b>One warning.</b> One model turns rain, water pressure and movement into a probability and four alert levels. Over 1,200 simulated storms, level three warned before 96 per cent of the failures, with a median lead of eight hours. It also sounded in about one in three storms that did no harm. Rain alone did so in six to eight out of ten.</p>
 <p><b>Before a storm.</b> Before a storm, cover the slope, seal the cracks, lead the water away and add temporary guys. This buys time. It is not counted as strengthening.</p>
 <p><b>First, the water.</b> Permanent work starts with water: a ditch above the tower, drains drilled into the slope, and a stone berm at the toe.</p>
@@ -141,7 +140,7 @@
 <section class="section" id="numbers">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Key results</p><h2>The numbers in one place</h2><p>All of them are calculated on one generic slope.</p></div>
-    <div class="table-wrap"><table class="plain kt"><tr><th>Safety factor, dry</th><td>1.47 before, 1.76 after</td></tr><tr><th>Safety factor, design storm</th><td>1.09 before, 1.37 after; target 1.20</td></tr><tr><th>With soil 10% weaker, design storm</th><td>0.98 before, 1.26 after</td></tr><tr><th>Samples that fail, out of 3,000</th><td>28.8% before, 0.3% after</td></tr><tr><th>Micropiles</th><td>36 in two rows, 10 m long</td></tr><tr><th>Ground anchors</th><td>16, tensioned in five steps, locked at 240 kN</td></tr><tr><th>Alert on settlement between legs</th><td>2 mm reminder, 4 mm stop and check, 6 mm emergency</td></tr><tr><th>Warning lead, median</th><td>8 hours at level 3</td></tr></table></div>
+    <div class="table-wrap"><table class="plain kt"><tr><th>Safety factor, dry</th><td>1.47 before, 1.76 after</td></tr><tr><th>Safety factor, design storm</th><td>1.09 before, 1.37 after; target 1.20</td></tr><tr><th>With soil 10% weaker, design storm</th><td>0.98 before, 1.26 after</td></tr><tr><th>Samples that fail, out of 3,000</th><td>28.8% before, 0.3% after</td></tr><tr><th>Micropiles</th><td>36 in two rows, 10 m long</td></tr><tr><th>Ground anchors</th><td>16, tensioned in five steps, locked at 240 kN</td></tr><tr><th>Warning lead, median</th><td>8 hours at level 3</td></tr></table></div>
   </div>
 </section>
 <section class="section" id="status">
@@ -155,7 +154,7 @@
 </section>
 <script>
 (function () {
-  var box = document.querySelector('.film'), v = box.querySelector('video'), C = [{"t": 2.8, "ch": "The problem"}, {"t": 15.5, "ch": "Inside the slope"}, {"t": 29.8, "ch": "How rain does it"}, {"t": 40.7, "ch": "The tower feels it first"}, {"t": 54.2, "ch": "Satellites: screen"}, {"t": 76.6, "ch": "Drone: measure"}, {"t": 88.7, "ch": "Compare two scans"}, {"t": 105.8, "ch": "Watch the surface"}, {"t": 113.9, "ch": "Watch the depth"}, {"t": 121.4, "ch": "Watch the tower"}, {"t": 133.3, "ch": "One warning"}, {"t": 156.8, "ch": "Before a storm"}, {"t": 168.3, "ch": "First, the water"}, {"t": 176.1, "ch": "Two rows of micropiles"}, {"t": 188.5, "ch": "A beam ties them"}, {"t": 197.7, "ch": "Anchors and grillage"}, {"t": 208.2, "ch": "Tension in steps"}, {"t": 219.9, "ch": "Bring the leg back"}, {"t": 229.1, "ch": "Checked again"}, {"t": 244.1, "ch": "Keep watching"}], chap = box.querySelector('.chap');
+  var box = document.querySelector('.film'), v = box.querySelector('video'), C = [{"t": 2.8, "ch": "The problem"}, {"t": 15.5, "ch": "Inside the slope"}, {"t": 29.8, "ch": "How rain does it"}, {"t": 40.7, "ch": "The tower feels it first"}, {"t": 54.2, "ch": "Satellites: screen"}, {"t": 76.6, "ch": "Drone: measure"}, {"t": 88.7, "ch": "Compare two scans"}, {"t": 105.8, "ch": "Watch the surface"}, {"t": 113.9, "ch": "Watch the depth"}, {"t": 121.4, "ch": "One warning"}, {"t": 144.9, "ch": "Before a storm"}, {"t": 156.4, "ch": "First, the water"}, {"t": 164.2, "ch": "Two rows of micropiles"}, {"t": 176.6, "ch": "A beam ties them"}, {"t": 185.8, "ch": "Anchors and grillage"}, {"t": 196.3, "ch": "Tension in steps"}, {"t": 208.0, "ch": "Bring the leg back"}, {"t": 217.2, "ch": "Checked again"}, {"t": 232.2, "ch": "Keep watching"}], chap = box.querySelector('.chap');
   var snd = box.querySelector('[data-sound]'), rates = box.querySelectorAll('[data-rate]');
   var calm = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
   C.forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + '  ' + c.ch; b.onclick = function () { v.currentTime = c.t + 0.05; v.play(); }; chap.appendChild(b); });
